@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أدوات صناع المحتوى</title>
+<style>
+body{font-family:Arial,sans-serif;background:#101827;color:white;max-width:650px;margin:40px auto;padding:16px}
+textarea{width:100%;box-sizing:border-box;min-height:200px;padding:12px;font:inherit;border-radius:12px}
+button{padding:12px 24px;border:0;border-radius:10px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>أدوات صناع المحتوى</h1>
+<p>اكتب أو الصق النص هنا لحساب الكلمات والحروف.</p>
+<textarea id="txt" placeholder="اكتب النص هنا"></textarea>
+<p>الكلمات: <span id="words">0</span></p>
+<p>الحروف: <span id="chars">0</span></p>
+<button id="clear">مسح النص</button>
+<script>
+const t=document.getElementById('txt');
+function update(){
+  const s=t.value.trim();
+  document.getElementById('words').textContent=s?s.split(/\s+/).length:0;
+  document.getElementById('chars').textContent=t.value.length;
+}
+t.addEventListener('input',update);
+document.getElementById('clear').onclick=()=>{t.value='';update();};
+</script>
+</body>
+</html>
