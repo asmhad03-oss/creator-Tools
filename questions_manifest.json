@@ -1,1 +1,15 @@
+{
+  "games": [
+    "questions_games_1.json"
+  ],
+  "sports": [
+    "questions_sports_1.json"
+  ],
+  "geo": [
+    "questions_geo_1.json"
+  ],
+  "tech": [
+    "questions_tech_1.json"
+  ]
+}
 
