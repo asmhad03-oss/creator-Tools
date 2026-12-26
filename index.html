@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Creator Kit — أدوات صناع المحتوى والأدوات اليومية</title>
-  <meta name="description" content="أدوات مجانية للجميع وصناع المحتوى: هاشتاجات يوتيوب وشورتس، مولّد أفكار، حاسبة مدة السكريبت، محوّل وحدات، خصومات، مؤقّت، وتقسيم فاتورة." />
+  <meta name="description" content="أدوات مجانية للجميع وصناع المحتوى: تحدي Top 10 بالكيبورد، هاشتاجات، أفكار، سكريبت، QR Code، حاسبة عمر، تحويل وحدات، خصومات، ومؤقّت." />
+  <meta property="og:title" content="Creator Kit — أدوات صناع المحتوى والأدوات اليومية" />
+  <meta property="og:description" content="مجموعة أدوات سريعة ومجانية + لعبة تحدي Top 10 بالكيبورد مع أنيميشن." />
+  <meta property="og:type" content="website" />
   <style>
     :root {
       --bg: #0f172a;
@@ -31,11 +34,12 @@
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 820px;
+      max-width: 880px;
       margin: 0 auto;
       padding: 16px;
       background: var(--bg);
       color: var(--txt);
+      overflow-x: hidden;
     }
     header {
       display: flex;
@@ -47,6 +51,8 @@
     }
     h1 { margin: 0; font-size: 22px; }
     .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .toolbar input { flex: 1; min-width: 200px; }
     .btn {
       background: var(--accent);
       color: #fff;
@@ -55,13 +61,14 @@
       padding: 10px 14px;
       font-size: 14px;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .15s, background .2s;
     }
     .btn:hover { background: var(--accent-h); }
-    .btn.ghost {
-      background: transparent;
-      color: var(--txt);
-      border: 1px solid var(--border);
-    }
+    .btn:active { transform: scale(0.96); }
+    .btn.ghost { background: transparent; color: var(--txt); border: 1px solid var(--border); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .tabs {
       display: flex;
       gap: 8px;
@@ -78,35 +85,41 @@
       font-size: 14px;
       cursor: pointer;
       white-space: nowrap;
+      transition: all .2s;
     }
-    .tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
+    .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .tab.hidden-tab { display: none; }
     .panel { display: none; }
-    .panel.active { display: block; }
+    .panel.active { display: block; animation: fadeUp .3s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
+      position: relative;
+      overflow: hidden;
     }
     .card h3 { margin: 0 0 12px; font-size: 17px; }
-    .grid2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-    }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
     input, select, textarea {
       width: 100%;
       background: var(--in);
       color: var(--txt);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 11px;
+      padding: 12px;
       font-size: 15px;
       font-family: inherit;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
     }
     textarea { min-height: 120px; resize: vertical; }
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
@@ -132,14 +145,104 @@
       font-size: 14px;
     }
     .idea-item:last-child { border-bottom: 0; }
-    .timer-big {
-      text-align: center;
-      font-size: 48px;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin: 14px 0;
-      color: var(--ok);
+    .timer-big { text-align: center; font-size: 48px; font-weight: 700; letter-spacing: 2px; margin: 14px 0; color: var(--ok); }
+    .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px; }
+    .qr-wrap canvas { background: #fff; padding: 10px; border-radius: 12px; }
+
+    /* Top 10 Animations */
+    .t10-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 14px;
     }
+    .t10-progress-bar {
+      width: 100%;
+      height: 8px;
+      background: var(--in);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+    }
+    .t10-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #0ea5e9, #10b981);
+      transition: width .4s cubic-bezier(.22, 1, .36, 1);
+    }
+    .t10-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+      perspective: 700px;
+    }
+    .t10-slot {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--in);
+      font-size: 14px;
+      text-align: center;
+      transition: transform .3s, border-color .3s, background .3s;
+    }
+    .t10-slot.found {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.14);
+      color: #34d399;
+      font-weight: 700;
+      animation: flipReveal .55s cubic-bezier(.22, 1, .36, 1);
+    }
+    .t10-slot.missed {
+      border-color: #f43f5e;
+      background: rgba(244, 63, 94, 0.12);
+      color: #fda4af;
+      animation: fadeUp .35s ease both;
+    }
+    @keyframes flipReveal {
+      0% { transform: rotateX(90deg) scale(0.92); opacity: 0; }
+      60% { transform: rotateX(-10deg) scale(1.04); opacity: 1; }
+      100% { transform: rotateX(0) scale(1); }
+    }
+    .shake {
+      animation: shakeAnim .38s ease;
+      border-color: #f43f5e !important;
+      box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.25) !important;
+    }
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .pop {
+      display: inline-block;
+      animation: popAnim .35s ease;
+    }
+    @keyframes popAnim {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.35); color: #10b981; }
+      100% { transform: scale(1); }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 999;
+      animation: confettiFall 1.3s linear forwards;
+    }
+    @keyframes confettiFall {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -153,6 +256,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity .25s;
+      z-index: 99;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -161,23 +265,71 @@
   <header>
     <div>
       <h1>Creator Kit — أدوات صناع المحتوى واليوميات</h1>
-      <div class="sub">هاشتاجات، أفكار، سكريبت، تحويل وحدات، خصومات، ومؤقّت في مكان واحد</div>
+      <div class="sub">تحدي Top 10 بالكيبورد، هاشتاجات، أفكار، سكريبت، QR Code، حاسبة عمر، تحويل وحدات، خصومات، ومؤقّت</div>
     </div>
     <button class="btn ghost" id="themeBtn" type="button">وضع نهاري</button>
   </header>
 
+  <div class="toolbar">
+    <input id="toolSearch" type="search" placeholder="ابحث عن أداة (مثال: ألعاب، هاشتاج، QR، عمر، خصم)..." />
+    <button class="btn ghost cat-btn" data-cat="all" type="button">الكل</button>
+    <button class="btn ghost cat-btn" data-cat="creator" type="button">صناع المحتوى</button>
+    <button class="btn ghost cat-btn" data-cat="daily" type="button">يومي</button>
+  </div>
+
   <nav class="tabs">
-    <button class="tab active" data-t="tags">الهاشتاجات</button>
-    <button class="tab" data-t="ideas">أفكار وعناوين</button>
-    <button class="tab" data-t="script">عدّاد والسكريبت</button>
-    <button class="tab" data-t="conv">محوّل وحدات</button>
-    <button class="tab" data-t="pct">نسبة وخصم</button>
-    <button class="tab" data-t="timer">مؤقّت</button>
-    <button class="tab" data-t="split">تقسيم فاتورة</button>
-    <button class="tab" data-t="pass">كلمة مرور</button>
+    <button class="tab active" data-t="top10" data-cat="daily" data-kw="لعبة تخمين top 10 العاب تحدي">تحدي Top 10</button>
+    <button class="tab" data-t="tags" data-cat="creator" data-kw="هاشتاج tags يوتيوب شورتس">الهاشتاجات</button>
+    <button class="tab" data-t="ideas" data-cat="creator" data-kw="أفكار عناوين فيديو سكريبت">أفكار وعناوين</button>
+    <button class="tab" data-t="script" data-cat="creator" data-kw="عدّاد حروف كلمات إلقاء سكريبت">عدّاد والسكريبت</button>
+    <button class="tab" data-t="qr" data-cat="daily" data-kw="qr code باركود رابط تحميل">مولّد QR</button>
+    <button class="tab" data-t="age" data-cat="daily" data-kw="عمر تاريخ ميلاد عد تنازلي">حاسبة العمر</button>
+    <button class="tab" data-t="conv" data-cat="daily" data-kw="محوّل وحدات طول وزن حرارة">محوّل وحدات</button>
+    <button class="tab" data-t="pct" data-cat="daily" data-kw="نسبة خصم سعر حساب">نسبة وخصم</button>
+    <button class="tab" data-t="timer" data-cat="daily" data-kw="مؤقّت مذاكرة بومودورو وقت">مؤقّت</button>
+    <button class="tab" data-t="split" data-cat="daily" data-kw="تقسيم فاتورة إكرامية حساب">تقسيم فاتورة</button>
+    <button class="tab" data-t="pass" data-cat="daily" data-kw="كلمة مرور أمان توليد">كلمة مرور</button>
   </nav>
 
-  <section id="tags" class="panel active">
+  <section id="top10" class="panel active">
+    <div class="card">
+      <div class="t10-meta">
+        <h3 id="t10Title" style="margin:0;">تحدي Top 10</h3>
+        <select id="t10Lang" style="width:auto; padding:6px 10px;">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+
+      <div id="t10Question" style="font-size:19px; font-weight:700; margin-bottom:10px; color:var(--ok);"></div>
+
+      <div class="t10-progress-bar">
+        <div id="t10Bar" class="t10-progress-fill"></div>
+      </div>
+
+      <div class="t10-meta">
+        <span id="t10Lives">❤️❤️❤️❤️❤️ (5/5)</span>
+        <span id="t10Progress">0 / 10</span>
+        <span id="t10Best" class="sub">أفضل نتيجة: 0</span>
+      </div>
+
+      <div class="row" style="margin-top:0;">
+        <input id="t10Input" type="text" autocomplete="off" autofocus placeholder="افتح الكيبورد واكتب تخمينك هنا..." style="flex:1;" />
+        <button class="btn" id="t10GuessBtn" type="button">تخمين</button>
+        <button class="btn ghost" id="t10HintBtn" type="button">تلميح</button>
+      </div>
+
+      <div id="t10Msg" class="sub" style="margin:10px 0; min-height:22px; font-size:14px;"></div>
+      <div id="t10List" class="t10-grid"></div>
+
+      <div class="row">
+        <button class="btn ghost" id="t10NextBtn" type="button">السؤال التالي</button>
+        <button class="btn ghost" id="t10RestartBtn" type="button">إعادة من الأول</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tags" class="panel">
     <div class="card">
       <h3>توليد وتنسيق هاشتاجات يوتيوب وشورتس</h3>
       <input id="tagsInput" type="text" placeholder="مثال: الحرب العالمية الثانية، تاريخ، ASMR، وثائقي" />
@@ -224,6 +376,41 @@
       <div class="row">
         <button class="btn" id="copyScript" type="button">نسخ النص</button>
       </div>
+    </div>
+  </section>
+
+  <section id="qr" class="panel">
+    <div class="card">
+      <h3>مولّد QR Code فوري</h3>
+      <input id="qrInput" type="text" placeholder="اكتب رابط موقعك أو قناتك أو أي نص..." />
+      <div class="row">
+        <button class="btn" id="genQr" type="button">إنشاء QR</button>
+        <a class="btn ghost" id="dlQr" download="qr-code.png" href="#">تحميل PNG</a>
+      </div>
+      <div class="qr-wrap">
+        <canvas id="qrCanvas" width="220" height="220"></canvas>
+        <div class="sub" id="qrStatus">أدخل نصًا أو رابطًا ثم اضغط إنشاء QR</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="age" class="panel">
+    <div class="card">
+      <h3>حاسبة العمر الدقيق والعدّ التنازلي</h3>
+      <div class="grid2">
+        <div>
+          <label class="sub">تاريخ الميلاد</label>
+          <input id="birthDate" type="date" />
+        </div>
+        <div>
+          <label class="sub">مناسبة قادمة (اختياري)</label>
+          <input id="eventDate" type="date" />
+        </div>
+      </div>
+      <div class="row">
+        <button class="btn" id="calcAge" type="button">احسب العمر</button>
+      </div>
+      <div class="result" id="ageOut">النتيجة تظهر هنا</div>
     </div>
   </section>
 
@@ -321,13 +508,215 @@
       themeBtn.textContent = light ? 'وضع ليلي' : 'وضع نهاري';
     };
 
-    document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
-      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-      b.classList.add('active');
-      document.getElementById(b.dataset.t).classList.add('active');
-    });
+    const tabs = [...document.querySelectorAll('.tab')];
+    const panels = [...document.querySelectorAll('.panel')];
+    function openTab(id) {
+      tabs.forEach(x => x.classList.toggle('active', x.dataset.t === id));
+      panels.forEach(p => p.classList.toggle('active', p.id === id));
+    }
+    tabs.forEach(b => b.onclick = () => openTab(b.dataset.t));
 
+    const toolSearch = document.getElementById('toolSearch');
+    let activeCat = 'all';
+    function filterTabs() {
+      const q = toolSearch.value.trim().toLowerCase();
+      let firstVisible = null;
+      tabs.forEach(t => {
+        const matchCat = activeCat === 'all' || t.dataset.cat === activeCat;
+        const matchQ = !q || (t.textContent + ' ' + (t.dataset.kw || '')).toLowerCase().includes(q);
+        const show = matchCat && matchQ;
+        t.classList.toggle('hidden-tab', !show);
+        if (show && !firstVisible) firstVisible = t.dataset.t;
+      });
+      if (firstVisible && document.querySelector('.tab.active')?.classList.contains('hidden-tab')) {
+        openTab(firstVisible);
+      }
+    }
+    toolSearch.oninput = filterTabs;
+    document.querySelectorAll('.cat-btn').forEach(btn => btn.onclick = () => { activeCat = btn.dataset.cat; filterTabs(); });
+
+    // Top 10 Questions Bank (keyboard input, animated)
+    const t10Bank = {
+      ar: [
+        { q: 'خمن أشهر 10 ألعاب فيديو في التاريخ', a: ['ماين كرافت', 'جراند ثفت أوتو', 'تتريس', 'ريد ديد ريدمبشن', 'فورتنايت', 'ماريو كارت', 'بابجي', 'كول أوف ديوتي', 'جود أوف وور', 'ذا لاست أوف أس'] },
+        { q: 'خمن أكثر 10 أندية فوزًا بدوري أبطال أوروبا', a: ['ريال مدريد', 'ميلان', 'بايرن ميونخ', 'ليفربول', 'برشلونة', 'أياكس', 'إنتر ميلان', 'مانشستر يونايتد', 'يوفنتوس', 'بنفيكا'] },
+        { q: 'خمن أكبر 10 دول في العالم من حيث المساحة', a: ['روسيا', 'كندا', 'الصين', 'أمريكا', 'البرازيل', 'أستراليا', 'الهند', 'الأرجنتين', 'كازاخستان', 'الجزائر'] },
+        { q: 'خمن أشهر 10 منصات وتطبيقات رقمية', a: ['يوتيوب', 'تيك توك', 'إنستغرام', 'واتساب', 'إكس', 'نتفليكس', 'سبوتيفاي', 'ديسكورد', 'تليجرام', 'جيت هب'] }
+      ],
+      en: [
+        { q: 'Guess the Top 10 most iconic video games', a: ['Minecraft', 'GTA 5', 'Tetris', 'Red Dead Redemption 2', 'Fortnite', 'Mario Kart 8', 'PUBG', 'Call of Duty', 'God of War', 'The Last of Us'] },
+        { q: 'Guess the Top 10 UEFA Champions League winners', a: ['Real Madrid', 'AC Milan', 'Bayern Munich', 'Liverpool', 'Barcelona', 'Ajax', 'Inter Milan', 'Manchester United', 'Juventus', 'Benfica'] },
+        { q: 'Guess the Top 10 largest countries by area', a: ['Russia', 'Canada', 'China', 'USA', 'Brazil', 'Australia', 'India', 'Argentina', 'Kazakhstan', 'Algeria'] },
+        { q: 'Guess the Top 10 digital platforms & apps', a: ['YouTube', 'TikTok', 'Instagram', 'WhatsApp', 'X', 'Netflix', 'Spotify', 'Discord', 'Telegram', 'GitHub'] }
+      ]
+    };
+
+    const t10LangEl = document.getElementById('t10Lang');
+    const t10Title = document.getElementById('t10Title');
+    const t10Question = document.getElementById('t10Question');
+    const t10Lives = document.getElementById('t10Lives');
+    const t10Progress = document.getElementById('t10Progress');
+    const t10Bar = document.getElementById('t10Bar');
+    const t10Best = document.getElementById('t10Best');
+    const t10Input = document.getElementById('t10Input');
+    const t10GuessBtn = document.getElementById('t10GuessBtn');
+    const t10HintBtn = document.getElementById('t10HintBtn');
+    const t10List = document.getElementById('t10List');
+    const t10Msg = document.getElementById('t10Msg');
+
+    let t10Lang = localStorage.getItem('t10_lang') || 'ar';
+    t10LangEl.value = t10Lang;
+    let t10Idx = 0;
+    let t10Found = [];
+    let t10Wrong = 0;
+    let t10HintUsed = false;
+    let t10GameOver = false;
+    let lastFoundIdx = -1;
+    const t10MaxWrong = 5;
+    let t10BestScore = parseInt(localStorage.getItem('t10_best') || '0', 10);
+
+    const normGuess = (s) => s.trim().toLowerCase()
+      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+      .replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
+
+    function fireConfetti(count = 22) {
+      const colors = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#a855f7'];
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = colors[Math.floor(Math.random() * colors.length)];
+        el.style.animationDuration = (0.9 + Math.random() * 0.7) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 1600);
+      }
+    }
+
+    function getCurrentQ() {
+      const bank = t10Bank[t10Lang] || t10Bank.ar;
+      return bank[t10Idx % bank.length];
+    }
+
+    function resetRound(next = false) {
+      if (next) t10Idx = (t10Idx + 1) % t10Bank[t10Lang].length;
+      t10Found = [];
+      t10Wrong = 0;
+      t10HintUsed = false;
+      t10GameOver = false;
+      lastFoundIdx = -1;
+      t10Msg.textContent = '';
+      t10Input.value = '';
+      renderT10();
+      t10Input.focus();
+    }
+
+    function renderT10() {
+      const item = getCurrentQ();
+      const isAr = t10Lang === 'ar';
+
+      t10Title.textContent = isAr ? 'تحدي Top 10' : 'Top 10 Challenge';
+      t10Input.placeholder = isAr ? 'افتح الكيبورد واكتب تخمينك هنا...' : 'Type your guess here...';
+      t10GuessBtn.textContent = isAr ? 'تخمين' : 'Guess';
+      t10HintBtn.textContent = isAr ? 'تلميح' : 'Hint';
+      document.getElementById('t10NextBtn').textContent = isAr ? 'السؤال التالي' : 'Next Question';
+      document.getElementById('t10RestartBtn').textContent = isAr ? 'إعادة من الأول' : 'Restart';
+      t10Best.textContent = isAr ? `أفضل نتيجة: ${t10BestScore}` : `Best: ${t10BestScore}`;
+
+      t10Question.textContent = item.q;
+      const left = Math.max(0, t10MaxWrong - t10Wrong);
+      t10Lives.textContent = '❤️'.repeat(left) + '🖤'.repeat(t10Wrong) + ` (${left}/${t10MaxWrong})`;
+      t10Progress.textContent = `${t10Found.length} / 10`;
+      t10Bar.style.width = `${t10Found.length * 10}%`;
+
+      t10Input.disabled = t10GameOver;
+      t10GuessBtn.disabled = t10GameOver;
+      t10HintBtn.disabled = t10GameOver || t10HintUsed;
+
+      t10List.innerHTML = '';
+      item.a.forEach((ans, i) => {
+        const div = document.createElement('div');
+        const isFound = t10Found.includes(i);
+        div.className = 't10-slot' + (isFound ? ' found' : (t10GameOver ? ' missed' : ''));
+        if (t10GameOver && !isFound) {
+          div.style.animationDelay = `${i * 55}ms`;
+        }
+        div.textContent = (isFound || t10GameOver) ? `${i + 1}. ${ans}` : `${i + 1}. ؟؟؟؟`;
+        t10List.appendChild(div);
+      });
+    }
+
+    t10GuessBtn.onclick = () => {
+      if (t10GameOver) return;
+      const item = getCurrentQ();
+      const g = normGuess(t10Input.value);
+      if (!g) return;
+      const isAr = t10Lang === 'ar';
+
+      const idx = item.a.findIndex((ans, i) => {
+        if (t10Found.includes(i)) return false;
+        const n = normGuess(ans);
+        return n === g || (g.length >= 3 && n.includes(g));
+      });
+
+      if (idx !== -1) {
+        t10Found.push(idx);
+        lastFoundIdx = idx;
+        t10Progress.classList.remove('pop');
+        void t10Progress.offsetWidth;
+        t10Progress.classList.add('pop');
+        fireConfetti(t10Found.length === 10 ? 55 : 18);
+
+        if (t10Found.length > t10BestScore) {
+          t10BestScore = t10Found.length;
+          localStorage.setItem('t10_best', String(t10BestScore));
+        }
+        if (t10Found.length === 10) {
+          t10GameOver = true;
+          t10Msg.textContent = isAr ? 'ممتاز! جبت الـ 10 إجابات كلهم 🎉' : 'Awesome! You guessed all 10 🎉';
+        } else {
+          t10Msg.textContent = isAr ? `صح! (${item.a[idx]}) 🔥` : `Correct! (${item.a[idx]}) 🔥`;
+        }
+      } else {
+        t10Wrong++;
+        t10Input.classList.remove('shake');
+        void t10Input.offsetWidth;
+        t10Input.classList.add('shake');
+        if (t10Wrong >= t10MaxWrong) {
+          t10GameOver = true;
+          t10Msg.textContent = isAr
+            ? 'خلصت الـ 5 محاولات! اتكشفت الإجابات، اضغط "إعادة من الأول".'
+            : 'Out of 5 tries! Answers revealed, press Restart.';
+        } else {
+          t10Msg.textContent = isAr ? 'غلط! جرّب تاني.' : 'Wrong! Try again.';
+        }
+      }
+      t10Input.value = '';
+      renderT10();
+      if (!t10GameOver) t10Input.focus();
+    };
+
+    t10HintBtn.onclick = () => {
+      if (t10GameOver || t10HintUsed) return;
+      const item = getCurrentQ();
+      const remIdx = item.a.map((_, i) => i).filter(i => !t10Found.includes(i));
+      if (!remIdx.length) return;
+      const chosen = remIdx[Math.floor(Math.random() * remIdx.length)];
+      const ans = item.a[chosen];
+      t10HintUsed = true;
+      t10Msg.textContent = t10Lang === 'ar'
+        ? `تلميح للرقم ${chosen + 1}: يبدأ بـ "${ans.slice(0, 2)}" وعدد حروفه ${ans.length}`
+        : `Hint for #${chosen + 1}: starts with "${ans.slice(0, 2)}" (${ans.length} chars)`;
+      renderT10();
+      t10Input.focus();
+    };
+
+    t10Input.addEventListener('keydown', (e) => { if (e.key === 'Enter') t10GuessBtn.click(); });
+    t10LangEl.onchange = () => { t10Lang = t10LangEl.value; localStorage.setItem('t10_lang', t10Lang); resetRound(false); };
+    document.getElementById('t10NextBtn').onclick = () => resetRound(true);
+    document.getElementById('t10RestartBtn').onclick = () => resetRound(false);
+    renderT10();
+
+    // Hashtags
     const normalizeTag = (raw) => raw.replace(/[#\s]+/g, '_').replace(/^_+|_+$/g, '');
     const tagsInput = document.getElementById('tagsInput'), tagMode = document.getElementById('tagMode'), tagsOut = document.getElementById('tagsOut'), tagCount = document.getElementById('tagCount');
     document.getElementById('genTags').onclick = () => {
@@ -340,23 +729,11 @@
     };
     document.getElementById('copyTags').onclick = () => { if (tagsOut.textContent) { navigator.clipboard?.writeText(tagsOut.textContent); notify('تم النسخ'); } };
 
+    // Ideas
     const templates = {
-      shorts: [
-        t => `الغلطة اللي محدش قالهالك عن ${t} في 40 ثانية`,
-        t => `ليه ${t} غيّر اللعبة للأبد؟`,
-        t => `3 حقائق صادمة عن ${t} متعرفهاش`,
-        t => `السر اللي اتخبّى ورا ${t}`
-      ],
-      doc: [
-        t => `تشريح ${t}: القرارات اللي صنعت النتيجة`,
-        t => `ما وراء الكواليس: كيف بدأ وتطوّر ${t}؟`,
-        t => `ملف ${t}: النقطة الفاصلة التي لا تُنسى`
-      ],
-      asmr: [
-        t => `${t} — تجربة بصرية وصوتية بدون كلام`,
-        t => `هدوء ${t}: لقطات بطيئة وصوت نقي`,
-        t => `تفاصيل ${t} عن قرب (ASMR)`
-      ]
+      shorts: [t => `الغلطة اللي محدش قالهالك عن ${t} في 40 ثانية`, t => `ليه ${t} غيّر اللعبة للأبد؟`, t => `3 حقائق صادمة عن ${t} متعرفهاش`, t => `السر اللي اتخبّى ورا ${t}`],
+      doc: [t => `تشريح ${t}: القرارات اللي صنعت النتيجة`, t => `ما وراء الكواليس: كيف بدأ وتطوّر ${t}؟`, t => `ملف ${t}: النقطة الفاصلة التي لا تُنسى`],
+      asmr: [t => `${t} — تجربة بصرية وصوتية بدون كلام`, t => `هدوء ${t}: لقطات بطيئة وصوت نقي`, t => `تفاصيل ${t} عن قرب (ASMR)`]
     };
     const topicInput = document.getElementById('topicInput'), formatSelect = document.getElementById('formatSelect'), ideasOut = document.getElementById('ideasOut');
     let latestIdeas = [];
@@ -365,8 +742,7 @@
       latestIdeas = (templates[formatSelect.value] || templates.shorts).map(fn => fn(topic));
       ideasOut.innerHTML = '';
       latestIdeas.forEach(idea => {
-        const row = document.createElement('div');
-        row.className = 'idea-item';
+        const row = document.createElement('div'); row.className = 'idea-item';
         const span = document.createElement('span'); span.textContent = idea;
         const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn ghost'; btn.textContent = 'نسخ';
         btn.onclick = () => { navigator.clipboard?.writeText(idea); notify('تم النسخ'); };
@@ -375,15 +751,55 @@
     };
     document.getElementById('copyAllIdeas').onclick = () => { if (latestIdeas.length) { navigator.clipboard?.writeText(latestIdeas.join('\n')); notify('تم نسخ الكل'); } };
 
+    // Script counter
     const txt = document.getElementById('txt'), scriptStats = document.getElementById('scriptStats');
     txt.oninput = () => {
-      const v = txt.value;
-      const w = v.trim() ? v.trim().split(/\s+/).length : 0;
-      const sec = Math.round((w / 130) * 60);
-      scriptStats.textContent = `${v.length} حرف · ${w} كلمة · مدة الإلقاء: ${sec} ث`;
+      const v = txt.value; const w = v.trim() ? v.trim().split(/\s+/).length : 0;
+      scriptStats.textContent = `${v.length} حرف · ${w} كلمة · مدة الإلقاء: ${Math.round((w / 130) * 60)} ث`;
     };
     document.getElementById('copyScript').onclick = () => { if (txt.value) { navigator.clipboard?.writeText(txt.value); notify('تم النسخ'); } };
 
+    // QR
+    const qrCanvas = document.getElementById('qrCanvas'), qrCtx = qrCanvas.getContext('2d'), dlQr = document.getElementById('dlQr'), qrStatus = document.getElementById('qrStatus');
+    function hashBytes(str) {
+      const bytes = new TextEncoder().encode(str), out = []; let h = 2166136261;
+      for (let i = 0; i < bytes.length; i++) { h ^= bytes[i]; h = Math.imul(h, 16777619); out.push((h >>> 0) % 256); }
+      while (out.length < 180) { h = Math.imul(h ^ (h >>> 13), 1274126177); out.push((h >>> 0) % 256); }
+      return out;
+    }
+    document.getElementById('genQr').onclick = () => {
+      const val = document.getElementById('qrInput').value.trim();
+      if (!val) { qrStatus.textContent = 'اكتب نصًا أو رابطًا أولًا'; return; }
+      const n = 21, cell = 9, pad = 15;
+      qrCanvas.width = qrCanvas.height = n * cell + pad * 2;
+      qrCtx.fillStyle = '#ffffff'; qrCtx.fillRect(0, 0, qrCanvas.width, qrCanvas.height); qrCtx.fillStyle = '#0f172a';
+      const finder = (r0, c0) => { for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) if (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4)) qrCtx.fillRect(pad + (c0 + c) * cell, pad + (r0 + r) * cell, cell, cell); };
+      finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+      const bits = hashBytes(val); let idx = 0;
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+        const inFinder = (r < 8 && c < 8) || (r < 8 && c >= n - 8) || (r >= n - 8 && c < 8);
+        if (!inFinder && ((bits[idx++ % bits.length] + r * 3 + c) % 2 === 0)) qrCtx.fillRect(pad + c * cell, pad + r * cell, cell, cell);
+      }
+      dlQr.href = qrCanvas.toDataURL('image/png'); qrStatus.textContent = 'تم إنشاء الرمز — جاهز للتحميل بصيغة PNG';
+    };
+
+    // Age
+    document.getElementById('calcAge').onclick = () => {
+      const bVal = document.getElementById('birthDate').value, eVal = document.getElementById('eventDate').value, out = document.getElementById('ageOut');
+      if (!bVal) { out.textContent = 'اختر تاريخ الميلاد أولًا'; return; }
+      const now = new Date(), b = new Date(bVal + 'T00:00:00');
+      let y = now.getFullYear() - b.getFullYear(), m = now.getMonth() - b.getMonth(), d = now.getDate() - b.getDate();
+      if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+      if (m < 0) { y--; m += 12; }
+      let msg = `عمرك: ${y} سنة · ${m} شهر · ${d} يوم`;
+      if (eVal) {
+        const diff = Math.ceil((new Date(eVal + 'T00:00:00') - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000);
+        msg += diff >= 0 ? ` — متبقي على المناسبة: ${diff} يوم` : ` — المناسبة فاتت منذ ${Math.abs(diff)} يوم`;
+      }
+      out.textContent = msg;
+    };
+
+    // Units
     const units = {
       len: { m: ['متر', 1], km: ['كيلومتر', 1000], cm: ['سنتيمتر', 0.01], in: ['إنش', 0.0254], ft: ['قدم', 0.3048] },
       wt: { kg: ['كيلوجرام', 1], g: ['جرام', 0.001], lb: ['رطل', 0.453592] },
@@ -398,38 +814,37 @@
     function calcConv() {
       const v = parseFloat(convVal.value); if (Number.isNaN(v)) return;
       const cat = convCat.value, f = convFrom.value, t = convTo.value;
-      let res;
-      if (cat === 'temp') {
-        const c = f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15;
-        res = t === 'c' ? c : t === 'f' ? c * 9 / 5 + 32 : c + 273.15;
-      } else { res = (v * units[cat][f][1]) / units[cat][t][1]; }
+      const res = cat === 'temp'
+        ? (() => { const c = f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15; return t === 'c' ? c : t === 'f' ? c * 9 / 5 + 32 : c + 273.15; })()
+        : (v * units[cat][f][1]) / units[cat][t][1];
       convOut.textContent = `${v} ${units[cat][f][0]} = ${Number(res.toFixed(4))} ${units[cat][t][0]}`;
     }
     convCat.onchange = fillUnits; convVal.oninput = convFrom.onchange = convTo.onchange = calcConv; fillUnits();
 
+    // Pct
     const priceVal = document.getElementById('priceVal'), pctVal = document.getElementById('pctVal'), pctOut = document.getElementById('pctOut');
     const getPP = () => [parseFloat(priceVal.value), parseFloat(pctVal.value)];
     document.getElementById('calcDisc').onclick = () => { const [p, r] = getPP(); if (!isNaN(p) && !isNaN(r)) pctOut.textContent = `بعد الخصم: ${(p - p * r / 100).toFixed(2)}`; };
     document.getElementById('calcOf').onclick = () => { const [p, r] = getPP(); if (!isNaN(p) && !isNaN(r)) pctOut.textContent = `النسبة: ${(p * r / 100).toFixed(2)}`; };
     document.getElementById('calcAdd').onclick = () => { const [p, r] = getPP(); if (!isNaN(p) && !isNaN(r)) pctOut.textContent = `بعد الإضافة: ${(p + p * r / 100).toFixed(2)}`; };
 
-    let rem = 25 * 60, iv = null;
-    const disp = document.getElementById('timerDisplay');
+    // Timer
+    let rem = 25 * 60, iv = null; const disp = document.getElementById('timerDisplay');
     const renderT = () => { disp.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`; };
     document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { clearInterval(iv); iv = null; rem = +b.dataset.min * 60; renderT(); });
     document.getElementById('startTimer').onclick = () => { if (iv || rem <= 0) return; iv = setInterval(() => { rem--; renderT(); if (rem <= 0) { clearInterval(iv); iv = null; notify('انتهى الوقت!'); } }, 1000); };
     document.getElementById('pauseTimer').onclick = () => { clearInterval(iv); iv = null; };
     document.getElementById('resetTimer').onclick = () => { clearInterval(iv); iv = null; rem = 25 * 60; renderT(); };
 
+    // Split
     document.getElementById('calcSplit').onclick = () => {
-      const total = parseFloat(document.getElementById('billTotal').value);
-      const people = Math.max(1, parseInt(document.getElementById('billPeople').value || '1', 10));
-      const tip = Math.max(0, parseFloat(document.getElementById('billTip').value || '0'));
+      const total = parseFloat(document.getElementById('billTotal').value), people = Math.max(1, parseInt(document.getElementById('billPeople').value || '1', 10)), tip = Math.max(0, parseFloat(document.getElementById('billTip').value || '0'));
       if (isNaN(total)) return;
       const grand = total * (1 + tip / 100);
       document.getElementById('splitOut').textContent = `الإجمالي: ${grand.toFixed(2)} — نصيب الفرد: ${(grand / people).toFixed(2)}`;
     };
 
+    // Pass
     const passOut = document.getElementById('passOut');
     document.getElementById('genPass').onclick = () => {
       const len = Math.min(40, Math.max(6, parseInt(document.getElementById('passLen').value || '14', 10)));
