@@ -6,7 +6,7 @@
   <title>Creator Kit — أدوات صناع المحتوى والأدوات اليومية</title>
   <meta name="description" content="أدوات مجانية للجميع وصناع المحتوى: تحدي Top 10 بالكيبورد، هاشتاجات، أفكار، سكريبت، QR Code، حاسبة عمر، تحويل وحدات، خصومات، ومؤقّت." />
   <meta property="og:title" content="Creator Kit — أدوات صناع المحتوى والأدوات اليومية" />
-  <meta property="og:description" content="مجموعة أدوات سريعة ومجانية + لعبة تحدي Top 10 بالكيبورد مع أنيميشن." />
+  <meta property="og:description" content="مجموعة أدوات سريعة ومجانية + لعبة تحدي Top 10 بالكيبورد مع أنيميشن وبنك أسئلة ضخم." />
   <meta property="og:type" content="website" />
   <style>
     :root {
@@ -68,6 +68,7 @@
     .btn:hover { background: var(--accent-h); }
     .btn:active { transform: scale(0.96); }
     .btn.ghost { background: transparent; color: var(--txt); border: 1px solid var(--border); }
+    .btn.active-mode { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .tabs {
       display: flex;
@@ -149,7 +150,30 @@
     .qr-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px; }
     .qr-wrap canvas { background: #fff; padding: 10px; border-radius: 12px; }
 
-    /* Top 10 Animations */
+    /* Top 10 Loading & Animations */
+    .t10-loader {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      background: var(--in);
+      border: 1px solid var(--border);
+      color: var(--ok);
+      font-size: 14px;
+    }
+    .t10-loader.show { display: flex; }
+    .spinner {
+      width: 18px;
+      height: 18px;
+      border: 3px solid rgba(56, 189, 248, 0.25);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .t10-meta {
       display: flex;
       justify-content: space-between;
@@ -192,10 +216,11 @@
     }
     .t10-slot.found {
       border-color: #10b981;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      font-weight: 700;
-      animation: flipReveal .55s cubic-bezier(.22, 1, .36, 1);
+      background: radial-gradient(circle at top, rgba(16, 185, 129, 0.28), rgba(16, 185, 129, 0.08));
+      color: #6ee7b7;
+      font-weight: 800;
+      box-shadow: 0 0 22px rgba(16, 185, 129, 0.45), inset 0 0 12px rgba(52, 211, 153, 0.25);
+      animation: epicFlip .68s cubic-bezier(.16, 1, .3, 1);
     }
     .t10-slot.missed {
       border-color: #f43f5e;
@@ -203,10 +228,15 @@
       color: #fda4af;
       animation: fadeUp .35s ease both;
     }
-    @keyframes flipReveal {
-      0% { transform: rotateX(90deg) scale(0.92); opacity: 0; }
-      60% { transform: rotateX(-10deg) scale(1.04); opacity: 1; }
-      100% { transform: rotateX(0) scale(1); }
+    @keyframes epicFlip {
+      0% { transform: perspective(700px) rotateY(95deg) scale(0.8); opacity: 0; filter: brightness(2); }
+      55% { transform: perspective(700px) rotateY(-14deg) scale(1.07); opacity: 1; }
+      100% { transform: perspective(700px) rotateY(0) scale(1); filter: brightness(1); }
+    }
+    .card.flash-win { animation: cardPulse .65s ease; }
+    @keyframes cardPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(16, 185, 129, 0); }
+      50% { box-shadow: 0 0 36px rgba(16, 185, 129, 0.35); border-color: #10b981; }
     }
     .shake {
       animation: shakeAnim .38s ease;
@@ -220,10 +250,7 @@
       60% { transform: translateX(-6px); }
       80% { transform: translateX(6px); }
     }
-    .pop {
-      display: inline-block;
-      animation: popAnim .35s ease;
-    }
+    .pop { display: inline-block; animation: popAnim .35s ease; }
     @keyframes popAnim {
       0% { transform: scale(1); }
       50% { transform: scale(1.35); color: #10b981; }
@@ -242,7 +269,6 @@
     @keyframes confettiFall {
       to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
     }
-
     .toast {
       position: fixed;
       bottom: 18px;
@@ -295,10 +321,25 @@
     <div class="card">
       <div class="t10-meta">
         <h3 id="t10Title" style="margin:0;">تحدي Top 10</h3>
-        <select id="t10Lang" style="width:auto; padding:6px 10px;">
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
-        </select>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <span id="t10BankCount" class="sub"></span>
+          <select id="t10Lang" style="width:auto; padding:6px 10px;">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:0; margin-bottom:12px;">
+        <button class="btn ghost t10-mode active-mode" data-mode="games" type="button">الألعاب</button>
+        <button class="btn ghost t10-mode" data-mode="sports" type="button">كرة القدم</button>
+        <button class="btn ghost t10-mode" data-mode="geo" type="button">الجغرافيا</button>
+        <button class="btn ghost t10-mode" data-mode="tech" type="button">التقنية</button>
+      </div>
+
+      <div id="t10Loader" class="t10-loader">
+        <div class="spinner"></div>
+        <span id="t10LoaderText">جاري تحميل القسم...</span>
       </div>
 
       <div id="t10Question" style="font-size:19px; font-weight:700; margin-bottom:10px; color:var(--ok);"></div>
@@ -323,7 +364,7 @@
       <div id="t10List" class="t10-grid"></div>
 
       <div class="row">
-        <button class="btn ghost" id="t10NextBtn" type="button">السؤال التالي</button>
+        <button class="btn ghost" id="t10NextBtn" type="button">سؤال جوه القسم</button>
         <button class="btn ghost" id="t10RestartBtn" type="button">إعادة من الأول</button>
       </div>
     </div>
@@ -513,6 +554,7 @@
     function openTab(id) {
       tabs.forEach(x => x.classList.toggle('active', x.dataset.t === id));
       panels.forEach(p => p.classList.toggle('active', p.id === id));
+      if (id === 'top10') setTimeout(() => document.getElementById('t10Input')?.focus(), 80);
     }
     tabs.forEach(b => b.onclick = () => openTab(b.dataset.t));
 
@@ -535,24 +577,60 @@
     toolSearch.oninput = filterTabs;
     document.querySelectorAll('.cat-btn').forEach(btn => btn.onclick = () => { activeCat = btn.dataset.cat; filterTabs(); });
 
-    // Top 10 Questions Bank (keyboard input, animated)
-    const t10Bank = {
-      ar: [
-        { q: 'خمن أشهر 10 ألعاب فيديو في التاريخ', a: ['ماين كرافت', 'جراند ثفت أوتو', 'تتريس', 'ريد ديد ريدمبشن', 'فورتنايت', 'ماريو كارت', 'بابجي', 'كول أوف ديوتي', 'جود أوف وور', 'ذا لاست أوف أس'] },
-        { q: 'خمن أكثر 10 أندية فوزًا بدوري أبطال أوروبا', a: ['ريال مدريد', 'ميلان', 'بايرن ميونخ', 'ليفربول', 'برشلونة', 'أياكس', 'إنتر ميلان', 'مانشستر يونايتد', 'يوفنتوس', 'بنفيكا'] },
-        { q: 'خمن أكبر 10 دول في العالم من حيث المساحة', a: ['روسيا', 'كندا', 'الصين', 'أمريكا', 'البرازيل', 'أستراليا', 'الهند', 'الأرجنتين', 'كازاخستان', 'الجزائر'] },
-        { q: 'خمن أشهر 10 منصات وتطبيقات رقمية', a: ['يوتيوب', 'تيك توك', 'إنستغرام', 'واتساب', 'إكس', 'نتفليكس', 'سبوتيفاي', 'ديسكورد', 'تليجرام', 'جيت هب'] }
-      ],
-      en: [
-        { q: 'Guess the Top 10 most iconic video games', a: ['Minecraft', 'GTA 5', 'Tetris', 'Red Dead Redemption 2', 'Fortnite', 'Mario Kart 8', 'PUBG', 'Call of Duty', 'God of War', 'The Last of Us'] },
-        { q: 'Guess the Top 10 UEFA Champions League winners', a: ['Real Madrid', 'AC Milan', 'Bayern Munich', 'Liverpool', 'Barcelona', 'Ajax', 'Inter Milan', 'Manchester United', 'Juventus', 'Benfica'] },
-        { q: 'Guess the Top 10 largest countries by area', a: ['Russia', 'Canada', 'China', 'USA', 'Brazil', 'Australia', 'India', 'Argentina', 'Kazakhstan', 'Algeria'] },
-        { q: 'Guess the Top 10 digital platforms & apps', a: ['YouTube', 'TikTok', 'Instagram', 'WhatsApp', 'X', 'Netflix', 'Spotify', 'Discord', 'Telegram', 'GitHub'] }
-      ]
+    // ---------------------------------------------------------
+    // Top 10 Scalable Engine (Lazy-loads external JSON for 5000+ Qs)
+    // ---------------------------------------------------------
+    const sectionFiles = {
+      games: ['questions_games.json'],
+      sports: ['questions_sports.json'],
+      geo: ['questions_geo.json'],
+      tech: ['questions_tech.json']
+    };
+    const loadedSections = new Set();
+
+    const sectionBank = {
+      ar: {
+        games: [
+          { q: 'خمن أشهر 10 ألعاب فيديو في التاريخ', a: ['ماين كرافت', 'جراند ثفت أوتو', 'تتريس', 'ريد ديد ريدمبشن', 'فورتنايت', 'ماريو كارت', 'بابجي', 'كول أوف ديوتي', 'جود أوف وور', 'ذا لاست أوف أس'] },
+          { q: 'خمن أشهر 10 ألعاب شوتر وأكشن', a: ['كول أوف ديوتي', 'كاونتر سترايك', 'فالورانت', 'فورتنايت', 'بابجي', 'أبيكس ليجندز', 'باتلفيلد', 'أوفرواتش', 'رينبو سيكس', 'دوم'] }
+        ],
+        sports: [
+          { q: 'خمن أكثر 10 أندية فوزًا بدوري أبطال أوروبا', a: ['ريال مدريد', 'ميلان', 'بايرن ميونخ', 'ليفربول', 'برشلونة', 'أياكس', 'إنتر ميلان', 'مانشستر يونايتد', 'يوفنتوس', 'بنفيكا'] }
+        ],
+        geo: [
+          { q: 'خمن أكبر 10 دول في العالم من حيث المساحة', a: ['روسيا', 'كندا', 'الصين', 'أمريكا', 'البرازيل', 'أستراليا', 'الهند', 'الأرجنتين', 'كازاخستان', 'الجزائر'] }
+        ],
+        tech: [
+          { q: 'خمن أشهر 10 منصات وتطبيقات رقمية', a: ['يوتيوب', 'تيك توك', 'إنستغرام', 'واتساب', 'إكس', 'نتفليكس', 'سبوتيفاي', 'ديسكورد', 'تليجرام', 'جيت هب'] }
+        ]
+      },
+      en: {
+        games: [
+          { q: 'Guess the Top 10 most iconic video games', a: ['Minecraft', 'GTA 5', 'Tetris', 'Red Dead Redemption 2', 'Fortnite', 'Mario Kart 8', 'PUBG', 'Call of Duty', 'God of War', 'The Last of Us'] },
+          { q: 'Guess the Top 10 shooter games', a: ['Call of Duty', 'Counter-Strike', 'Valorant', 'Fortnite', 'PUBG', 'Apex Legends', 'Battlefield', 'Overwatch', 'Rainbow Six', 'Doom'] }
+        ],
+        sports: [
+          { q: 'Guess the Top 10 UEFA Champions League winners', a: ['Real Madrid', 'AC Milan', 'Bayern Munich', 'Liverpool', 'Barcelona', 'Ajax', 'Inter Milan', 'Manchester United', 'Juventus', 'Benfica'] }
+        ],
+        geo: [
+          { q: 'Guess the Top 10 largest countries by area', a: ['Russia', 'Canada', 'China', 'USA', 'Brazil', 'Australia', 'India', 'Argentina', 'Kazakhstan', 'Algeria'] }
+        ],
+        tech: [
+          { q: 'Guess the Top 10 digital platforms & apps', a: ['YouTube', 'TikTok', 'Instagram', 'WhatsApp', 'X', 'Netflix', 'Spotify', 'Discord', 'Telegram', 'GitHub'] }
+        ]
+      }
+    };
+
+    const modeLabels = {
+      ar: { games: 'الألعاب', sports: 'كرة القدم', geo: 'الجغرافيا', tech: 'التقنية' },
+      en: { games: 'Games', sports: 'Football', geo: 'Geography', tech: 'Tech' }
     };
 
     const t10LangEl = document.getElementById('t10Lang');
     const t10Title = document.getElementById('t10Title');
+    const t10BankCount = document.getElementById('t10BankCount');
+    const t10Loader = document.getElementById('t10Loader');
+    const t10LoaderText = document.getElementById('t10LoaderText');
     const t10Question = document.getElementById('t10Question');
     const t10Lives = document.getElementById('t10Lives');
     const t10Progress = document.getElementById('t10Progress');
@@ -563,23 +641,70 @@
     const t10HintBtn = document.getElementById('t10HintBtn');
     const t10List = document.getElementById('t10List');
     const t10Msg = document.getElementById('t10Msg');
+    const modeBtns = [...document.querySelectorAll('.t10-mode')];
 
     let t10Lang = localStorage.getItem('t10_lang') || 'ar';
     t10LangEl.value = t10Lang;
-    let t10Idx = 0;
+    let t10Mode = 'games';
+    let qIndexByMode = { games: 0, sports: 0, geo: 0, tech: 0 };
     let t10Found = [];
     let t10Wrong = 0;
     let t10HintUsed = false;
     let t10GameOver = false;
-    let lastFoundIdx = -1;
     const t10MaxWrong = 5;
     let t10BestScore = parseInt(localStorage.getItem('t10_best') || '0', 10);
 
-    const normGuess = (s) => s.trim().toLowerCase()
-      .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
-      .replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    async function ensureSectionLoaded(mode) {
+      if (loadedSections.has(mode)) return;
+      loadedSections.add(mode);
+      const files = sectionFiles[mode] || [];
+      for (const file of files) {
+        try {
+          const res = await fetch(file);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data?.ar?.length) sectionBank.ar[mode].push(...data.ar);
+          if (data?.en?.length) sectionBank.en[mode].push(...data.en);
+        } catch (e) {
+          // fallback to built-in questions silently
+        }
+      }
+    }
 
-    function fireConfetti(count = 22) {
+    function normSmart(s) {
+      return s.trim().toLowerCase()
+        .replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ـ/g, '')
+        .replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function collapseRepeats(s) { return normSmart(s).replace(/(.)\1+/g, '$1'); }
+    function editDistance(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+        }
+      }
+      return dp[m][n];
+    }
+    function isTypoMatch(guessRaw, answerRaw) {
+      const g = normSmart(guessRaw), a = normSmart(answerRaw);
+      if (!g || !a) return false;
+      if (g === a) return true;
+      const gc = collapseRepeats(g), ac = collapseRepeats(a);
+      if (gc === ac) return true;
+      if (g.length >= 3 && (a.includes(g) || g.includes(a))) return true;
+      if (gc.length >= 3 && (ac.includes(gc) || gc.includes(ac))) return true;
+      const bestDist = Math.min(editDistance(g, a), editDistance(gc, ac));
+      const maxLen = Math.max(gc.length, ac.length);
+      const tolerance = maxLen <= 4 ? 2 : maxLen <= 8 ? 3 : 4;
+      return bestDist <= tolerance;
+    }
+
+    function fireConfetti(count = 24) {
       const colors = ['#0ea5e9', '#10b981', '#f59e0b', '#f43f5e', '#a855f7'];
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
@@ -593,32 +718,55 @@
     }
 
     function getCurrentQ() {
-      const bank = t10Bank[t10Lang] || t10Bank.ar;
-      return bank[t10Idx % bank.length];
+      const list = sectionBank[t10Lang]?.[t10Mode] || sectionBank.ar.games;
+      const idx = (qIndexByMode[t10Mode] || 0) % list.length;
+      return list[idx];
     }
 
-    function resetRound(next = false) {
-      if (next) t10Idx = (t10Idx + 1) % t10Bank[t10Lang].length;
-      t10Found = [];
-      t10Wrong = 0;
-      t10HintUsed = false;
-      t10GameOver = false;
-      lastFoundIdx = -1;
-      t10Msg.textContent = '';
-      t10Input.value = '';
-      renderT10();
-      t10Input.focus();
+    async function startSectionWithLoading(mode, advanceQ = false) {
+      t10Mode = mode;
+      const isAr = t10Lang === 'ar';
+      const label = modeLabels[t10Lang][mode] || mode;
+      t10LoaderText.textContent = isAr ? `جاري تحميل قسم ${label}...` : `Loading ${label}...`;
+      t10Loader.classList.add('show');
+
+      await ensureSectionLoaded(mode);
+
+      setTimeout(() => {
+        const list = sectionBank[t10Lang]?.[t10Mode] || sectionBank.ar.games;
+        if (advanceQ) qIndexByMode[t10Mode] = (qIndexByMode[t10Mode] + 1) % list.length;
+        t10Found = [];
+        t10Wrong = 0;
+        t10HintUsed = false;
+        t10GameOver = false;
+        t10Msg.textContent = '';
+        t10Input.value = '';
+        t10Loader.classList.remove('show');
+        renderT10();
+        t10Input.focus();
+      }, 220);
     }
 
     function renderT10() {
+      const list = sectionBank[t10Lang]?.[t10Mode] || sectionBank.ar.games;
       const item = getCurrentQ();
       const isAr = t10Lang === 'ar';
+      const label = modeLabels[t10Lang][t10Mode] || t10Mode;
+      const curIdx = (qIndexByMode[t10Mode] || 0) % list.length;
 
-      t10Title.textContent = isAr ? 'تحدي Top 10' : 'Top 10 Challenge';
+      t10Title.textContent = isAr ? `تحدي Top 10 — ${label}` : `Top 10 — ${label}`;
+      t10BankCount.textContent = isAr ? `سؤال ${curIdx + 1} من ${list.length}` : `Q ${curIdx + 1} / ${list.length}`;
+
+      modeBtns.forEach(b => {
+        const m = b.dataset.mode;
+        b.classList.toggle('active-mode', m === t10Mode);
+        b.textContent = modeLabels[t10Lang][m];
+      });
+
       t10Input.placeholder = isAr ? 'افتح الكيبورد واكتب تخمينك هنا...' : 'Type your guess here...';
       t10GuessBtn.textContent = isAr ? 'تخمين' : 'Guess';
       t10HintBtn.textContent = isAr ? 'تلميح' : 'Hint';
-      document.getElementById('t10NextBtn').textContent = isAr ? 'السؤال التالي' : 'Next Question';
+      document.getElementById('t10NextBtn').textContent = isAr ? 'سؤال جوه القسم' : 'Next in Section';
       document.getElementById('t10RestartBtn').textContent = isAr ? 'إعادة من الأول' : 'Restart';
       t10Best.textContent = isAr ? `أفضل نتيجة: ${t10BestScore}` : `Best: ${t10BestScore}`;
 
@@ -637,9 +785,7 @@
         const div = document.createElement('div');
         const isFound = t10Found.includes(i);
         div.className = 't10-slot' + (isFound ? ' found' : (t10GameOver ? ' missed' : ''));
-        if (t10GameOver && !isFound) {
-          div.style.animationDelay = `${i * 55}ms`;
-        }
+        if (t10GameOver && !isFound) div.style.animationDelay = `${i * 55}ms`;
         div.textContent = (isFound || t10GameOver) ? `${i + 1}. ${ans}` : `${i + 1}. ؟؟؟؟`;
         t10List.appendChild(div);
       });
@@ -648,23 +794,18 @@
     t10GuessBtn.onclick = () => {
       if (t10GameOver) return;
       const item = getCurrentQ();
-      const g = normGuess(t10Input.value);
-      if (!g) return;
+      const raw = t10Input.value;
+      if (!normSmart(raw)) return;
       const isAr = t10Lang === 'ar';
 
-      const idx = item.a.findIndex((ans, i) => {
-        if (t10Found.includes(i)) return false;
-        const n = normGuess(ans);
-        return n === g || (g.length >= 3 && n.includes(g));
-      });
-
+      const idx = item.a.findIndex((ans, i) => !t10Found.includes(i) && isTypoMatch(raw, ans));
       if (idx !== -1) {
+        const exact = normSmart(raw) === normSmart(item.a[idx]);
         t10Found.push(idx);
-        lastFoundIdx = idx;
-        t10Progress.classList.remove('pop');
-        void t10Progress.offsetWidth;
-        t10Progress.classList.add('pop');
-        fireConfetti(t10Found.length === 10 ? 55 : 18);
+        const card = document.querySelector('#top10 .card');
+        if (card) { card.classList.remove('flash-win'); void card.offsetWidth; card.classList.add('flash-win'); }
+        t10Progress.classList.remove('pop'); void t10Progress.offsetWidth; t10Progress.classList.add('pop');
+        fireConfetti(t10Found.length === 10 ? 75 : 28);
 
         if (t10Found.length > t10BestScore) {
           t10BestScore = t10Found.length;
@@ -672,20 +813,18 @@
         }
         if (t10Found.length === 10) {
           t10GameOver = true;
-          t10Msg.textContent = isAr ? 'ممتاز! جبت الـ 10 إجابات كلهم 🎉' : 'Awesome! You guessed all 10 🎉';
+          t10Msg.textContent = isAr ? 'أسطوري! قفلت الـ 10 إجابات 🎉' : 'Legendary! All 10 unlocked 🎉';
+        } else if (!exact) {
+          t10Msg.textContent = isAr ? `صح! (حسبناها لك: ${item.a[idx]}) ✨` : `Close enough! (${item.a[idx]}) ✨`;
         } else {
           t10Msg.textContent = isAr ? `صح! (${item.a[idx]}) 🔥` : `Correct! (${item.a[idx]}) 🔥`;
         }
       } else {
         t10Wrong++;
-        t10Input.classList.remove('shake');
-        void t10Input.offsetWidth;
-        t10Input.classList.add('shake');
+        t10Input.classList.remove('shake'); void t10Input.offsetWidth; t10Input.classList.add('shake');
         if (t10Wrong >= t10MaxWrong) {
           t10GameOver = true;
-          t10Msg.textContent = isAr
-            ? 'خلصت الـ 5 محاولات! اتكشفت الإجابات، اضغط "إعادة من الأول".'
-            : 'Out of 5 tries! Answers revealed, press Restart.';
+          t10Msg.textContent = isAr ? 'خلصت الـ 5 محاولات! اتكشفت الإجابات، اضغط "إعادة من الأول".' : 'Out of 5 tries! Press Restart.';
         } else {
           t10Msg.textContent = isAr ? 'غلط! جرّب تاني.' : 'Wrong! Try again.';
         }
@@ -710,11 +849,14 @@
       t10Input.focus();
     };
 
+    modeBtns.forEach(btn => btn.onclick = () => startSectionWithLoading(btn.dataset.mode, false));
     t10Input.addEventListener('keydown', (e) => { if (e.key === 'Enter') t10GuessBtn.click(); });
-    t10LangEl.onchange = () => { t10Lang = t10LangEl.value; localStorage.setItem('t10_lang', t10Lang); resetRound(false); };
-    document.getElementById('t10NextBtn').onclick = () => resetRound(true);
-    document.getElementById('t10RestartBtn').onclick = () => resetRound(false);
-    renderT10();
+    t10LangEl.onchange = () => { t10Lang = t10LangEl.value; localStorage.setItem('t10_lang', t10Lang); startSectionWithLoading(t10Mode, false); };
+    document.getElementById('t10NextBtn').onclick = () => startSectionWithLoading(t10Mode, true);
+    document.getElementById('t10RestartBtn').onclick = () => startSectionWithLoading(t10Mode, false);
+
+    // Load default section on start
+    startSectionWithLoading('games', false);
 
     // Hashtags
     const normalizeTag = (raw) => raw.replace(/[#\s]+/g, '_').replace(/^_+|_+$/g, '');
