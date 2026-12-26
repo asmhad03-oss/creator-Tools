@@ -33,11 +33,20 @@
   </div>
 
   <div class="card">
-    <h3>منسّق هاشتاجات يوتيوب وشورتس</h3>
-    <input id="tagsInput" type="text" placeholder="مثال: الحرب العالمية الثانية، تاريخ، شورتس، ASMR" />
+    <h3>توليد وتنسيق هاشتاجات يوتيوب وشورتس</h3>
+    <input id="tagsInput" type="text" placeholder="مثال: الحرب العالمية الثانية، تاريخ، ASMR، وثائقي" />
+    <div class="row">
+      <select id="tagMode">
+        <option value="yt">يوتيوب عادي (بدون إضافات)</option>
+        <option value="shorts">شورتس 9:16 (+ #shorts و #يوتيوب_شورتس)</option>
+      </select>
+    </div>
     <div class="row">
       <button id="genTags" type="button">توليد الهاشتاجات</button>
       <button id="copyTags" type="button">نسخ الهاشتاجات</button>
+    </div>
+    <div class="stats">
+      <span>عدد الهاشتاجات: <strong id="tagCount">0</strong></span>
     </div>
     <div id="tagsOut" class="out"></div>
   </div>
@@ -75,17 +84,26 @@
     });
 
     const tagsInput = document.getElementById('tagsInput');
+    const tagMode = document.getElementById('tagMode');
     const tagsOut = document.getElementById('tagsOut');
+    const tagCount = document.getElementById('tagCount');
+
+    function normalizeTag(raw) {
+      return raw.replace(/[#\s]+/g, '_').replace(/^_+|_+$/g, '');
+    }
+
     document.getElementById('genTags').addEventListener('click', () => {
-      const items = tagsInput.value
-        .split(/[,،\n]+/)
-        .map(s => s.replace(/[#\s]+/g, '_').replace(/^_+|_+$/g, ''))
-        .filter(Boolean);
-      const unique = [...new Set(items)];
+      const rawItems = tagsInput.value.split(/[,،\n]+/).map(normalizeTag).filter(Boolean);
+      if (tagMode.value === 'shorts') {
+        rawItems.push('shorts', 'يوتيوب_شورتس');
+      }
+      const unique = [...new Set(rawItems.map(t => t.toLowerCase() === 'shorts' ? 'shorts' : t))];
+      tagCount.textContent = unique.length;
       tagsOut.textContent = unique.map(t => `#${t}`).join(' ');
     });
+
     document.getElementById('copyTags').addEventListener('click', () => {
-      navigator.clipboard?.writeText(tagsOut.textContent);
+      if (tagsOut.textContent) navigator.clipboard?.writeText(tagsOut.textContent);
     });
 
     const templates = {
