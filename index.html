@@ -3,68 +3,73 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creator Kit — أدوات صانع المحتوى والكتابة</title>
-  <meta name="description" content="أدوات مجانية لصناع المحتوى: عدّاد نصوص وكلمات، حاسبة مدة السكريبت، منسّق هاشتاجات يوتيوب وشورتس، مولّد أفكار وعناوين، ومفكرة محفوظة تلقائياً." />
+  <title>أدوات سريعة — محوّل وحدات، حاسبات، ومؤقّت يومي</title>
+  <meta name="description" content="أدوات مجانية وسريعة للجميع: محوّل وحدات، حاسبة خصم ونسبة مئوية، مؤقّت مذاكرة وعمل، مقسّم فاتورة، ومولّد كلمات مرور." />
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
-      --input-bg: #0f172a;
-      --text: #f8fafc;
+      --in: #0f172a;
+      --txt: #f8fafc;
       --muted: #94a3b8;
       --border: #334155;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --out-text: #93c5fd;
+      --accent: #0ea5e9;
+      --accent-h: #0284c7;
+      --ok: #38bdf8;
     }
     body.light {
       --bg: #f1f5f9;
       --card: #ffffff;
-      --input-bg: #f8fafc;
-      --text: #0f172a;
+      --in: #f8fafc;
+      --txt: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --out-text: #1e40af;
+      --accent: #0284c7;
+      --accent-h: #0369a1;
+      --ok: #0369a1;
     }
     * { box-sizing: border-box; }
     body {
       font-family: system-ui, -apple-system, sans-serif;
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       padding: 16px;
       background: var(--bg);
-      color: var(--text);
-      transition: background 0.2s, color 0.2s;
+      color: var(--txt);
     }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
-    h1 { font-size: 22px; margin: 0; }
-    .subtitle { font-size: 13px; color: var(--muted); margin-top: 4px; }
-    .theme-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 8px;
+    h1 { margin: 0; font-size: 22px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      border-radius: 9px;
+      padding: 10px 14px;
       font-size: 14px;
       cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-h); }
+    .btn.ghost {
+      background: transparent;
+      color: var(--txt);
+      border: 1px solid var(--border);
     }
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .tab-btn {
+    .tab {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
@@ -74,7 +79,7 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .tab-btn.active {
+    .tab.active {
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
@@ -86,396 +91,277 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 16px;
-      margin-bottom: 16px;
     }
-    .card h3 { margin: 0 0 12px 0; font-size: 17px; }
-    textarea, input, select {
+    .card h3 { margin: 0 0 12px; font-size: 17px; }
+    .grid2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    input, select, textarea {
       width: 100%;
-      border-radius: 10px;
+      background: var(--in);
+      color: var(--txt);
       border: 1px solid var(--border);
-      background: var(--input-bg);
-      color: var(--text);
-      padding: 12px;
+      border-radius: 9px;
+      padding: 11px;
       font-size: 15px;
       font-family: inherit;
     }
-    textarea { min-height: 140px; resize: vertical; }
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-    .stat-box {
-      background: var(--input-bg);
-      border: 1px solid var(--border);
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+    .result {
+      margin-top: 14px;
+      padding: 14px;
       border-radius: 10px;
-      padding: 10px;
-      text-align: center;
-    }
-    .stat-box strong { display: block; font-size: 18px; color: var(--out-text); }
-    .stat-box span { font-size: 12px; color: var(--muted); }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    button.action {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    button.action:hover { background: var(--accent-hover); }
-    button.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 14px;
-      font-size: 14px;
-      cursor: pointer;
-    }
-    .out {
-      background: var(--input-bg);
+      background: var(--in);
       border: 1px dashed var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-top: 12px;
-      min-height: 44px;
-      color: var(--out-text);
+      color: var(--ok);
+      font-size: 17px;
+      font-weight: 600;
       word-break: break-word;
-      line-height: 1.7;
     }
-    .idea-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      color: var(--text);
-    }
-    .idea-item:last-child { border-bottom: 0; }
-    .copy-mini {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 12px;
-      cursor: pointer;
-      white-space: nowrap;
+    .timer-big {
+      text-align: center;
+      font-size: 48px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin: 14px 0;
+      color: var(--ok);
     }
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
       background: #10b981;
       color: #fff;
-      padding: 10px 18px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 14px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
-      z-index: 99;
+      transition: opacity .25s;
     }
     .toast.show { opacity: 1; }
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 24px;
-      padding-bottom: 16px;
-    }
   </style>
 </head>
 <body>
-
   <header>
     <div>
-      <h1>Creator Kit — أدوات صانع المحتوى</h1>
-      <div class="subtitle">كل أدوات الكتابة والسكريبت والهاشتاجات في مكان واحد مجاناً</div>
+      <h1>أدوات سريعة</h1>
+      <div class="sub">أدوات يومية مجانية للكل: تحويل، حسابات، مؤقّت، وأمان</div>
     </div>
-    <button class="theme-btn" id="themeToggle" type="button">وضع نهاري</button>
+    <button class="btn ghost" id="themeBtn" type="button">وضع نهاري</button>
   </header>
 
   <nav class="tabs">
-    <button class="tab-btn active" data-tab="counter">العدّاد والسكريبت</button>
-    <button class="tab-btn" data-tab="hashtags">الهاشتاجات</button>
-    <button class="tab-btn" data-tab="ideas">مولّد الأفكار</button>
-    <button class="tab-btn" data-tab="cleaner">تنظيف النص</button>
-    <button class="tab-btn" data-tab="notes">المفكرة</button>
+    <button class="tab active" data-t="conv">محوّل وحدات</button>
+    <button class="tab" data-t="pct">نسبة وخصم</button>
+    <button class="tab" data-t="timer">مؤقّت</button>
+    <button class="tab" data-t="split">تقسيم فاتورة</button>
+    <button class="tab" data-t="pass">كلمة مرور ونص</button>
   </nav>
 
-  <section id="counter" class="panel active">
+  <section id="conv" class="panel active">
     <div class="card">
-      <h3>عدّاد النص + حاسبة مدة الفيديو (السكريبت)</h3>
-      <textarea id="txt" placeholder="اكتب عنوان الفيديو، الوصف، أو السكريبت هنا..."></textarea>
-      <div class="stats">
-        <div class="stat-box"><strong id="chars">0</strong><span>إجمالي الأحرف</span></div>
-        <div class="stat-box"><strong id="noSpace">0</strong><span>بدون مسافات</span></div>
-        <div class="stat-box"><strong id="words">0</strong><span>الكلمات</span></div>
-        <div class="stat-box"><strong id="readTime">0 ث</strong><span>مدة الإلقاء التقريبية</span></div>
-      </div>
-      <div class="row">
-        <button class="action" id="copyBtn" type="button">نسخ النص</button>
-        <button class="secondary" id="clearTxt" type="button">مسح</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="hashtags" class="panel">
-    <div class="card">
-      <h3>توليد وتنسيق هاشتاجات يوتيوب وشورتس</h3>
-      <input id="tagsInput" type="text" placeholder="اكتب الكلمات مفصولة بفاصلة: تاريخ، الحرب العالمية الثانية، وثائقي" />
-      <div class="row">
-        <select id="tagMode">
-          <option value="yt">يوتيوب عادي (بدون إضافات)</option>
-          <option value="shorts">شورتس 9:16 (+ #shorts و #يوتيوب_شورتس)</option>
-          <option value="tiktok">تيك توك / ريلز (+ #اكسبلور و #fyp)</option>
+      <h3>محوّل الوحدات</h3>
+      <div class="grid2">
+        <select id="convCat">
+          <option value="len">الطول</option>
+          <option value="wt">الوزن</option>
+          <option value="temp">الحرارة</option>
         </select>
+        <input id="convVal" type="number" step="any" value="1" placeholder="القيمة" />
       </div>
-      <div class="row">
-        <button class="action" id="genTags" type="button">توليد الهاشتاجات</button>
-        <button class="secondary" id="copyTags" type="button">نسخ الهاشتاجات</button>
+      <div class="grid2" style="margin-top:10px;">
+        <select id="convFrom"></select>
+        <select id="convTo"></select>
       </div>
-      <div class="stats" style="grid-template-columns: 1fr;">
-        <div class="stat-box"><strong id="tagCount">0</strong><span>عدد الهاشتاجات الجاهزة</span></div>
-      </div>
-      <div id="tagsOut" class="out"></div>
+      <div class="result" id="convOut">النتيجة تظهر هنا</div>
     </div>
   </section>
 
-  <section id="ideas" class="panel">
+  <section id="pct" class="panel">
     <div class="card">
-      <h3>مولّد أفكار وعناوين فيديو</h3>
-      <input id="topicInput" type="text" placeholder="اكتب الموضوع (مثال: معركة ستالينجراد أو أسرار المحيط)" />
-      <div class="row">
-        <select id="formatSelect">
-          <option value="shorts">شورتس 9:16 (خطف انتباه)</option>
-          <option value="doc">وثائقي قصير (تحليل وقصة)</option>
-          <option value="asmr">ASMR / بصري هادئ</option>
-        </select>
+      <h3>حاسبة الخصم والنسبة المئوية</h3>
+      <div class="grid2">
+        <input id="priceVal" type="number" step="any" placeholder="السعر أو الرقم الأساسي" />
+        <input id="pctVal" type="number" step="any" placeholder="النسبة %" />
       </div>
       <div class="row">
-        <button class="action" id="genIdeas" type="button">توليد الأفكار</button>
-        <button class="secondary" id="copyAllIdeas" type="button">نسخ الكل</button>
+        <button class="btn" id="calcDisc" type="button">احسب بعد الخصم</button>
+        <button class="btn ghost" id="calcOf" type="button">نسبة من رقم</button>
+        <button class="btn ghost" id="calcAdd" type="button">إضافة نسبة</button>
       </div>
-      <div id="ideasOut" class="out"></div>
+      <div class="result" id="pctOut">النتيجة تظهر هنا</div>
     </div>
   </section>
 
-  <section id="cleaner" class="panel">
+  <section id="timer" class="panel">
     <div class="card">
-      <h3>تنظيف وتنسيق النصوص السريع</h3>
-      <textarea id="cleanTxt" placeholder="الصق أي نص فيه مسافات زيادة أو أسطر فاضية أو كلام إنجليزي..."></textarea>
+      <h3>مؤقّت مذاكرة / عمل / مطبخ</h3>
       <div class="row">
-        <button class="action" id="btnRemoveSpaces" type="button">إزالة المسافات الزيادة</button>
-        <button class="secondary" id="btnRemoveLines" type="button">حذف الأسطر الفاضية</button>
-        <button class="secondary" id="btnUpper" type="button">UPPERCASE</button>
-        <button class="secondary" id="btnLower" type="button">lowercase</button>
-        <button class="action" id="btnCopyClean" type="button">نسخ النتيجة</button>
+        <button class="btn ghost" data-min="5" type="button">5 د</button>
+        <button class="btn ghost" data-min="15" type="button">15 د</button>
+        <button class="btn ghost" data-min="25" type="button">25 د (بومودورو)</button>
+        <button class="btn ghost" data-min="45" type="button">45 د</button>
+      </div>
+      <div class="timer-big" id="timerDisplay">25:00</div>
+      <div class="row" style="justify-content:center;">
+        <button class="btn" id="startTimer" type="button">تشغيل</button>
+        <button class="btn ghost" id="pauseTimer" type="button">إيقاف مؤقت</button>
+        <button class="btn ghost" id="resetTimer" type="button">إعادة ضبط</button>
       </div>
     </div>
   </section>
 
-  <section id="notes" class="panel">
+  <section id="split" class="panel">
     <div class="card">
-      <h3>مفكرة صانع المحتوى (تُحفظ تلقائياً في جهازك)</h3>
-      <textarea id="noteArea" style="min-height: 220px;" placeholder="اكتب أفكار فيديوهاتك أو مسودة السكريبت هنا... حتى لو قفلت المتصفح هتلاقي كلامك محفوظ!"></textarea>
-      <div class="row">
-        <button class="action" id="copyNote" type="button">نسخ المفكرة</button>
-        <button class="secondary" id="clearNote" type="button">مسح المفكرة</button>
+      <h3>مقسّم الفاتورة والإكرامية</h3>
+      <div class="grid2">
+        <input id="billTotal" type="number" step="any" placeholder="إجمالي الفاتورة" />
+        <input id="billPeople" type="number" min="1" value="2" placeholder="عدد الأشخاص" />
+        <input id="billTip" type="number" min="0" value="0" placeholder="إكرامية / خدمة %" />
       </div>
-      <div class="subtitle" id="noteStatus" style="margin-top: 8px;">الحفظ التلقائي مفعّل على متصفحك.</div>
+      <div class="row">
+        <button class="btn" id="calcSplit" type="button">احسب نصيب الفرد</button>
+      </div>
+      <div class="result" id="splitOut">النتيجة تظهر هنا</div>
     </div>
   </section>
 
-  <div id="toast" class="toast">تم النسخ بنجاح!</div>
+  <section id="pass" class="panel">
+    <div class="card">
+      <h3>مولّد كلمة مرور قوية</h3>
+      <div class="row">
+        <input id="passLen" type="number" min="6" max="40" value="14" style="max-width:140px;" />
+        <button class="btn" id="genPass" type="button">توليد كلمة مرور</button>
+        <button class="btn ghost" id="copyPass" type="button">نسخ</button>
+      </div>
+      <div class="result" id="passOut">اضغط توليد</div>
+      <hr style="border:0;border-top:1px solid var(--border);margin:18px 0;" />
+      <h3>عدّاد سريع للنص</h3>
+      <textarea id="txtCount" rows="4" placeholder="اكتب أو الصق أي نص..."></textarea>
+      <div class="sub" id="txtStats" style="margin-top:8px;">0 حرف · 0 كلمة</div>
+    </div>
+  </section>
 
-  <footer>Creator Kit — أدوات مجانية وسريعة لصناع المحتوى</footer>
+  <div class="toast" id="toast">تم النسخ</div>
 
   <script>
     const toast = document.getElementById('toast');
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 1800);
-    }
+    const notify = (m) => { toast.textContent = m; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1600); };
 
-    const themeToggle = document.getElementById('themeToggle');
-    if (localStorage.getItem('ck_theme') === 'light') {
-      document.body.classList.add('light');
-      themeToggle.textContent = 'وضع ليلي';
-    }
-    themeToggle.addEventListener('click', () => {
+    const themeBtn = document.getElementById('themeBtn');
+    if (localStorage.getItem('util_theme') === 'light') { document.body.classList.add('light'); themeBtn.textContent = 'وضع ليلي'; }
+    themeBtn.onclick = () => {
       document.body.classList.toggle('light');
-      const isLight = document.body.classList.contains('light');
-      themeToggle.textContent = isLight ? 'وضع ليلي' : 'وضع نهاري';
-      localStorage.setItem('ck_theme', isLight ? 'light' : 'dark');
-    });
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
-    });
-
-    const txt = document.getElementById('txt');
-    const chars = document.getElementById('chars');
-    const noSpace = document.getElementById('noSpace');
-    const words = document.getElementById('words');
-    const readTime = document.getElementById('readTime');
-
-    function updateCounter() {
-      const v = txt.value;
-      const wCount = v.trim() ? v.trim().split(/\s+/).length : 0;
-      chars.textContent = v.length;
-      noSpace.textContent = v.replace(/\s+/g, '').length;
-      words.textContent = wCount;
-      const totalSec = Math.round((wCount / 130) * 60);
-      if (totalSec < 60) {
-        readTime.textContent = `${totalSec} ث`;
-      } else {
-        const mins = Math.floor(totalSec / 60);
-        const secs = totalSec % 60;
-        readTime.textContent = `${mins} د ${secs} ث`;
-      }
-    }
-    txt.addEventListener('input', updateCounter);
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      if (!txt.value) return;
-      navigator.clipboard?.writeText(txt.value);
-      showToast('تم نسخ النص!');
-    });
-    document.getElementById('clearTxt').addEventListener('click', () => {
-      txt.value = '';
-      updateCounter();
-    });
-
-    const tagsInput = document.getElementById('tagsInput');
-    const tagMode = document.getElementById('tagMode');
-    const tagsOut = document.getElementById('tagsOut');
-    const tagCount = document.getElementById('tagCount');
-
-    function normalizeTag(raw) {
-      return raw.replace(/[#\s]+/g, '_').replace(/^_+|_+$/g, '');
-    }
-
-    document.getElementById('genTags').addEventListener('click', () => {
-      const rawItems = tagsInput.value.split(/[,،\n]+/).map(normalizeTag).filter(Boolean);
-      if (tagMode.value === 'shorts') rawItems.push('shorts', 'يوتيوب_شورتس');
-      if (tagMode.value === 'tiktok') rawItems.push('اكسبلور', 'fyp');
-      const unique = [...new Set(rawItems)];
-      tagCount.textContent = unique.length;
-      tagsOut.textContent = unique.map(t => `#${t}`).join(' ');
-    });
-    document.getElementById('copyTags').addEventListener('click', () => {
-      if (!tagsOut.textContent) return;
-      navigator.clipboard?.writeText(tagsOut.textContent);
-      showToast('تم نسخ الهاشتاجات!');
-    });
-
-    const templates = {
-      shorts: [
-        t => `الغلطة اللي محدش قالهالك عن ${t} في 40 ثانية`,
-        t => `ليه ${t} غيّر اللعبة للأبد؟`,
-        t => `3 حقائق صادمة عن ${t} متعرفهاش`,
-        t => `لو كنت مكانهم في ${t} كنت هتعمل إيه؟`,
-        t => `السر اللي اتخبّى ورا ${t}`
-      ],
-      doc: [
-        t => `تشريح ${t}: القرارات اللي صنعت النتيجة`,
-        t => `ما وراء الكواليس: كيف بدأ وتطوّر ${t}؟`,
-        t => `لماذا فشل الجميع في فهم ${t} حتى الآن؟`,
-        t => `ملف ${t}: النقطة الفاصلة التي لا تُنسى`,
-        t => `من الفكرة إلى الكارثة: قصة ${t}`
-      ],
-      asmr: [
-        t => `${t} — تجربة بصرية وصوتية بدون كلام`,
-        t => `هدوء ${t}: لقطات بطيئة وصوت نقي`,
-        t => `تفاصيل ${t} عن قرب (ASMR)`,
-        t => `استرخاء كامل مع أجواء ${t}`,
-        t => `لحظات صامتة داخل ${t}`
-      ]
+      const light = document.body.classList.contains('light');
+      localStorage.setItem('util_theme', light ? 'light' : 'dark');
+      themeBtn.textContent = light ? 'وضع ليلي' : 'وضع نهاري';
     };
 
-    const topicInput = document.getElementById('topicInput');
-    const formatSelect = document.getElementById('formatSelect');
-    const ideasOut = document.getElementById('ideasOut');
-    let latestIdeas = [];
+    document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+      document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById(b.dataset.t).classList.add('active');
+    });
 
-    document.getElementById('genIdeas').addEventListener('click', () => {
-      const topic = topicInput.value.trim() || 'الموضوع ده';
-      const list = templates[formatSelect.value] || templates.shorts;
-      latestIdeas = list.map(fn => fn(topic));
-      ideasOut.innerHTML = '';
-      latestIdeas.forEach(idea => {
-        const row = document.createElement('div');
-        row.className = 'idea-item';
-        const span = document.createElement('span');
-        span.textContent = idea;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'copy-mini';
-        btn.textContent = 'نسخ';
-        btn.addEventListener('click', () => {
-          navigator.clipboard?.writeText(idea);
-          showToast('تم نسخ الفكرة!');
-        });
-        row.append(span, btn);
-        ideasOut.appendChild(row);
+    const units = {
+      len: { m: ['متر', 1], km: ['كيلومتر', 1000], cm: ['سنتيمتر', 0.01], in: ['إنش', 0.0254], ft: ['قدم', 0.3048] },
+      wt: { kg: ['كيلوجرام', 1], g: ['جرام', 0.001], lb: ['رطل', 0.453592] },
+      temp: { c: ['مئوية °C', 'c'], f: ['فهرنهايت °F', 'f'], k: ['كلفن K', 'k'] }
+    };
+    const convCat = document.getElementById('convCat'), convVal = document.getElementById('convVal');
+    const convFrom = document.getElementById('convFrom'), convTo = document.getElementById('convTo'), convOut = document.getElementById('convOut');
+
+    function fillUnits() {
+      const list = units[convCat.value];
+      convFrom.innerHTML = convTo.innerHTML = '';
+      Object.entries(list).forEach(([k, [label]]) => {
+        convFrom.add(new Option(label, k));
+        convTo.add(new Option(label, k));
       });
-    });
-    document.getElementById('copyAllIdeas').addEventListener('click', () => {
-      if (!latestIdeas.length) return;
-      navigator.clipboard?.writeText(latestIdeas.join('\n'));
-      showToast('تم نسخ كل الأفكار!');
-    });
+      const keys = Object.keys(list);
+      if (keys[1]) convTo.value = keys[1];
+      calcConv();
+    }
+    function calcConv() {
+      const v = parseFloat(convVal.value);
+      if (Number.isNaN(v)) { convOut.textContent = 'أدخل رقمًا صحيحًا'; return; }
+      const cat = convCat.value, f = convFrom.value, t = convTo.value;
+      let res;
+      if (cat === 'temp') {
+        let c = f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15;
+        res = t === 'c' ? c : t === 'f' ? c * 9 / 5 + 32 : c + 273.15;
+      } else {
+        const base = v * units[cat][f][1];
+        res = base / units[cat][t][1];
+      }
+      convOut.textContent = `${v} ${units[cat][f][0]} = ${Number(res.toFixed(4))} ${units[cat][t][0]}`;
+    }
+    convCat.onchange = fillUnits;
+    convVal.oninput = convFrom.onchange = convTo.onchange = calcConv;
+    fillUnits();
 
-    const cleanTxt = document.getElementById('cleanTxt');
-    document.getElementById('btnRemoveSpaces').addEventListener('click', () => {
-      cleanTxt.value = cleanTxt.value.replace(/[ \t]+/g, ' ').trim();
-      showToast('تم تنظيف المسافات!');
-    });
-    document.getElementById('btnRemoveLines').addEventListener('click', () => {
-      cleanTxt.value = cleanTxt.value.split('\n').map(l => l.trim()).filter(Boolean).join('\n');
-      showToast('تم حذف الأسطر الفاضية!');
-    });
-    document.getElementById('btnUpper').addEventListener('click', () => {
-      cleanTxt.value = cleanTxt.value.toUpperCase();
-    });
-    document.getElementById('btnLower').addEventListener('click', () => {
-      cleanTxt.value = cleanTxt.value.toLowerCase();
-    });
-    document.getElementById('btnCopyClean').addEventListener('click', () => {
-      if (!cleanTxt.value) return;
-      navigator.clipboard?.writeText(cleanTxt.value);
-      showToast('تم نسخ النص النظيف!');
-    });
+    const priceVal = document.getElementById('priceVal'), pctVal = document.getElementById('pctVal'), pctOut = document.getElementById('pctOut');
+    const getPP = () => [parseFloat(priceVal.value), parseFloat(pctVal.value)];
+    document.getElementById('calcDisc').onclick = () => {
+      const [p, r] = getPP(); if (isNaN(p) || isNaN(r)) return;
+      const save = p * r / 100;
+      pctOut.textContent = `بعد الخصم: ${(p - save).toFixed(2)} (وفّرت ${save.toFixed(2)})`;
+    };
+    document.getElementById('calcOf').onclick = () => {
+      const [p, r] = getPP(); if (isNaN(p) || isNaN(r)) return;
+      pctOut.textContent = `النسبة تساوي: ${(p * r / 100).toFixed(2)}`;
+    };
+    document.getElementById('calcAdd').onclick = () => {
+      const [p, r] = getPP(); if (isNaN(p) || isNaN(r)) return;
+      pctOut.textContent = `بعد الإضافة: ${(p + p * r / 100).toFixed(2)}`;
+    };
 
-    const noteArea = document.getElementById('noteArea');
-    const noteStatus = document.getElementById('noteStatus');
-    noteArea.value = localStorage.getItem('ck_note') || '';
-    noteArea.addEventListener('input', () => {
-      localStorage.setItem('ck_note', noteArea.value);
-      noteStatus.textContent = 'تم الحفظ تلقائياً في جهازك.';
-    });
-    document.getElementById('copyNote').addEventListener('click', () => {
-      if (!noteArea.value) return;
-      navigator.clipboard?.writeText(noteArea.value);
-      showToast('تم نسخ المفكرة!');
-    });
-    document.getElementById('clearNote').addEventListener('click', () => {
-      noteArea.value = '';
-      localStorage.removeItem('ck_note');
-      noteStatus.textContent = 'تم مسح المفكرة.';
-    });
+    let rem = 25 * 60, iv = null;
+    const disp = document.getElementById('timerDisplay');
+    const renderT = () => { disp.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`; };
+    function beep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(); o.connect(ctx.destination); o.start(); setTimeout(() => { o.stop(); ctx.close(); }, 350);
+      } catch {}
+    }
+    document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { clearInterval(iv); iv = null; rem = +b.dataset.min * 60; renderT(); });
+    document.getElementById('startTimer').onclick = () => {
+      if (iv || rem <= 0) return;
+      iv = setInterval(() => { rem--; renderT(); if (rem <= 0) { clearInterval(iv); iv = null; beep(); notify('انتهى الوقت!'); } }, 1000);
+    };
+    document.getElementById('pauseTimer').onclick = () => { clearInterval(iv); iv = null; };
+    document.getElementById('resetTimer').onclick = () => { clearInterval(iv); iv = null; rem = 25 * 60; renderT(); };
+
+    document.getElementById('calcSplit').onclick = () => {
+      const total = parseFloat(document.getElementById('billTotal').value);
+      const people = Math.max(1, parseInt(document.getElementById('billPeople').value || '1', 10));
+      const tip = Math.max(0, parseFloat(document.getElementById('billTip').value || '0'));
+      if (isNaN(total)) return;
+      const grand = total * (1 + tip / 100);
+      document.getElementById('splitOut').textContent = `الإجمالي: ${grand.toFixed(2)} — نصيب الفرد: ${(grand / people).toFixed(2)}`;
+    };
+
+    const passOut = document.getElementById('passOut');
+    document.getElementById('genPass').onclick = () => {
+      const len = Math.min(40, Math.max(6, parseInt(document.getElementById('passLen').value || '14', 10)));
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*';
+      const arr = new Uint32Array(len); crypto.getRandomValues(arr);
+      passOut.textContent = Array.from(arr, n => chars[n % chars.length]).join('');
+    };
+    document.getElementById('copyPass').onclick = () => { navigator.clipboard?.writeText(passOut.textContent); notify('تم نسخ كلمة المرور'); };
+
+    const txtCount = document.getElementById('txtCount'), txtStats = document.getElementById('txtStats');
+    txtCount.oninput = () => {
+      const v = txtCount.value;
+      const w = v.trim() ? v.trim().split(/\s+/).length : 0;
+      txtStats.textContent = `${v.length} حرف · ${w} كلمة`;
+    };
   </script>
 </body>
 </html>
