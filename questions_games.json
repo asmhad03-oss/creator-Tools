@@ -1,0 +1,14 @@
+{
+  "ar": [
+    {
+      "q": "خمن أشهر 10 ألعاب فيديو في التاريخ",
+      "a": ["ماين كرافت", "جراند ثفت أوتو", "تتريس", "ريد ديد ريدمبشن", "فورتنايت", "ماريو كارت", "بابجي", "كول أوف ديوتي", "جود أوف وور", "ذا لاست أوف أس"]
+    }
+  ],
+  "en": [
+    {
+      "q": "Guess the Top 10 most iconic video games",
+      "a": ["Minecraft", "GTA 5", "Tetris", "Red Dead Redemption 2", "Fortnite", "Mario Kart 8", "PUBG", "Call of Duty", "God of War", "The Last of Us"]
+    }
+  ]
+}
