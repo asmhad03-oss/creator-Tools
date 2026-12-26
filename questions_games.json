@@ -12,3 +12,33 @@
     }
   ]
 }
+{
+  "ar": [
+    {
+      "q": "خمن أشهر 10 ألعاب فيديو في التاريخ",
+      "a": ["ماين كرافت", "جراند ثفت أوتو", "تتريس", "ريد ديد ريدمبشن", "فورتنايت", "ماريو كارت", "بابجي", "كول أوف ديوتي", "جود أوف وور", "ذا لاست أوف أس"]
+    },
+    {
+      "q": "خمن أشهر 10 ألعاب شوتر وأكشن",
+      "a": ["كول أوف ديوتي", "كاونتر سترايك", "فالورانت", "فورتنايت", "بابجي", "أبيكس ليجندز", "باتلفيلد", "أوفرواتش", "رينبو سيكس", "دوم"]
+    },
+    {
+      "q": "خمن أشهر 10 سلاسل ألعاب يابانية",
+      "a": ["ماريو", "فاينل فانتازي", "بوكيمون", "زيلدا", "ريزدنت إيفل", "ميتال جير", "سونيك", "دارك سولز", "مونستر هانتر", "بيرسونا"]
+    }
+  ],
+  "en": [
+    {
+      "q": "Guess the Top 10 most iconic video games",
+      "a": ["Minecraft", "GTA 5", "Tetris", "Red Dead Redemption 2", "Fortnite", "Mario Kart 8", "PUBG", "Call of Duty", "God of War", "The Last of Us"]
+    },
+    {
+      "q": "Guess the Top 10 shooter games",
+      "a": ["Call of Duty", "Counter-Strike", "Valorant", "Fortnite", "PUBG", "Apex Legends", "Battlefield", "Overwatch", "Rainbow Six", "Doom"]
+    },
+    {
+      "q": "Guess the Top 10 Japanese game franchises",
+      "a": ["Mario", "Final Fantasy", "Pokemon", "Zelda", "Resident Evil", "Metal Gear", "Sonic", "Dark Souls", "Monster Hunter", "Persona"]
+    }
+  ]
+}
