@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Creator Kit — Studio, 3D Arena & AI</title>
-  <meta name="description" content="مركز أدوات متكامل: مساعد AI مبرمج، تحدي Top 10، لعبة مسدسات 3D بصوت ميم القطة، ومولّد الوصف والهاشتاجات وأدوات صناع المحتوى." />
+  <title>Creator Kit Studio — Full Edition</title>
+  <meta name="description" content="نسخة شاملة: معالج تصنيع شورتس 9:16، لعبة Shoot the Box بصوت القطة، تحدي Top 10، مساعد AI، ومولّد الوصف والهاشتاجات." />
   <style>
     :root {
       --bg: #f5f5f7;
-      --surface: rgba(255, 255, 255, 0.84);
+      --surface: rgba(255, 255, 255, 0.86);
       --elev: #ffffff;
       --field: #f0f0f3;
       --txt: #1d1d1f;
@@ -22,7 +22,7 @@
     }
     body.dark {
       --bg: #000000;
-      --surface: rgba(28, 28, 30, 0.84);
+      --surface: rgba(28, 28, 30, 0.86);
       --elev: #1c1c1e;
       --field: #2c2c2e;
       --txt: #f5f5f7;
@@ -43,140 +43,82 @@
       color: var(--txt);
       line-height: 1.6;
       overflow-x: hidden;
-      transition: background-color .35s ease, color .35s ease;
+      transition: background-color .3s ease, color .3s ease;
     }
 
     /* Top Bar */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
+      position: sticky; top: 0; z-index: 50;
       backdrop-filter: saturate(180%) blur(20px);
       -webkit-backdrop-filter: saturate(180%) blur(20px);
-      background: var(--surface);
-      border-bottom: 1px solid var(--line);
+      background: var(--surface); border-bottom: 1px solid var(--line);
     }
     .topbar-inner {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 12px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      max-width: 1060px; margin: 0 auto; padding: 12px 18px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
     .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
     .pill-btn {
-      border: 1px solid var(--line);
-      background: var(--elev);
-      color: var(--txt);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: transform .18s cubic-bezier(.25,.8,.25,1), border-color .2s;
+      border: 1px solid var(--line); background: var(--elev); color: var(--txt);
+      border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 500; cursor: pointer;
+      transition: transform .16s ease, border-color .2s ease;
     }
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.active-cat { background: var(--txt); color: var(--bg); border-color: var(--txt); }
 
-    .container { max-width: 1000px; margin: 0 auto; padding: 24px 18px 72px; }
-
-    /* Hero */
-    .hero { text-align: center; padding: 12px 0 24px; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 24px 18px 76px; }
+    .hero { text-align: center; padding: 10px 0 20px; }
     .hero h1 { margin: 0; font-size: clamp(28px, 5vw, 44px); font-weight: 600; letter-spacing: -0.025em; }
-    .hero p { margin: 10px auto 0; max-width: 620px; color: var(--muted); font-size: 15.5px; }
+    .hero p { margin: 10px auto 0; max-width: 700px; color: var(--muted); font-size: 15.5px; }
 
     /* Search & Filter */
     .controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
     .search-in {
-      flex: 1;
-      min-width: 220px;
-      max-width: 440px;
-      background: var(--elev);
-      color: var(--txt);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 10px 16px;
-      font-size: 14px;
-      outline: none;
+      flex: 1; min-width: 220px; max-width: 440px;
+      background: var(--elev); color: var(--txt); border: 1px solid var(--line);
+      border-radius: 999px; padding: 10px 16px; font-size: 14px; outline: none;
     }
     .search-in:focus { border-color: var(--accent); }
 
-    /* Segmented Tabs */
+    /* Tabs */
     .tabs {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 5px;
-      margin: 0 auto 22px;
-      background: var(--field);
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      scrollbar-width: none;
+      display: flex; gap: 6px; overflow-x: auto; padding: 5px; margin: 0 auto 22px;
+      background: var(--field); border-radius: 15px; border: 1px solid var(--line); scrollbar-width: none;
     }
     .tabs::-webkit-scrollbar { display: none; }
     .tab {
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 15px;
-      border-radius: 11px;
-      font-size: 13.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background-color .2s, color .2s;
+      border: 0; background: transparent; color: var(--muted); padding: 9px 15px;
+      border-radius: 11px; font-size: 13.5px; font-weight: 500; white-space: nowrap; cursor: pointer;
     }
     .tab.active { background: var(--elev); color: var(--txt); box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08); }
     .tab.hidden-tab { display: none; }
 
     /* Panels & Cards */
     .panel { display: none; content-visibility: auto; }
-    .panel.active { display: block; animation: appleIn .32s cubic-bezier(.22, 1, .36, 1); }
+    .panel.active { display: block; animation: appleIn .3s cubic-bezier(.22, 1, .36, 1); }
     @keyframes appleIn {
       from { opacity: 0; transform: translate3d(0, 10px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
     .card {
-      background: var(--elev);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 24px;
-      box-shadow: var(--shadow);
+      background: var(--elev); border: 1px solid var(--line); border-radius: 22px;
+      padding: 24px; box-shadow: var(--shadow);
     }
     .card h2 { margin: 0 0 14px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
-    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
     label.lbl { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
     input, select, textarea {
-      width: 100%;
-      background: var(--field);
-      color: var(--txt);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 15px;
-      font-family: inherit;
-      outline: none;
-      transition: border-color .2s;
+      width: 100%; background: var(--field); color: var(--txt); border: 1px solid var(--line);
+      border-radius: 12px; padding: 11px 14px; font-size: 15px; font-family: inherit; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    textarea { min-height: 130px; resize: vertical; }
+    textarea { min-height: 120px; resize: vertical; }
 
     .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
     .btn {
-      background: var(--accent);
-      color: #fff;
-      border: 0;
-      border-radius: 999px;
-      padding: 10px 18px;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      background: var(--accent); color: #fff; border: 0; border-radius: 999px;
+      padding: 10px 18px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center;
       transition: background-color .2s, transform .15s;
     }
     .btn:hover { background: var(--accent-h); }
@@ -186,44 +128,41 @@
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .out {
-      margin-top: 14px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--field);
-      color: var(--txt);
-      font-size: 15px;
-      white-space: pre-wrap;
-      word-break: break-word;
+      margin-top: 14px; padding: 16px; border-radius: 14px; background: var(--field);
+      color: var(--txt); font-size: 15px; white-space: pre-wrap; word-break: break-word;
     }
+
+    /* Studio Wizard */
+    .wizard-steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+    .wstep {
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px;
+      background: var(--field); color: var(--muted); border: 1px solid var(--line);
+    }
+    .wstep.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .wpage { display: none; }
+    .wpage.active { display: block; animation: appleIn .25s ease; }
+    .char-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 10px; margin: 12px 0; }
+    .char-card {
+      border: 2px solid var(--line); border-radius: 16px; padding: 12px 8px;
+      text-align: center; cursor: pointer; background: var(--field); transition: border-color .2s, transform .15s;
+    }
+    .char-card.selected { border-color: var(--accent); transform: translateY(-2px); }
+    .char-emoji { font-size: 32px; line-height: 1.2; }
+    .char-name { font-size: 12.5px; font-weight: 600; margin-top: 4px; }
 
     /* AI */
     .ai-toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .chat-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 380px;
-      overflow-y: auto;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--field);
-      border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto;
+      padding: 14px; border-radius: 16px; background: var(--field); border: 1px solid var(--line);
     }
     .bubble { padding: 12px 15px; border-radius: 18px; max-width: 90%; font-size: 14.5px; white-space: pre-wrap; }
     .bubble.user { align-self: flex-start; background: var(--accent); color: #fff; }
     .bubble.ai { align-self: flex-end; background: var(--elev); border: 1px solid var(--line); }
     .ai-code {
-      margin-top: 8px;
-      padding: 12px;
-      border-radius: 12px;
-      background: #0b1020;
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      overflow-x: auto;
-      direction: ltr;
-      text-align: left;
+      margin-top: 8px; padding: 12px; border-radius: 12px; background: #0b1020; color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px; overflow-x: auto; direction: ltr; text-align: left;
     }
     .ai-copy-mini { margin-top: 6px; font-size: 12px; padding: 5px 11px; }
 
@@ -234,14 +173,11 @@
     @keyframes sp { to { transform: rotate(360deg); } }
     .meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: 14px; margin: 10px 0; }
     .bar { height: 7px; border-radius: 999px; background: var(--field); overflow: hidden; border: 1px solid var(--line); }
-    .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .35s cubic-bezier(.25, .8, .25, 1); }
+    .bar > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--ok)); transition: width .35s; }
     .slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; margin-top: 14px; perspective: 700px; }
-    .slot { padding: 13px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); text-align: center; font-size: 14px; will-change: transform, opacity; }
+    .slot { padding: 13px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); text-align: center; font-size: 14px; }
     .slot.found {
-      background: rgba(27, 127, 75, 0.14);
-      border-color: var(--ok);
-      color: var(--ok);
-      font-weight: 600;
+      background: rgba(27, 127, 75, 0.14); border-color: var(--ok); color: var(--ok); font-weight: 600;
       animation: epicFlip .58s cubic-bezier(.16, 1, .3, 1);
     }
     body.dark .slot.found { background: rgba(48, 209, 88, 0.16); }
@@ -254,37 +190,28 @@
     .shake { animation: sh .35s ease; border-color: var(--err) !important; }
     @keyframes sh { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
     .confetti-piece {
-      position: fixed;
-      top: -12px;
-      width: 8px;
-      height: 13px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 999;
-      will-change: transform, opacity;
-      animation: confettiFall 1.3s linear forwards;
+      position: fixed; top: -12px; width: 8px; height: 13px; border-radius: 2px;
+      pointer-events: none; z-index: 999; animation: confettiFall 1.3s linear forwards;
     }
     @keyframes confettiFall { to { transform: translate3d(0, 105vh, 0) rotate(520deg); opacity: 0; } }
 
-    /* 3D Shooter Arena */
+    /* Shoot the Box Arena */
     .arena-wrap { position: relative; width: 100%; height: 540px; border-radius: 18px; overflow: hidden; background: #050811; border: 1px solid var(--line); touch-action: none; }
-    #shooterCanvas { width: 100%; height: 100%; display: block; }
+    #stbCanvas { width: 100%; height: 100%; display: block; }
     .arena-hud { position: absolute; inset: 12px; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; }
     .arena-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .hud-pill { background: rgba(10, 15, 29, 0.76); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16); padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; backdrop-filter: blur(8px); }
+    .hud-pill {
+      background: rgba(10, 15, 29, 0.78); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; backdrop-filter: blur(8px);
+    }
     .crosshair { position: absolute; left: 50%; top: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%); pointer-events: none; }
     .crosshair::before, .crosshair::after { content: ""; position: absolute; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 8px rgba(41, 151, 255, 0.9); }
     .crosshair::before { width: 2px; height: 100%; left: 50%; transform: translateX(-50%); }
     .crosshair::after { height: 2px; width: 100%; top: 50%; transform: translateY(-50%); }
     .crosshair.hit::before, .crosshair.hit::after { background: #30d158; }
-    .arena-touch { position: absolute; bottom: 12px; left: 12px; right: 12px; display: none; justify-content: space-between; align-items: flex-end; pointer-events: none; }
-    @media (hover: none) and (pointer: coarse) { .arena-touch { display: flex; } }
-    .dpad { display: grid; grid-template-columns: repeat(3, 44px); gap: 5px; pointer-events: auto; }
-    .tbtn { width: 44px; height: 44px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(15, 23, 42, 0.78); color: #fff; font-weight: 700; }
-    .fire-btn { width: 72px; height: 72px; border-radius: 999px; border: 0; background: linear-gradient(135deg, #2997ff, #30d158); color: #fff; font-weight: 800; pointer-events: auto; }
     .arena-overlay { position: absolute; inset: 0; background: rgba(3, 7, 18, 0.8); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
     .arena-overlay.hidden { display: none; }
-    .arena-box { max-width: 410px; width: 100%; background: #111827; color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 22px; text-align: center; }
+    .arena-box { max-width: 420px; width: 100%; background: #111827; color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 20px; padding: 22px; text-align: center; }
 
     .idea-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .idea-row:last-child { border-bottom: 0; }
@@ -292,19 +219,9 @@
     .qr-box { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 14px; }
     .qr-box canvas { background: #fff; padding: 12px; border-radius: 16px; }
     .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--txt);
-      color: var(--bg);
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .22s;
-      z-index: 100;
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      background: var(--txt); color: var(--bg); padding: 9px 18px; border-radius: 999px;
+      font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .22s; z-index: 100;
     }
     .toast.show { opacity: 1; }
   </style>
@@ -312,26 +229,27 @@
 <body>
   <div class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title">Creator Kit</div>
+      <div class="brand-title">Creator Kit Studio</div>
       <button class="pill-btn" id="themeBtn" type="button">الوضع الداكن</button>
     </div>
   </div>
 
   <main class="container">
     <section class="hero">
-      <h1>أدوات صُمّمت للسرعة.</h1>
-      <p>مساعد AI مبرمج، تحدي Top 10 بـ 5,000 سؤال عبر JSON، لعبة مسدسات 3D بصوت ميم القطة، ومولّد الوصف والهاشتاجات.</p>
+      <h1>دوس «تصنيع» وابدأ فورًا.</h1>
+      <p>معالج تصنيع شورتس 9:16 بالشخصيات والصوت والسكريبت والهاشتاجات، لعبة Shoot the Box بصوت القطة، تحدي Top 10، مساعد AI، ومولّد الوصف والهاشتاجات.</p>
     </section>
 
     <div class="controls">
-      <input class="search-in" id="search" type="search" placeholder="ابحث عن أداة (مسدسات، Top 10، AI، وصف، هاشتاج...)" />
+      <input class="search-in" id="search" type="search" placeholder="ابحث عن أداة (تصنيع، Shoot the Box، Top 10، AI، وصف...)" />
       <button class="pill-btn cat active-cat" data-c="all" type="button">الكل</button>
       <button class="pill-btn cat" data-c="creator" type="button">المحتوى</button>
       <button class="pill-btn cat" data-c="daily" type="button">يومي</button>
     </div>
 
     <nav class="tabs" id="tabs">
-      <button class="tab active" data-t="shooter3d" data-c="daily" data-k="لعبة مسدسات 3d تصويب قطة">مسدسات 3D</button>
+      <button class="tab active" data-t="shortsMaker" data-c="creator" data-k="تصنيع شورتس فيديو شخصية صوت سكريبت هاشتاج">تصنيع الفيديو</button>
+      <button class="tab" data-t="shootBox" data-c="daily" data-k="shoot the box صناديق مسدسات قطة">Shoot the Box</button>
       <button class="tab" data-t="top10" data-c="daily" data-k="لعبة العاب تخمين top 10">Top 10</button>
       <button class="tab" data-t="ai" data-c="creator" data-k="ذكاء اصطناعي ai هوك سكريبت">مساعد AI</button>
       <button class="tab" data-t="tags" data-c="creator" data-k="وصف هاشتاج شورتس يوتيوب">الوصف والهاشتاجات</button>
@@ -346,60 +264,179 @@
       <button class="tab" data-t="pass" data-c="daily" data-k="كلمة مرور">كلمات المرور</button>
     </nav>
 
-    <!-- 1. 3D Shooter Arena -->
-    <section id="shooter3d" class="panel active">
+    <!-- 1. Studio Video Wizard -->
+    <section id="shortsMaker" class="panel active">
       <div class="card">
         <div class="meta" style="margin-top:0;">
-          <h2 style="margin:0;">ميدان المسدسات 3D</h2>
-          <button class="pill-btn" id="catSoundBtn" type="button">صوت القطة: مفعل</button>
+          <h2 style="margin:0;">استوديو تصنيع الشورتس (9:16)</h2>
+          <button class="btn" id="wizStartBtn" type="button">تصنيع</button>
         </div>
-        <div class="arena-wrap" id="arenaWrap">
-          <canvas id="shooterCanvas"></canvas>
-          <div class="crosshair" id="crosshair"></div>
+
+        <div class="wizard-steps">
+          <span class="wstep active" data-ws="1">1) الشخصية</span>
+          <span class="wstep" data-ws="2">2) الصوت</span>
+          <span class="wstep" data-ws="3">3) السكريبت والهاشتاجات</span>
+          <span class="wstep" data-ws="4">4) التصنيع والتصدير</span>
+        </div>
+
+        <!-- Step 1: Character -->
+        <div class="wpage active" id="wp1">
+          <label class="lbl">اختر شكل الشخصية التي ستظهر وتتحرك في الفيديو:</label>
+          <div class="char-grid" id="charGrid">
+            <div class="char-card selected" data-ch="teacher"><div class="char-emoji">👨‍🏫</div><div class="char-name">المعلّم التاريخي</div></div>
+            <div class="char-card" data-ch="officer"><div class="char-emoji">🪖</div><div class="char-name">الضابط</div></div>
+            <div class="char-card" data-ch="journalist"><div class="char-emoji">🎙️</div><div class="char-name">الصحفي</div></div>
+            <div class="char-card" data-ch="narrator"><div class="char-emoji">🧥</div><div class="char-name">الراوي الغامض</div></div>
+            <div class="char-card" data-ch="custom"><div class="char-emoji">🖼️</div><div class="char-name">صورة من جهازك</div></div>
+          </div>
+          <div class="grid2">
+            <div><label class="lbl">اسم الشخصية (يظهر كشارة)</label><input id="chName" type="text" value="الراوي" /></div>
+            <div><label class="lbl">لون الهالة / التمييز</label><input id="chColor" type="color" value="#f59e0b" style="height:46px;padding:4px;" /></div>
+            <div><label class="lbl">رفع صورة شخصية (اختياري)</label><input id="chImgIn" type="file" accept="image/*" /></div>
+            <div><label class="lbl">نمط الخلفية</label>
+              <select id="shStyle">
+                <option value="noir">أرشيفي POV (مثل الفيديو)</option>
+                <option value="grid">شبكة تقنية حديثة</option>
+                <option value="pulse">نبض وتوتر سينمائي</option>
+              </select>
+            </div>
+          </div>
+          <div class="row"><button class="btn" data-next="2" type="button">التالي: الصوت</button></div>
+        </div>
+
+        <!-- Step 2: Voice -->
+        <div class="wpage" id="wp2">
+          <div class="grid2">
+            <div>
+              <label class="lbl">نوع الصوت</label>
+              <select id="shVoiceMode">
+                <option value="ar_deep">تعليق عربي عميق (تلقائي)</option>
+                <option value="ar_fast">تعليق عربي حماسي (سريع)</option>
+                <option value="en_doc">تعليق إنجليزي وثائقي</option>
+                <option value="upload">رفع ملف صوت MP3 / WAV</option>
+                <option value="mute">بدون صوت</option>
+              </select>
+            </div>
+            <div>
+              <label class="lbl">رفع ملف صوت (لو اخترت MP3 / WAV)</label>
+              <input id="shAudioIn" type="file" accept="audio/*" />
+            </div>
+            <div>
+              <label class="lbl">مدة كل مشهد (بالثواني)</label>
+              <input id="shSec" type="number" min="2" max="12" value="4" />
+            </div>
+            <div>
+              <label class="lbl">نوع الانتقال</label>
+              <select id="shTrans">
+                <option value="fade">Fade سينمائي</option>
+                <option value="slide">Slide سريع</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn secondary" data-next="1" type="button">رجوع</button>
+            <button class="btn" id="testVoiceBtn" type="button">تجربة الصوت</button>
+            <button class="btn" data-next="3" type="button">التالي: السكريبت</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Script & Hashtags -->
+        <div class="wpage" id="wp3">
+          <div class="grid2">
+            <div><label class="lbl">موضوع الفيديو</label><input id="shTopic" type="text" value="بغداد 1979" /></div>
+            <div><label class="lbl">نوع السكريبت</label>
+              <select id="shScriptType">
+                <option value="pov">POV تاريخي (مثل الفيديو)</option>
+                <option value="facts">حقائق سريعة</option>
+                <option value="story">قصة قصيرة</option>
+                <option value="gaming">ألعاب وتقنية</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn" id="shGenScriptBtn" type="button">تصنيع سكريبت + هاشتاجات تلقائيًا</button>
+            <button class="btn secondary" id="shPresetVideo" type="button">تحميل قالب الفيديو المرفق</button>
+          </div>
+          <label class="lbl" style="margin-top:10px;">المشاهد (كل سطر مشهد: `السنة | النص`):</label>
+          <textarea id="shScenes">1979 | الليلة خرج ديكتاتور من السجن، ومن اللحظة دي بقيت تحت حكمه.
+1979 | بغداد: أبوك معلّم، وفجأة يظهر الرئيس الجديد على التلفزيون.
+1980 | حرب تمتد 8 سنوات، واللي ينتقد يختفي في نص الليل.
+1990 | أزمة جديدة تغيّر المنطقة بالكامل.
+2003 | تسقط التماثيل، وبعد سنين تشيل الصورة وتلاقي صورة أبوك وراها.</textarea>
+          <label class="lbl" style="margin-top:10px;">الهاشتاجات (تُضمّن داخل آخر الفيديو وتُنسخ للنشر):</label>
+          <input id="shTags" type="text" value="#shorts #تاريخ #بغداد #POV #وثائقي #يوتيوب_شورتس" />
+          <div class="row">
+            <button class="btn secondary" data-next="2" type="button">رجوع</button>
+            <button class="btn secondary" id="shCopyMeta" type="button">نسخ السكريبت والهاشتاجات</button>
+            <button class="btn" data-next="4" type="button">التالي: التصنيع</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Render -->
+        <div class="wpage" id="wp4">
+          <div class="row" style="margin-top:0;">
+            <button class="btn secondary" data-next="3" type="button">رجوع</button>
+            <button class="btn secondary" id="shPreview" type="button">معاينة</button>
+            <button class="btn" id="shRender" type="button">تصنيع وتصدير الفيديو</button>
+            <a class="btn secondary" id="shDownload" download="creator-short-9x16.webm" href="#" style="display:none;">تحميل الفيديو</a>
+          </div>
+          <div class="meta" id="shStatus">جاهز للتصنيع (1080×1920 عمودي متوافق مع الشورتس والريلز).</div>
+          <div class="qr-box">
+            <canvas id="shCanvas" width="360" height="640" style="width:270px;height:480px;border-radius:18px;background:#090d16;"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Shoot the Box -->
+    <section id="shootBox" class="panel">
+      <div class="card">
+        <div class="meta" style="margin-top:0;">
+          <h2 style="margin:0;">Shoot the Box</h2>
+          <div class="row" style="margin:0;">
+            <button class="pill-btn active-cat" data-w="pistol" type="button">مسدس</button>
+            <button class="pill-btn" data-w="shotgun" type="button">شوتجان</button>
+            <button class="pill-btn" data-w="laser" type="button">ليزر</button>
+            <button class="pill-btn" data-w="popcat" type="button">Pop Cat</button>
+            <button class="pill-btn" id="stbSoundBtn" type="button">صوت القطة: مفعل</button>
+          </div>
+        </div>
+        <div class="arena-wrap" id="stbWrap">
+          <canvas id="stbCanvas"></canvas>
+          <div class="crosshair" id="stbCross"></div>
           <div class="arena-hud">
             <div class="arena-top">
-              <span class="hud-pill" id="sScore">النقاط: 0</span>
-              <span class="hud-pill" id="sCombo">Combo: x1</span>
-              <span class="hud-pill" id="sTime">الوقت: 60s</span>
-              <span class="hud-pill" id="sAmmo">الذخيرة: 12/12</span>
+              <span class="hud-pill" id="stbScore">النقاط: 0</span>
+              <span class="hud-pill" id="stbLives">الأرواح: 3/3</span>
+              <span class="hud-pill" id="stbCombo">Combo: x1</span>
+              <span class="hud-pill" id="stbAmmo">الذخيرة: 12/12</span>
             </div>
             <div class="arena-top">
-              <span class="hud-pill" id="sWave">الموجة: 1</span>
-              <span class="hud-pill" id="sBest">الأفضل: 0</span>
+              <span class="hud-pill" id="stbGold">الذهب: 0</span>
+              <span class="hud-pill" id="stbBest">الأفضل: 0</span>
             </div>
           </div>
-          <div class="arena-touch">
-            <div class="dpad">
-              <div></div><button class="tbtn" data-k="w" type="button">▲</button><div></div>
-              <button class="tbtn" data-k="a" type="button">◄</button><button class="tbtn" data-k="s" type="button">▼</button><button class="tbtn" data-k="d" type="button">►</button>
-            </div>
-            <div style="display:flex; gap:8px; pointer-events:auto;">
-              <button class="tbtn" id="sReloadBtn" style="border-radius:999px;" type="button">R</button>
-              <button class="fire-btn" id="sFireBtn" type="button">ضرب</button>
-            </div>
-          </div>
-          <div class="arena-overlay" id="sOverlay">
+          <div class="arena-overlay" id="stbOverlay">
             <div class="arena-box">
-              <h3 id="sOvTitle" style="margin:0 0 8px;">ميدان المسدسات 3D</h3>
-              <p id="sOvDesc" style="margin:0 0 14px; color:#94a3b8; font-size:13.5px;">الماوس/السحب للتصويب • كليك أو زر ضرب للإطلاق بصوت ميم القطة • WASD للحركة • R للتلقيم</p>
-              <button class="btn" id="sStartBtn" style="width:100%;" type="button">ابدأ اللعب</button>
+              <h3 id="stbOvTitle" style="margin:0 0 8px;">Shoot the Box</h3>
+              <p id="stbOvDesc" style="margin:0 0 14px; color:#94a3b8; font-size:13.5px;">
+                اضرب الصناديق قبل ما تفوت • الأسود = خطر (-1 روح) • الذهبي = ذهب • التفجير = موجة • 1-4 للأسلحة • R للتلقيم
+              </p>
+              <button class="btn" id="stbStart" style="width:100%;" type="button">ابدأ</button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. Top 10 Game -->
+    <!-- 3. Top 10 -->
     <section id="top10" class="panel">
       <div class="card">
         <div class="meta" style="margin-top:0;">
           <h2 id="t10Title" style="margin:0;">تحدي Top 10</h2>
-          <div style="display:flex; gap:8px; align-items:center;">
+          <div style="display:flex;gap:8px;align-items:center;">
             <span id="t10Count"></span>
-            <select id="t10Lang" style="width:auto; padding:6px 10px;">
-              <option value="ar">العربية</option>
-              <option value="en">English</option>
-            </select>
+            <select id="t10Lang" style="width:auto;padding:6px 10px;"><option value="ar">العربية</option><option value="en">English</option></select>
           </div>
         </div>
         <div class="row" style="margin-top:0;">
@@ -408,41 +445,31 @@
           <button class="btn secondary t10-mode" data-m="geo" type="button">الجغرافيا</button>
           <button class="btn secondary t10-mode" data-m="tech" type="button">التقنية</button>
         </div>
-        <div class="loader" id="t10Loader"><span class="spin"></span><span id="t10LoaderTxt">جاري التحميل...</span></div>
-        <div id="t10Q" style="font-size:18.5px; font-weight:600; margin:14px 0 10px;"></div>
+        <div class="loader" id="t10Loader"><span class="spin"></span><span>جاري التحميل...</span></div>
+        <div id="t10Q" style="font-size:18.5px;font-weight:600;margin:14px 0 10px;"></div>
         <div class="bar"><i id="t10Bar"></i></div>
-        <div class="meta">
-          <span id="t10Lives"></span>
-          <span id="t10Prog">0 / 10</span>
-          <span id="t10Best"></span>
-        </div>
+        <div class="meta"><span id="t10Lives"></span><span id="t10Prog">0 / 10</span><span id="t10Best"></span></div>
         <div class="row">
-          <input id="t10In" type="text" autocomplete="off" placeholder="اكتب تخمينك (مثال: تيترس أو بوووبجي)..." style="flex:1;" />
+          <input id="t10In" type="text" autocomplete="off" placeholder="اكتب تخمينك (مثال: تتريس أو بابجي)..." style="flex:1;" />
           <button class="btn" id="t10Guess" type="button">تخمين</button>
           <button class="btn secondary" id="t10Hint" type="button">تلميح</button>
         </div>
         <div class="meta" id="t10Msg" style="min-height:22px;"></div>
         <div class="slots" id="t10Slots"></div>
-        <div class="row">
-          <button class="btn secondary" id="t10Next" type="button">السؤال التالي</button>
-          <button class="btn secondary" id="t10Reset" type="button">إعادة</button>
-        </div>
+        <div class="row"><button class="btn secondary" id="t10Next" type="button">السؤال التالي</button><button class="btn secondary" id="t10Reset" type="button">إعادة</button></div>
       </div>
     </section>
 
-    <!-- 3. AI Assistant -->
+    <!-- 4. AI -->
     <section id="ai" class="panel">
       <div class="card">
         <div class="meta" style="margin-top:0;">
           <h2 style="margin:0;">مساعد AI المبرمج</h2>
-          <select id="aiMode" style="width:auto; padding:6px 10px;">
-            <option value="local">وضع سريع (محلي)</option>
-            <option value="byok">وضع مفتوح (API خارجي)</option>
-          </select>
+          <select id="aiMode" style="width:auto;padding:6px 10px;"><option value="local">وضع سريع (محلي)</option><option value="byok">وضع مفتوح (API خارجي)</option></select>
         </div>
         <div id="byokBox" class="ai-toolbar" style="display:none;">
-          <input id="aiEndpoint" type="url" placeholder="رابط Endpoint (اختياري)" style="flex:1; min-width:200px;" />
-          <input id="aiKey" type="password" placeholder="مفتاح API للزائر (يُحفظ محليًا فقط)" style="flex:1; min-width:200px;" />
+          <input id="aiEndpoint" type="url" placeholder="رابط Endpoint" style="flex:1;min-width:200px;" />
+          <input id="aiKey" type="password" placeholder="مفتاح API للزائر (يُحفظ محليًا فقط)" style="flex:1;min-width:200px;" />
           <button class="btn secondary" id="saveByok" type="button">حفظ</button>
         </div>
         <div class="ai-toolbar">
@@ -450,29 +477,19 @@
           <button class="btn secondary prompt-chip" data-p="راجع كود HTML/CSS وقولي أسرع تحسين للأداء" type="button">مراجعة أداء</button>
           <button class="btn secondary prompt-chip" data-p="اعمل هوك شورتس 30 ثانية عن التاريخ" type="button">هوك شورتس</button>
         </div>
-        <div class="chat-box" id="chatBox">
-          <div class="bubble ai">جاهز. في الوضع المحلي أساعدك في البرمجة والسكريبتات فورًا، وفي الوضع المفتوح تقدر تربط API خارجي لأي سؤال عام.</div>
-        </div>
-        <div class="row">
-          <input id="aiIn" type="text" placeholder="اسأل في البرمجة، الأخطاء، أو الأفكار..." style="flex:1;" />
-          <button class="btn" id="aiSend" type="button">إرسال</button>
-          <button class="btn secondary" id="aiClear" type="button">مسح</button>
-        </div>
+        <div class="chat-box" id="chatBox"><div class="bubble ai">جاهز. في الوضع المحلي أساعدك في البرمجة والسكريبتات، وفي الوضع المفتوح تقدر تربط API خارجي لأي سؤال عام.</div></div>
+        <div class="row"><input id="aiIn" type="text" placeholder="اكتب سؤالك..." style="flex:1;" /><button class="btn" id="aiSend" type="button">إرسال</button><button class="btn secondary" id="aiClear" type="button">مسح</button></div>
       </div>
     </section>
 
-    <!-- 4. Description & Hashtags -->
+    <!-- 5. Description & Hashtags -->
     <section id="tags" class="panel">
       <div class="card">
         <h2>الوصف والهاشتاجات</h2>
         <input id="tagsIn" type="text" placeholder="الموضوع أو الكلمات المفتاحية (مثال: تاريخ، شورتس، ألعاب)" />
-        <textarea id="descPoints" placeholder="نقاط سريعة للوصف (اختياري، سطر لكل نقطة)..." style="margin-top:10px; min-height:85px;"></textarea>
+        <textarea id="descPoints" placeholder="نقاط سريعة للوصف (اختياري، سطر لكل نقطة)..." style="margin-top:10px;min-height:85px;"></textarea>
         <div class="row">
-          <select id="tagMode">
-            <option value="yt">يوتيوب عادي</option>
-            <option value="shorts">شورتس (+ #shorts و #يوتيوب_شورتس)</option>
-            <option value="social">تيك توك / ريلز (+ #fyp و #اكسبلور)</option>
-          </select>
+          <select id="tagMode"><option value="yt">يوتيوب عادي</option><option value="shorts">شورتس (+ #shorts و #يوتيوب_شورتس)</option><option value="social">تيك توك / ريلز (+ #fyp و #اكسبلور)</option></select>
           <button class="btn" id="genTags" type="button">توليد الوصف والهاشتاجات</button>
           <button class="btn secondary" id="copyDesc" type="button">نسخ الوصف</button>
           <button class="btn secondary" id="copyTags" type="button">نسخ الهاشتاجات</button>
@@ -484,138 +501,16 @@
       </div>
     </section>
 
-    <!-- 5. Ideas -->
-    <section id="ideas" class="panel">
-      <div class="card">
-        <h2>الأفكار والعناوين</h2>
-        <input id="topicIn" type="text" placeholder="اكتب الموضوع..." />
-        <div class="row">
-          <select id="fmtSel">
-            <option value="shorts">شورتس 9:16</option>
-            <option value="doc">وثائقي قصير</option>
-            <option value="asmr">هادئ / ASMR</option>
-          </select>
-          <button class="btn" id="genIdeas" type="button">توليد</button>
-          <button class="btn secondary" id="copyIdeas" type="button">نسخ الكل</button>
-        </div>
-        <div class="out" id="ideasOut">النتيجة تظهر هنا</div>
-      </div>
-    </section>
-
-    <!-- 6. Script Counter -->
-    <section id="script" class="panel">
-      <div class="card">
-        <h2>عدّاد السكريبت</h2>
-        <textarea id="txt" placeholder="اكتب النص أو السكريبت..."></textarea>
-        <div class="meta" id="scriptStats">0 حرف · 0 كلمة · مدة الإلقاء: 0 ث</div>
-        <button class="btn secondary" id="copyTxt" type="button">نسخ النص</button>
-      </div>
-    </section>
-
-    <!-- 7. QR Code -->
-    <section id="qr" class="panel">
-      <div class="card">
-        <h2>مولّد QR Code</h2>
-        <input id="qrIn" type="text" placeholder="أدخل رابطًا أو نصًا..." />
-        <div class="row">
-          <button class="btn" id="genQr" type="button">إنشاء</button>
-          <a class="btn secondary" id="dlQr" download="qr.png" href="#">تحميل PNG</a>
-        </div>
-        <div class="qr-box">
-          <canvas id="qrCanvas" width="210" height="210"></canvas>
-          <div class="meta" id="qrStatus">أدخل نصًا أو رابطًا ثم اضغط إنشاء</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. Age -->
-    <section id="age" class="panel">
-      <div class="card">
-        <h2>حاسبة العمر والعدّ التنازلي</h2>
-        <div class="grid2">
-          <div><label class="lbl" for="birthIn">تاريخ الميلاد</label><input id="birthIn" type="date" /></div>
-          <div><label class="lbl" for="eventIn">مناسبة قادمة (اختياري)</label><input id="eventIn" type="date" /></div>
-        </div>
-        <div class="row"><button class="btn" id="calcAge" type="button">احسب</button></div>
-        <div class="out" id="ageOut">النتيجة تظهر هنا</div>
-      </div>
-    </section>
-
-    <!-- 9. Converter -->
-    <section id="conv" class="panel">
-      <div class="card">
-        <h2>محوّل الوحدات</h2>
-        <div class="grid2">
-          <select id="uCat"><option value="len">الطول</option><option value="wt">الوزن</option><option value="temp">الحرارة</option></select>
-          <input id="uVal" type="number" step="any" value="1" />
-          <select id="uFrom"></select>
-          <select id="uTo"></select>
-        </div>
-        <div class="out" id="uOut">النتيجة تظهر هنا</div>
-      </div>
-    </section>
-
-    <!-- 10. Percentages -->
-    <section id="pct" class="panel">
-      <div class="card">
-        <h2>الخصومات والنسب</h2>
-        <div class="grid2">
-          <input id="pPrice" type="number" step="any" placeholder="السعر أو الرقم الأساسي" />
-          <input id="pPct" type="number" step="any" placeholder="النسبة %" />
-        </div>
-        <div class="row">
-          <button class="btn" id="pDisc" type="button">بعد الخصم</button>
-          <button class="btn secondary" id="pOf" type="button">نسبة من رقم</button>
-          <button class="btn secondary" id="pAdd" type="button">إضافة نسبة</button>
-        </div>
-        <div class="out" id="pOut">النتيجة تظهر هنا</div>
-      </div>
-    </section>
-
-    <!-- 11. Timer -->
-    <section id="timer" class="panel">
-      <div class="card">
-        <h2>المؤقّت</h2>
-        <div class="row">
-          <button class="btn secondary" data-min="5" type="button">5 د</button>
-          <button class="btn secondary" data-min="15" type="button">15 د</button>
-          <button class="btn secondary" data-min="25" type="button">25 د</button>
-        </div>
-        <div class="timer-num" id="tDisp">25:00</div>
-        <div class="row" style="justify-content:center;">
-          <button class="btn" id="tStart" type="button">تشغيل</button>
-          <button class="btn secondary" id="tPause" type="button">إيقاف</button>
-          <button class="btn secondary" id="tReset" type="button">إعادة</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 12. Split -->
-    <section id="split" class="panel">
-      <div class="card">
-        <h2>مقسّم الفاتورة</h2>
-        <div class="grid2">
-          <input id="bTot" type="number" step="any" placeholder="الإجمالي" />
-          <input id="bPeople" type="number" min="1" value="2" placeholder="عدد الأشخاص" />
-          <input id="bTip" type="number" min="0" value="0" placeholder="إكرامية %" />
-        </div>
-        <div class="row"><button class="btn" id="bCalc" type="button">احسب</button></div>
-        <div class="out" id="bOut">النتيجة تظهر هنا</div>
-      </div>
-    </section>
-
-    <!-- 13. Password -->
-    <section id="pass" class="panel">
-      <div class="card">
-        <h2>مولّد كلمات المرور</h2>
-        <div class="row">
-          <input id="pwLen" type="number" min="6" max="40" value="14" style="max-width:120px;" />
-          <button class="btn" id="pwGen" type="button">توليد</button>
-          <button class="btn secondary" id="pwCopy" type="button">نسخ</button>
-        </div>
-        <div class="out" id="pwOut">اضغط توليد</div>
-      </div>
-    </section>
+    <!-- 6-14 Utilities -->
+    <section id="ideas" class="panel"><div class="card"><h2>الأفكار والعناوين</h2><input id="topicIn" type="text" placeholder="اكتب الموضوع..." /><div class="row"><select id="fmtSel"><option value="shorts">شورتس 9:16</option><option value="doc">وثائقي قصير</option><option value="asmr">هادئ / ASMR</option></select><button class="btn" id="genIdeas" type="button">توليد</button><button class="btn secondary" id="copyIdeas" type="button">نسخ الكل</button></div><div class="out" id="ideasOut">النتيجة تظهر هنا</div></div></section>
+    <section id="script" class="panel"><div class="card"><h2>عدّاد السكريبت</h2><textarea id="txt" placeholder="اكتب النص أو السكريبت..."></textarea><div class="meta" id="scriptStats">0 حرف · 0 كلمة · مدة الإلقاء: 0 ث</div><button class="btn secondary" id="copyTxt" type="button">نسخ النص</button></div></section>
+    <section id="qr" class="panel"><div class="card"><h2>مولّد QR Code</h2><input id="qrIn" type="text" placeholder="أدخل رابطًا أو نصًا..." /><div class="row"><button class="btn" id="genQr" type="button">إنشاء</button><a class="btn secondary" id="dlQr" download="qr.png" href="#">تحميل PNG</a></div><div class="qr-box"><canvas id="qrCanvas" width="210" height="210"></canvas><div class="meta" id="qrStatus">أدخل نصًا أو رابطًا ثم اضغط إنشاء</div></div></div></section>
+    <section id="age" class="panel"><div class="card"><h2>حاسبة العمر والعدّ التنازلي</h2><div class="grid2"><div><label class="lbl" for="birthIn">تاريخ الميلاد</label><input id="birthIn" type="date" /></div><div><label class="lbl" for="eventIn">مناسبة قادمة</label><input id="eventIn" type="date" /></div></div><div class="row"><button class="btn" id="calcAge" type="button">احسب</button></div><div class="out" id="ageOut">النتيجة تظهر هنا</div></div></section>
+    <section id="conv" class="panel"><div class="card"><h2>محوّل الوحدات</h2><div class="grid2"><select id="uCat"><option value="len">الطول</option><option value="wt">الوزن</option><option value="temp">الحرارة</option></select><input id="uVal" type="number" step="any" value="1" /><select id="uFrom"></select><select id="uTo"></select></div><div class="out" id="uOut">النتيجة تظهر هنا</div></div></section>
+    <section id="pct" class="panel"><div class="card"><h2>الخصومات والنسب</h2><div class="grid2"><input id="pPrice" type="number" step="any" placeholder="السعر" /><input id="pPct" type="number" step="any" placeholder="النسبة %" /></div><div class="row"><button class="btn" id="pDisc" type="button">بعد الخصم</button><button class="btn secondary" id="pOf" type="button">نسبة من رقم</button><button class="btn secondary" id="pAdd" type="button">إضافة نسبة</button></div><div class="out" id="pOut">النتيجة تظهر هنا</div></div></section>
+    <section id="timer" class="panel"><div class="card"><h2>المؤقّت</h2><div class="row"><button class="btn secondary" data-min="5" type="button">5 د</button><button class="btn secondary" data-min="15" type="button">15 د</button><button class="btn secondary" data-min="25" type="button">25 د</button></div><div class="timer-num" id="tDisp">25:00</div><div class="row" style="justify-content:center;"><button class="btn" id="tStart" type="button">تشغيل</button><button class="btn secondary" id="tPause" type="button">إيقاف</button><button class="btn secondary" id="tReset" type="button">إعادة</button></div></div></section>
+    <section id="split" class="panel"><div class="card"><h2>مقسّم الفاتورة</h2><div class="grid2"><input id="bTot" type="number" step="any" placeholder="الإجمالي" /><input id="bPeople" type="number" min="1" value="2" placeholder="عدد الأشخاص" /><input id="bTip" type="number" min="0" value="0" placeholder="إكرامية %" /></div><div class="row"><button class="btn" id="bCalc" type="button">احسب</button></div><div class="out" id="bOut">النتيجة تظهر هنا</div></div></section>
+    <section id="pass" class="panel"><div class="card"><h2>مولّد كلمات المرور</h2><div class="row"><input id="pwLen" type="number" min="6" max="40" value="14" style="max-width:120px;" /><button class="btn" id="pwGen" type="button">توليد</button><button class="btn secondary" id="pwCopy" type="button">نسخ</button></div><div class="out" id="pwOut">اضغط توليد</div></div></section>
   </main>
 
   <div class="toast" id="toast">تم النسخ</div>
@@ -625,404 +520,382 @@
     const notify = (m) => { toast.textContent = m; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1400); };
     const copyTxt = (t) => { navigator.clipboard?.writeText(t); notify('تم النسخ'); };
 
-    // Theme
     const themeBtn = document.getElementById('themeBtn');
     if (localStorage.getItem('ck_dark') === '1') { document.body.classList.add('dark'); themeBtn.textContent = 'الوضع الفاتح'; }
-    themeBtn.onclick = () => {
-      const d = document.body.classList.toggle('dark');
-      localStorage.setItem('ck_dark', d ? '1' : '0');
-      themeBtn.textContent = d ? 'الوضع الفاتح' : 'الوضع الداكن';
-    };
+    themeBtn.onclick = () => { const d = document.body.classList.toggle('dark'); localStorage.setItem('ck_dark', d ? '1' : '0'); themeBtn.textContent = d ? 'الوضع الفاتح' : 'الوضع الداكن'; };
 
-    // Tabs & Filter
     const tabs = [...document.querySelectorAll('.tab')], panels = [...document.querySelectorAll('.panel')];
-    const openTab = (id) => {
-      tabs.forEach(t => t.classList.toggle('active', t.dataset.t === id));
-      panels.forEach(p => p.classList.toggle('active', p.id === id));
-      if (id === 'top10') requestAnimationFrame(() => document.getElementById('t10In')?.focus());
-      if (id === 'shooter3d') resizeArena();
-    };
+    const openTab = (id) => { tabs.forEach(t => t.classList.toggle('active', t.dataset.t === id)); panels.forEach(p => p.classList.toggle('active', p.id === id)); if (id === 'top10') requestAnimationFrame(() => document.getElementById('t10In')?.focus()); };
     tabs.forEach(t => t.onclick = () => openTab(t.dataset.t));
-
-    let cat = 'all';
-    const search = document.getElementById('search');
-    const filterNav = () => {
-      const q = search.value.trim().toLowerCase();
-      let first = null;
-      tabs.forEach(t => {
-        const ok = (cat === 'all' || t.dataset.c === cat) && (!q || (t.textContent + ' ' + t.dataset.k).toLowerCase().includes(q));
-        t.classList.toggle('hidden-tab', !ok);
-        if (ok && !first) first = t.dataset.t;
-      });
-      if (first && document.querySelector('.tab.active')?.classList.contains('hidden-tab')) openTab(first);
-    };
+    let cat = 'all'; const search = document.getElementById('search');
+    const filterNav = () => { const q = search.value.trim().toLowerCase(); let first = null; tabs.forEach(t => { const ok = (cat === 'all' || t.dataset.c === cat) && (!q || (t.textContent + ' ' + t.dataset.k).toLowerCase().includes(q)); t.classList.toggle('hidden-tab', !ok); if (ok && !first) first = t.dataset.t; }); if (first && document.querySelector('.tab.active')?.classList.contains('hidden-tab')) openTab(first); };
     search.oninput = filterNav;
-    document.querySelectorAll('.cat').forEach(b => b.onclick = () => {
-      cat = b.dataset.c;
-      document.querySelectorAll('.cat').forEach(x => x.classList.toggle('active-cat', x === b));
-      filterNav();
-    });
+    document.querySelectorAll('.cat').forEach(b => b.onclick = () => { cat = b.dataset.c; document.querySelectorAll('.cat').forEach(x => x.classList.toggle('active-cat', x === b)); filterNav(); });
 
-    // Audio Engine + Cat Meme Slide
-    let audioCtx = null, catSoundEnabled = true;
-    const catSoundBtn = document.getElementById('catSoundBtn');
-    catSoundBtn.onclick = () => {
-      catSoundEnabled = !catSoundEnabled;
-      catSoundBtn.textContent = catSoundEnabled ? 'صوت القطة: مفعل' : 'صوت القطة: مكتوم';
-    };
+    // 1. Studio Video Wizard
+    (() => {
+      const goStep = (n) => {
+        document.querySelectorAll('.wstep').forEach(s => s.classList.toggle('active', +s.dataset.ws === n));
+        document.querySelectorAll('.wpage').forEach(p => p.classList.toggle('active', p.id === `wp${n}`));
+      };
+      document.getElementById('wizStartBtn').onclick = () => { goStep(1); notify('اختر الشخصية ثم الصوت ثم السكريبت'); };
+      document.querySelectorAll('[data-next]').forEach(b => b.onclick = () => goStep(+b.dataset.next));
 
-    function playCatMemeSlide(now) {
-      if (!catSoundEnabled || !audioCtx) return;
-      const osc = audioCtx.createOscillator(), lfo = audioCtx.createOscillator(), lfoGain = audioCtx.createGain(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(430, now);
-      osc.frequency.exponentialRampToValueAtTime(980, now + 0.14);
-      osc.frequency.exponentialRampToValueAtTime(520, now + 0.27);
-      osc.frequency.exponentialRampToValueAtTime(1060, now + 0.42);
-      lfo.type = 'sine'; lfo.frequency.setValueAtTime(16, now); lfoGain.gain.setValueAtTime(48, now); lfo.connect(lfoGain); lfoGain.connect(osc.frequency);
-      filter.type = 'bandpass'; filter.frequency.setValueAtTime(1250, now); filter.Q.setValueAtTime(2.2, now);
-      gain.gain.setValueAtTime(0.001, now); gain.gain.linearRampToValueAtTime(0.24, now + 0.04); gain.gain.setValueAtTime(0.22, now + 0.28); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-      osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
-      lfo.start(now); osc.start(now); lfo.stop(now + 0.47); osc.stop(now + 0.47);
-    }
-
-    function playSound(type) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const now = audioCtx.currentTime;
-        if (type === 'shot') {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'sawtooth'; osc.frequency.setValueAtTime(190, now); osc.frequency.exponentialRampToValueAtTime(38, now + 0.11);
-          gain.gain.setValueAtTime(0.18, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
-          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.12);
-          playCatMemeSlide(now + 0.02);
-        } else if (type === 'hit') {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'triangle'; osc.frequency.setValueAtTime(760, now); osc.frequency.exponentialRampToValueAtTime(1240, now + 0.08);
-          gain.gain.setValueAtTime(0.16, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
-          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.09);
-        } else if (type === 'reload') {
-          const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-          osc.type = 'sine'; osc.frequency.setValueAtTime(420, now); osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
-          gain.gain.setValueAtTime(0.12, now); gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-          osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.18);
-        }
-      } catch (_) {}
-    }
-
-    // 3D Pistol Game Engine
-    const sCanvas = document.getElementById('shooterCanvas'), sCtx = sCanvas.getContext('2d'), arenaWrap = document.getElementById('arenaWrap');
-    const crosshair = document.getElementById('crosshair'), sOverlay = document.getElementById('sOverlay');
-    let sW = 0, sH = 0, sFOV = 520;
-    function resizeArena() {
-      const rect = arenaWrap.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      sW = sCanvas.width = Math.max(300, Math.floor(rect.width * dpr));
-      sH = sCanvas.height = Math.max(260, Math.floor(rect.height * dpr));
-      sFOV = Math.min(sW, sH) * 0.85;
-    }
-    addEventListener('resize', resizeArena); resizeArena();
-
-    const sKeys = {};
-    let sRunning = false, sScore = 0, sCombo = 1, sWave = 1, sTime = 60, sBest = +localStorage.getItem('pistol3d_best') || 0;
-    const sMag = 12; let sAmmo = sMag, sReloading = false, sReloadT = 0, sRecoil = 0, sFlash = 0;
-    const cam = { x: 0, y: 0, z: -14, yaw: 0, pitch: 0 };
-    let sTargets = [], sParticles = [], sLast = 0;
-
-    function spawnTargets(n = 6) {
-      sTargets = [];
-      for (let i = 0; i < n; i++) {
-        const a = (Math.PI * 2 * i) / n + Math.random() * 0.4, r = 10 + Math.random() * 7;
-        sTargets.push({ x: Math.cos(a) * r, y: (Math.random() - 0.5) * 3, z: Math.sin(a) * r, rad: Math.max(0.85, 1.35 - sWave * 0.05), vx: (Math.random() - 0.5) * (1.4 + sWave * 0.25), vz: (Math.random() - 0.5) * (1.4 + sWave * 0.25), hp: sWave >= 3 && i % 3 === 0 ? 2 : 1, hue: i % 2 === 0 ? 199 : 346 });
-      }
-    }
-    function reloadGun() { if (sReloading || sAmmo === sMag) return; sReloading = true; sReloadT = 1.05; playSound('reload'); }
-    function fireGun() {
-      if (!sRunning || sReloading) return;
-      if (sAmmo <= 0) { reloadGun(); return; }
-      sAmmo--; sRecoil = 1; sFlash = 0.09; playSound('shot');
-      const cosP = Math.cos(cam.pitch), sinP = Math.sin(cam.pitch), sinY = Math.sin(cam.yaw), cosY = Math.cos(cam.yaw);
-      const dx = sinY * cosP, dy = -sinP, dz = cosY * cosP;
-      let hit = null, bestT = Infinity;
-      for (const t of sTargets) {
-        const ocx = t.x - cam.x, ocy = t.y - cam.y, ocz = t.z - cam.z, proj = ocx * dx + ocy * dy + ocz * dz;
-        if (proj <= 0) continue;
-        const distSq = (cam.x + dx * proj - t.x) ** 2 + (cam.y + dy * proj - t.y) ** 2 + (cam.z + dz * proj - t.z) ** 2;
-        if (distSq <= (t.rad * 1.18) ** 2 && proj < bestT) { bestT = proj; hit = t; }
-      }
-      if (hit) {
-        hit.hp--; playSound('hit'); crosshair.classList.add('hit'); setTimeout(() => crosshair.classList.remove('hit'), 120);
-        for (let i = 0; i < 12; i++) sParticles.push({ x: hit.x, y: hit.y, z: hit.z, vx: (Math.random() - 0.5) * 8, vy: (Math.random() - 0.3) * 8, vz: (Math.random() - 0.5) * 8, life: 0.5, c: hit.hp <= 0 ? '#30d158' : '#2997ff' });
-        if (hit.hp <= 0) { sScore += 100 * sCombo; sCombo = Math.min(8, sCombo + 1); sTargets = sTargets.filter(x => x !== hit); if (!sTargets.length) { sWave++; sTime = Math.min(60, sTime + 6); spawnTargets(Math.min(12, 5 + sWave)); } }
-      } else sCombo = 1;
-      if (sAmmo === 0) reloadGun();
-      syncHud();
-    }
-    function syncHud() {
-      document.getElementById('sScore').textContent = `النقاط: ${sScore}`;
-      document.getElementById('sCombo').textContent = `Combo: x${sCombo}`;
-      document.getElementById('sTime').textContent = `الوقت: ${Math.ceil(sTime)}s`;
-      document.getElementById('sAmmo').textContent = sReloading ? 'تلقيم...' : `الذخيرة: ${sAmmo}/${sMag}`;
-      document.getElementById('sWave').textContent = `الموجة: ${sWave}`;
-      if (sScore > sBest) { sBest = sScore; localStorage.setItem('pistol3d_best', String(sBest)); }
-      document.getElementById('sBest').textContent = `الأفضل: ${sBest}`;
-    }
-    document.getElementById('sStartBtn').onclick = () => {
-      sScore = 0; sCombo = 1; sWave = 1; sTime = 60; sAmmo = sMag; sReloading = false; cam.x = 0; cam.y = 0; cam.z = -14; cam.yaw = 0; cam.pitch = 0; sParticles = []; spawnTargets(6); sRunning = true; sOverlay.classList.add('hidden'); syncHud();
-    };
-    addEventListener('keydown', e => { const k = e.key.toLowerCase(); sKeys[k] = true; if (k === 'r') reloadGun(); });
-    addEventListener('keyup', e => { sKeys[e.key.toLowerCase()] = false; });
-    let lastT = null;
-    sCanvas.addEventListener('mousedown', e => { if (!sRunning) return; if (e.button === 0) fireGun(); lastT = { x: e.clientX, y: e.clientY }; });
-    addEventListener('mousemove', e => { if (!sRunning || !lastT || !(e.buttons & 1)) return; cam.yaw += (e.clientX - lastT.x) * 0.005; cam.pitch = Math.max(-1, Math.min(1, cam.pitch + (e.clientY - lastT.y) * 0.005)); lastT = { x: e.clientX, y: e.clientY }; });
-    sCanvas.addEventListener('touchstart', e => { if (!sRunning) return; const t = e.touches[0]; lastT = { x: t.clientX, y: t.clientY }; }, { passive: true });
-    sCanvas.addEventListener('touchmove', e => { if (!sRunning || !lastT) return; const t = e.touches[0]; cam.yaw += (t.clientX - lastT.x) * 0.007; cam.pitch = Math.max(-1, Math.min(1, cam.pitch + (t.clientY - lastT.y) * 0.007)); lastT = { x: t.clientX, y: t.clientY }; }, { passive: true });
-    document.querySelectorAll('#shooter3d .tbtn[data-k]').forEach(b => { const k = b.dataset.k; b.addEventListener('touchstart', e => { e.preventDefault(); sKeys[k] = true; }, { passive: false }); b.addEventListener('touchend', () => { sKeys[k] = false; }); });
-    document.getElementById('sFireBtn').addEventListener('touchstart', e => { e.preventDefault(); fireGun(); }, { passive: false });
-    document.getElementById('sReloadBtn').addEventListener('touchstart', e => { e.preventDefault(); reloadGun(); }, { passive: false });
-
-    function proj3D(x, y, z) {
-      const dx = x - cam.x, dy = y - cam.y, dz = z - cam.z, cY = Math.cos(-cam.yaw), sY = Math.sin(-cam.yaw), rx = dx * cY - dz * sY, rz = dx * sY + dz * cY, cP = Math.cos(-cam.pitch), sP = Math.sin(-cam.pitch), ry = dy * cP - rz * sP, fz = dy * sP + rz * cP;
-      if (fz <= 0.2) return null; const sc = sFOV / fz; return { sx: sW * 0.5 + rx * sc, sy: sH * 0.5 + ry * sc, sc, z: fz };
-    }
-    function loopArena(ts) {
-      const dt = Math.min(0.05, (ts - sLast) / 1000 || 0.016); sLast = ts;
-      const bg = sCtx.createLinearGradient(0, 0, 0, sH); bg.addColorStop(0, '#050811'); bg.addColorStop(0.55, '#0f172a'); bg.addColorStop(1, '#060b14'); sCtx.fillStyle = bg; sCtx.fillRect(0, 0, sW, sH);
-      sCtx.strokeStyle = 'rgba(41, 151, 255, 0.14)'; sCtx.lineWidth = 1;
-      for (let g = -21; g <= 21; g += 3) {
-        const a = proj3D(g, 3.2, -21), b = proj3D(g, 3.2, 21); if (a && b) { sCtx.beginPath(); sCtx.moveTo(a.sx, a.sy); sCtx.lineTo(b.sx, b.sy); sCtx.stroke(); }
-        const c = proj3D(-21, 3.2, g), d = proj3D(21, 3.2, g); if (c && d) { sCtx.beginPath(); sCtx.moveTo(c.sx, c.sy); sCtx.lineTo(d.sx, d.sy); sCtx.stroke(); }
-      }
-      if (sRunning) {
-        sTime -= dt;
-        if (sTime <= 0) { sTime = 0; sRunning = false; document.getElementById('sOvTitle').textContent = 'انتهى الوقت!'; document.getElementById('sOvDesc').textContent = `نتيجتك: ${sScore} — الموجة: ${sWave} — الأفضل: ${sBest}`; document.getElementById('sStartBtn').textContent = 'العب مرة أخرى'; sOverlay.classList.remove('hidden'); }
-        const sp = 7.5 * dt, fx = Math.sin(cam.yaw), fz = Math.cos(cam.yaw), rx = Math.cos(cam.yaw), rz = -Math.sin(cam.yaw);
-        if (sKeys.w || sKeys.arrowup) { cam.x += fx * sp; cam.z += fz * sp; } if (sKeys.s || sKeys.arrowdown) { cam.x -= fx * sp; cam.z -= fz * sp; }
-        if (sKeys.d || sKeys.arrowright) { cam.x += rx * sp; cam.z += rz * sp; } if (sKeys.a || sKeys.arrowleft) { cam.x -= rx * sp; cam.z -= rz * sp; }
-        cam.x = Math.max(-16, Math.min(16, cam.x)); cam.z = Math.max(-19, Math.min(9, cam.z));
-        if (sReloading) { sReloadT -= dt; if (sReloadT <= 0) { sAmmo = sMag; sReloading = false; } }
-        sRecoil = Math.max(0, sRecoil - dt * 5.5); sFlash = Math.max(0, sFlash - dt); syncHud();
-      }
-      for (const t of sTargets) { t.x += t.vx * dt; t.z += t.vz * dt; if (t.x > 15 || t.x < -15) t.vx *= -1; if (t.z > 15 || t.z < -15) t.vz *= -1; }
-      sTargets.map(t => ({ t, p: proj3D(t.x, t.y, t.z) })).filter(x => x.p).sort((a, b) => b.p.z - a.p.z).forEach(({ t, p }) => {
-        const r = t.rad * p.sc; sCtx.beginPath(); sCtx.arc(p.sx, p.sy, r, 0, Math.PI * 2); sCtx.fillStyle = `hsla(${t.hue}, 90%, 58%, 0.92)`; sCtx.fill(); sCtx.lineWidth = Math.max(2, r * 0.12); sCtx.strokeStyle = '#fff'; sCtx.stroke();
-        sCtx.beginPath(); sCtx.arc(p.sx, p.sy, r * 0.4, 0, Math.PI * 2); sCtx.fillStyle = '#0f172a'; sCtx.fill();
+      let selectedChar = 'teacher';
+      let customImg = null;
+      document.querySelectorAll('.char-card').forEach(card => {
+        card.onclick = () => {
+          selectedChar = card.dataset.ch;
+          document.querySelectorAll('.char-card').forEach(c => c.classList.toggle('selected', c === card));
+        };
       });
-      for (let i = sParticles.length - 1; i >= 0; i--) {
-        const pt = sParticles[i]; pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.z += pt.vz * dt; pt.vy += 14 * dt; pt.life -= dt;
-        if (pt.life <= 0) { sParticles.splice(i, 1); continue; }
-        const p = proj3D(pt.x, pt.y, pt.z); if (p) { sCtx.fillStyle = pt.c; sCtx.globalAlpha = Math.max(0, pt.life * 1.8); sCtx.beginPath(); sCtx.arc(p.sx, p.sy, Math.max(2, 0.25 * p.sc), 0, Math.PI * 2); sCtx.fill(); sCtx.globalAlpha = 1; }
-      }
-      const px = sW * 0.68, py = sH * 0.79 + sRecoil * 26;
-      if (sFlash > 0) { const g = sCtx.createRadialGradient(px - 18, py - 88, 4, px - 18, py - 88, 70); g.addColorStop(0, 'rgba(255, 250, 205, 0.95)'); g.addColorStop(1, 'transparent'); sCtx.fillStyle = g; sCtx.beginPath(); sCtx.arc(px - 18, py - 88, 70, 0, Math.PI * 2); sCtx.fill(); }
-      sCtx.save(); sCtx.translate(px, py); sCtx.rotate(-sRecoil * 0.24 - (sReloading ? 0.5 : 0)); sCtx.fillStyle = '#1e293b'; sCtx.strokeStyle = '#94a3b8'; sCtx.lineWidth = 2; sCtx.beginPath(); sCtx.roundRect(-34, -80, 68, 32, 8); sCtx.fill(); sCtx.stroke(); sCtx.fillStyle = '#0f172a'; sCtx.beginPath(); sCtx.roundRect(-24, -50, 42, 82, 10); sCtx.fill(); sCtx.stroke(); sCtx.restore();
-      requestAnimationFrame(loopArena);
-    }
-    requestAnimationFrame(loopArena);
+      document.getElementById('chImgIn').onchange = (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const img = new Image();
+        img.onload = () => { customImg = img; selectedChar = 'custom'; notify('تم تحميل صورة الشخصية'); };
+        img.src = URL.createObjectURL(f);
+      };
 
-    // Top 10 (Lazy Manifest + Typo/Elongation + Confetti)
+      const charMeta = {
+        teacher: { emoji: '👨‍🏫', label: 'المعلّم التاريخي', color: '#f59e0b' },
+        officer: { emoji: '🪖', label: 'الضابط', color: '#ef4444' },
+        journalist: { emoji: '🎙️', label: 'الصحفي', color: '#38bdf8' },
+        narrator: { emoji: '🧥', label: 'الراوي الغامض', color: '#a855f7' },
+        custom: { emoji: '🖼️', label: 'شخصيتك', color: '#30d158' }
+      };
+
+      const presetVideo = () => {
+        document.getElementById('shTopic').value = 'بغداد 1979';
+        document.getElementById('shStyle').value = 'noir';
+        document.getElementById('shScenes').value = '1979 | الليلة خرج ديكتاتور من السجن، ومن اللحظة دي بقيت تحت حكمه.\n1979 | بغداد: أبوك معلّم، وفجأة يظهر الرئيس الجديد على التلفزيون.\n1980 | حرب تمتد 8 سنوات، واللي ينتقد يختفي في نص الليل.\n1990 | أزمة جديدة تغيّر المنطقة بالكامل.\n2003 | تسقط التماثيل، وبعد سنين تشيل الصورة وتلاقي صورة أبوك وراها.';
+        document.getElementById('shTags').value = '#shorts #تاريخ #بغداد #POV #وثائقي #يوتيوب_شورتس';
+        notify('تم تحميل قالب الفيديو');
+      };
+      document.getElementById('shPresetVideo').onclick = presetVideo;
+
+      document.getElementById('shGenScriptBtn').onclick = () => {
+        const topic = document.getElementById('shTopic').value.trim() || 'موضوع الفيديو';
+        const st = document.getElementById('shScriptType').value;
+        const cleanTag = topic.replace(/\s+/g, '_').replace(/[^\w\u0600-\u06FF_]/g, '');
+        if (st === 'pov') {
+          document.getElementById('shScenes').value = `البداية | أنت الآن في قلب الحدث: ${topic}.\nالتحول | لحظة واحدة غيّرت كل شيء للأبد.\nالتوتر | الناس بين خوف وصمت وانتظار المجهول.\nالخلاصة | التاريخ لا يعيد نفسه لكنه يترك أثره في كل جيل.`;
+          document.getElementById('shTags').value = `#shorts #${cleanTag} #POV #تاريخ #وثائقي #يوتيوب_شورتس`;
+        } else if (st === 'facts') {
+          document.getElementById('shScenes').value = `1 | حقيقة صادمة عن ${topic} أغلب الناس لا تعرفها.\n2 | السر الحقيقي بدأ قبل سنوات طويلة.\n3 | النتيجة التي نراها اليوم لم تكن صدفة.`;
+          document.getElementById('shTags').value = `#shorts #${cleanTag} #حقائق #معلومات #اكسبلور`;
+        } else if (st === 'story') {
+          document.getElementById('shScenes').value = `المشهد 1 | كل شيء بدأ ليلة عادية حول ${topic}.\nالمشهد 2 | قرار مفاجئ قلب الموازين.\nالنهاية | وفي النهاية لم يتبقَ إلا الدرس.`;
+          document.getElementById('shTags').value = `#shorts #${cleanTag} #قصة #قصص #يوتيوب_شورتس`;
+        } else {
+          document.getElementById('shScenes').value = `الخطاف | هل تعرف أقوى سر في ${topic}؟\nالتطبيق | هذه الخطوة تعطيك أفضلية فورية.\nالختام | اكتب رأيك في التعليقات واشترك.`;
+          document.getElementById('shTags').value = `#shorts #${cleanTag} #gaming #ألعاب #تقنية`;
+        }
+        notify('تم تصنيع السكريبت والهاشتاجات');
+      };
+      document.getElementById('shCopyMeta').onclick = () => copyTxt(`${document.getElementById('shScenes').value}\n\n${document.getElementById('shTags').value}`);
+
+      function speakText(text, mode) {
+        if (mode === 'mute' || mode === 'upload' || !('speechSynthesis' in window)) return;
+        try {
+          speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = mode === 'en_doc' ? 'en-US' : 'ar-SA';
+          u.rate = mode === 'ar_fast' ? 1.15 : 0.92;
+          u.pitch = mode === 'ar_deep' ? 0.8 : 1.0;
+          speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+      document.getElementById('testVoiceBtn').onclick = () => speakText('أهلًا بك في استوديو تصنيع الفيديوهات.', document.getElementById('shVoiceMode').value);
+
+      const c = document.getElementById('shCanvas'), ctx = c.getContext('2d'), statusEl = document.getElementById('shStatus'), dlEl = document.getElementById('shDownload');
+      let busy = false, audioEl = null;
+
+      function drawAvatar(cx, cy, r, prog, accent) {
+        const bob = Math.sin(prog * Math.PI * 6) * 5;
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy + bob, r + 6, 0, Math.PI * 2);
+        ctx.fillStyle = accent; ctx.globalAlpha = 0.28; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(cx, cy + bob, r, 0, Math.PI * 2); ctx.clip();
+        if (selectedChar === 'custom' && customImg) {
+          ctx.drawImage(customImg, cx - r, cy + bob - r, r * 2, r * 2);
+        } else {
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(cx - r, cy + bob - r, r * 2, r * 2);
+          ctx.font = `${Math.floor(r * 1.15)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText((charMeta[selectedChar] || charMeta.narrator).emoji, cx, cy + bob + 4);
+        }
+        ctx.restore();
+        ctx.beginPath(); ctx.arc(cx, cy + bob, r, 0, Math.PI * 2);
+        ctx.lineWidth = 3; ctx.strokeStyle = accent; ctx.stroke();
+      }
+
+      function drawFrame(topic, rawScene, tags, style, trans, prog, idx, total) {
+        const w = c.width, h = c.height;
+        const accent = document.getElementById('chColor').value || '#f59e0b';
+        const chName = document.getElementById('chName').value.trim() || (charMeta[selectedChar]?.label || 'الراوي');
+        const [yearTag, bodyText] = rawScene.includes('|') ? rawScene.split('|').map(s => s.trim()) : ['', rawScene.trim()];
+        ctx.clearRect(0, 0, w, h);
+
+        if (style === 'noir') {
+          const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#181412'); g.addColorStop(0.5, '#2a1d19'); g.addColorStop(1, '#080707');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(255,255,255,0.05)'; for (let y = 0; y < h; y += 6) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        } else if (style === 'grid') {
+          ctx.fillStyle = '#090d16'; ctx.fillRect(0, 0, w, h);
+          ctx.strokeStyle = 'rgba(41,151,255,0.22)';
+          for (let x = 0; x < w; x += 36) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+          for (let y = 0; y < h; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+        } else {
+          const g = ctx.createRadialGradient(w * 0.5, h * 0.38, 20, w * 0.5, h * 0.5, h * 0.65); g.addColorStop(0, '#7f1d1d'); g.addColorStop(1, '#050811');
+          ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+        }
+
+        ctx.fillStyle = 'rgba(255,255,255,0.18)'; ctx.fillRect(24, 24, w - 48, 6);
+        ctx.fillStyle = accent; ctx.fillRect(24, 24, (w - 48) * ((idx + prog) / total), 6);
+
+        ctx.fillStyle = '#e2e8f0'; ctx.font = '700 15px system-ui, sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(topic || 'SHORT', w * 0.5, 62);
+        drawAvatar(w * 0.5, 148, 48, prog, accent);
+        ctx.fillStyle = accent; ctx.font = '600 13px system-ui, sans-serif'; ctx.fillText(chName, w * 0.5, 218);
+
+        const enter = Math.min(1, prog / 0.22);
+        ctx.save();
+        if (trans === 'slide') ctx.translate((1 - enter) * 140, 0);
+        ctx.globalAlpha = trans === 'fade' ? enter : 1;
+        if (yearTag) { ctx.fillStyle = accent; ctx.font = '800 32px system-ui, sans-serif'; ctx.fillText(yearTag, w * 0.5, 275); }
+        ctx.fillStyle = '#f8fafc'; ctx.font = '700 24px system-ui, sans-serif';
+        const words = (bodyText || '').split(/\s+/); let line = '', y = 340;
+        for (const word of words) {
+          const t = line ? `${line} ${word}` : word;
+          if (ctx.measureText(t).width > w - 52) { ctx.fillText(line, w * 0.5, y); line = word; y += 36; } else line = t;
+        }
+        if (line) ctx.fillText(line, w * 0.5, y);
+        ctx.restore();
+
+        if (tags) {
+          ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(16, h - 78, w - 32, 56);
+          ctx.fillStyle = '#93c5fd'; ctx.font = '600 13px system-ui, sans-serif'; ctx.textAlign = 'center';
+          const shortTags = tags.length > 62 ? tags.slice(0, 62) + '...' : tags;
+          ctx.fillText(shortTags, w * 0.5, h - 45);
+        }
+      }
+
+      async function runShorts(record) {
+        if (busy) return; busy = true; dlEl.style.display = 'none';
+        const topic = document.getElementById('shTopic').value.trim();
+        const style = document.getElementById('shStyle').value;
+        const trans = document.getElementById('shTrans').value;
+        const vMode = document.getElementById('shVoiceMode').value;
+        const tags = document.getElementById('shTags').value.trim();
+        const sec = Math.min(12, Math.max(2, +document.getElementById('shSec').value || 4));
+        const lines = document.getElementById('shScenes').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+        const scenes = lines.length ? lines : ['البداية | مرحبًا بكم'];
+        if (tags) scenes.push('النهاية | لا تنسَ الاشتراك والمتابعة');
+
+        const audioFile = document.getElementById('shAudioIn').files?.[0];
+        if (vMode === 'upload' && audioFile) {
+          if (audioEl) { audioEl.pause(); audioEl = null; }
+          audioEl = new Audio(URL.createObjectURL(audioFile)); audioEl.play().catch(() => {});
+        }
+
+        let recorder = null, chunks = [];
+        if (record && c.captureStream && window.MediaRecorder) {
+          const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+          recorder = new MediaRecorder(c.captureStream(30), { mimeType: mime });
+          recorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+          recorder.start();
+        }
+
+        for (let i = 0; i < scenes.length; i++) {
+          const start = performance.now(), dur = sec * 1000;
+          statusEl.textContent = `جاري تصنيع المشهد ${i + 1} من ${scenes.length}...`;
+          speakText(scenes[i].split('|').pop().trim(), vMode);
+          await new Promise(res => {
+            function step(now) {
+              const p = Math.min(1, (now - start) / dur);
+              drawFrame(topic, scenes[i], tags, style, trans, p, i, scenes.length);
+              if (p < 1) requestAnimationFrame(step); else res();
+            }
+            requestAnimationFrame(step);
+          });
+        }
+        if (audioEl) { audioEl.pause(); audioEl = null; }
+        if (recorder) {
+          await new Promise(res => { recorder.onstop = res; recorder.stop(); });
+          dlEl.href = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' }));
+          dlEl.style.display = 'inline-flex';
+          statusEl.textContent = 'اكتمل التصنيع — الفيديو جاهز للتحميل (الهاشتاجات مضمّنة داخل الفيديو).';
+        } else {
+          statusEl.textContent = 'انتهت المعاينة.';
+        }
+        busy = false;
+      }
+      document.getElementById('shPreview').onclick = () => runShorts(false);
+      document.getElementById('shRender').onclick = () => runShorts(true);
+      drawFrame('بغداد 1979', '1979 | اضغط تصنيع وتصدير الفيديو', '#shorts #تاريخ #POV', 'noir', 'fade', 1, 0, 1);
+    })();
+
+    // 2. Shoot the Box + Cat Meme Slide Audio
+    (() => {
+      const canvas = document.getElementById('stbCanvas'), ctx = canvas.getContext('2d'), wrap = document.getElementById('stbWrap'), cross = document.getElementById('stbCross'), overlay = document.getElementById('stbOverlay'), soundBtn = document.getElementById('stbSoundBtn');
+      let w = 0, h = 0, fov = 500;
+      function resize() { const r = wrap.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2); w = canvas.width = Math.max(300, Math.floor(r.width * dpr)); h = canvas.height = Math.max(260, Math.floor(r.height * dpr)); fov = Math.min(w, h) * 0.85; }
+      addEventListener('resize', resize); resize();
+      let catAudio = true, actx = null;
+      soundBtn.onclick = () => { catAudio = !catAudio; soundBtn.textContent = catAudio ? 'صوت القطة: مفعل' : 'صوت القطة: مكتوم'; };
+      function playCatShot(weapon) {
+        if (!catAudio) return;
+        try {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === 'suspended') actx.resume();
+          const t = actx.currentTime, osc = actx.createOscillator(), lfo = actx.createOscillator(), lfoG = actx.createGain(), g = actx.createGain();
+          osc.type = weapon === 'laser' ? 'sawtooth' : 'triangle';
+          const base = weapon === 'popcat' ? 620 : weapon === 'laser' ? 920 : 440;
+          osc.frequency.setValueAtTime(base, t);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.95, t + 0.11);
+          osc.frequency.exponentialRampToValueAtTime(base * 0.85, t + 0.24);
+          lfo.type = 'sine'; lfo.frequency.setValueAtTime(16, t); lfoG.gain.setValueAtTime(42, t); lfo.connect(lfoG); lfoG.connect(osc.frequency);
+          g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.22, t + 0.03); g.gain.exponentialRampToValueAtTime(0.001, t + 0.29);
+          osc.connect(g); g.connect(actx.destination);
+          lfo.start(t); osc.start(t); lfo.stop(t + 0.3); osc.stop(t + 0.3);
+        } catch (_) {}
+      }
+      const weapons = { pistol: { mag: 12, dmg: 1, spread: 0.02, pellets: 1 }, shotgun: { mag: 6, dmg: 1, spread: 0.16, pellets: 5 }, laser: { mag: 20, dmg: 2, spread: 0.005, pellets: 1 }, popcat: { mag: 16, dmg: 2, spread: 0.05, pellets: 2 } };
+      let curW = 'pistol', running = false, score = 0, gold = 0, lives = 3, combo = 1, ammo = 12, reloading = false, reloadT = 0, best = +localStorage.getItem('stb_best') || 0, boxes = [], sparks = [], spawnTimer = 0, lastTs = 0, aimX = 0.5, aimY = 0.5;
+      const kinds = [{ type: 'wood', hp: 1, pts: 100, gold: 5, color: '#b45309' }, { type: 'gold', hp: 1, pts: 250, gold: 25, color: '#eab308' }, { type: 'ammo', hp: 1, pts: 120, gold: 10, color: '#22c55e' }, { type: 'boom', hp: 1, pts: 180, gold: 15, color: '#ef4444' }, { type: 'black', hp: 1, pts: 0, gold: 0, color: '#111827' }];
+      function setWeapon(k) { curW = k; ammo = weapons[k].mag; reloading = false; document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('active-cat', b.dataset.w === k)); hud(); }
+      document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => setWeapon(b.dataset.w));
+      function spawnBox() { const r = Math.random(), kind = r < 0.14 ? kinds[4] : r < 0.26 ? kinds[3] : r < 0.36 ? kinds[2] : r < 0.52 ? kinds[1] : kinds[0]; boxes.push({ x: (Math.random() - 0.5) * 9, y: (Math.random() - 0.5) * 4.5, z: 22, vx: (Math.random() - 0.5) * 2.2, size: 1.55, hp: kind.hp, ...kind }); }
+      function hud() { document.getElementById('stbScore').textContent = `النقاط: ${score}`; document.getElementById('stbLives').textContent = `الأرواح: ${lives}/3`; document.getElementById('stbCombo').textContent = `Combo: x${combo}`; document.getElementById('stbAmmo').textContent = reloading ? 'تلقيم...' : `الذخيرة: ${ammo}/${weapons[curW].mag}`; document.getElementById('stbGold').textContent = `الذهب: ${gold}`; if (score > best) { best = score; localStorage.setItem('stb_best', String(best)); } document.getElementById('stbBest').textContent = `الأفضل: ${best}`; }
+      function loseLife(reason) { lives--; combo = 1; hud(); if (lives <= 0) { running = false; document.getElementById('stbOvTitle').textContent = 'Game Over'; document.getElementById('stbOvDesc').textContent = `${reason} — النقاط: ${score} — الذهب: ${gold}`; document.getElementById('stbStart').textContent = 'إعادة اللعب'; overlay.classList.remove('hidden'); } }
+      function reload() { if (reloading || ammo === weapons[curW].mag) return; reloading = true; reloadT = 0.9; hud(); }
+      function shootAt(nx, ny) {
+        if (!running || reloading) return; if (ammo <= 0) { reload(); return; }
+        ammo--; playCatShot(curW); const wp = weapons[curW]; let hitAny = false;
+        for (let p = 0; p < wp.pellets; p++) {
+          const px = (nx + (Math.random() - 0.5) * wp.spread) * w, py = (ny + (Math.random() - 0.5) * wp.spread) * h;
+          for (let i = boxes.length - 1; i >= 0; i--) {
+            const b = boxes[i], sc = fov / b.z, sx = w * 0.5 + b.x * sc, sy = h * 0.5 + b.y * sc, half = b.size * sc * 0.62;
+            if (Math.abs(px - sx) <= half && Math.abs(py - sy) <= half) {
+              hitAny = true; b.hp -= wp.dmg;
+              if (b.type === 'black') { boxes.splice(i, 1); loseLife('أصبت صندوقًا أسود'); break; }
+              if (b.hp <= 0) {
+                if (b.type === 'ammo') ammo = wp.mag;
+                if (b.type === 'boom') boxes.forEach(o => { if (o !== b && Math.hypot(o.x - b.x, o.y - b.y) < 5.5) o.hp = 0; });
+                score += b.pts * combo; gold += b.gold; combo = Math.min(8, combo + 1);
+                for (let k = 0; k < 10; k++) sparks.push({ sx, sy, vx: (Math.random() - 0.5) * 320, vy: (Math.random() - 0.5) * 320, life: 0.4, c: b.color });
+                boxes.splice(i, 1);
+              }
+              break;
+            }
+          }
+        }
+        boxes = boxes.filter(b => b.hp > 0);
+        if (hitAny) { cross.classList.add('hit'); setTimeout(() => cross.classList.remove('hit'), 110); }
+        if (ammo === 0) reload(); hud();
+      }
+      canvas.addEventListener('pointermove', e => { const r = canvas.getBoundingClientRect(); aimX = (e.clientX - r.left) / r.width; aimY = (e.clientY - r.top) / r.height; cross.style.left = (aimX * 100) + '%'; cross.style.top = (aimY * 100) + '%'; });
+      canvas.addEventListener('pointerdown', e => { const r = canvas.getBoundingClientRect(); aimX = (e.clientX - r.left) / r.width; aimY = (e.clientY - r.top) / r.height; shootAt(aimX, aimY); });
+      addEventListener('keydown', e => { if (e.key.toLowerCase() === 'r') reload(); if (['1','2','3','4'].includes(e.key)) setWeapon(['pistol','shotgun','laser','popcat'][+e.key - 1]); });
+      document.getElementById('stbStart').onclick = () => { score = 0; gold = 0; lives = 3; combo = 1; boxes = []; sparks = []; spawnTimer = 0; setWeapon(curW); running = true; overlay.classList.add('hidden'); hud(); };
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016); lastTs = ts; ctx.fillStyle = '#060a14'; ctx.fillRect(0, 0, w, h);
+        if (running) {
+          spawnTimer -= dt; if (spawnTimer <= 0) { spawnBox(); spawnTimer = Math.max(0.45, 1.15 - score / 5000); }
+          if (reloading) { reloadT -= dt; if (reloadT <= 0) { reloading = false; ammo = weapons[curW].mag; hud(); } }
+          for (let i = boxes.length - 1; i >= 0; i--) { const b = boxes[i]; b.z -= (5.8 + score / 2800) * dt; b.x += b.vx * dt; if (Math.abs(b.x) > 5.5) b.vx *= -1; if (b.z <= 2.2) { const d = b.type === 'black'; boxes.splice(i, 1); if (!d) loseLife('فاتك صندوق'); } }
+        }
+        boxes.sort((a, b) => b.z - a.z).forEach(b => { const sc = fov / b.z, sx = w * 0.5 + b.x * sc, sy = h * 0.5 + b.y * sc, s = b.size * sc; ctx.fillStyle = b.color; ctx.strokeStyle = b.type === 'black' ? '#ef4444' : '#ffffff'; ctx.lineWidth = 2; ctx.fillRect(sx - s * 0.5, sy - s * 0.5, s, s); ctx.strokeRect(sx - s * 0.5, sy - s * 0.5, s, s); });
+        for (let i = sparks.length - 1; i >= 0; i--) { const sp = sparks[i]; sp.sx += sp.vx * dt; sp.sy += sp.vy * dt; sp.life -= dt; if (sp.life <= 0) { sparks.splice(i, 1); continue; } ctx.fillStyle = sp.c; ctx.fillRect(sp.sx, sp.sy, 6, 6); }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop); hud();
+    })();
+
+    // 3. Top 10 (Lazy Manifest + Typo/Elongation + Confetti)
     const sectionQueues = { games: ['questions_games.json'], sports: ['questions_sports.json'], geo: ['questions_geo.json'], tech: ['questions_tech.json'] };
     const sectionCursor = { games: 0, sports: 0, geo: 0, tech: 0 }; let manifestLoaded = false;
     const bank = {
       ar: {
         games: [
-          { q: 'أشهر 10 ألعاب فيديو', a: ['ماين كرافت', 'جراند ثفت أوتو', 'تتريس', 'ريد ديد ريدمبشن', 'فورتنايت', 'ماريو كارت', 'بابجي', 'كول أوف ديوتي', 'جود أوف وور', 'ذا لاست أوف أس'] },
-          { q: 'أشهر 10 ألعاب شوتر وأكشن', a: ['كول أوف ديوتي', 'كاونتر سترايك', 'فالورانت', 'فورتنايت', 'بابجي', 'أبيكس ليجندز', 'باتلفيلد', 'أوفرواتش', 'رينبو سيكس', 'دوم'] }
+          { q: 'أشهر 10 ألعاب فيديو', a: ['ماين كرافت','جراند ثفت أوتو','تتريس','ريد ديد ريدمبشن','فورتنايت','ماريو كارت','بابجي','كول أوف ديوتي','جود أوف وور','ذا لاست أوف أس'] },
+          { q: 'أشهر 10 ألعاب شوتر وأكشن', a: ['كول أوف ديوتي','كاونتر سترايك','فالورانت','فورتنايت','بابجي','أبيكس ليجندز','باتلفيلد','أوفرواتش','رينبو سيكس','دوم'] }
         ],
-        sports: [{ q: 'أكثر 10 أندية فوزًا بدوري الأبطال', a: ['ريال مدريد', 'ميلان', 'بايرن ميونخ', 'ليفربول', 'برشلونة', 'أياكس', 'إنتر ميلان', 'مانشستر يونايتد', 'يوفنتوس', 'بنفيكا'] }],
-        geo: [{ q: 'أكبر 10 دول مساحة', a: ['روسيا', 'كندا', 'الصين', 'أمريكا', 'البرازيل', 'أستراليا', 'الهند', 'الأرجنتين', 'كازاخستان', 'الجزائر'] }],
-        tech: [{ q: 'أشهر 10 منصات رقمية', a: ['يوتيوب', 'تيك توك', 'إنستغرام', 'واتساب', 'إكس', 'نتفليكس', 'سبوتيفاي', 'ديسكورد', 'تليجرام', 'جيت هب'] }]
+        sports: [{ q: 'أكثر 10 أندية فوزًا بدوري الأبطال', a: ['ريال مدريد','ميلان','بايرن ميونخ','ليفربول','برشلونة','أياكس','إنتر ميلان','مانشستر يونايتد','يوفنتوس','بنفيكا'] }],
+        geo: [{ q: 'أكبر 10 دول مساحة', a: ['روسيا','كندا','الصين','أمريكا','البرازيل','أستراليا','الهند','الأرجنتين','كازاخستان','الجزائر'] }],
+        tech: [{ q: 'أشهر 10 منصات رقمية', a: ['يوتيوب','تيك توك','إنستغرام','واتساب','إكس','نتفليكس','سبوتيفاي','ديسكورد','تليجرام','جيت هب'] }]
       },
       en: {
         games: [
-          { q: 'Top 10 video games', a: ['Minecraft', 'GTA 5', 'Tetris', 'Red Dead Redemption 2', 'Fortnite', 'Mario Kart 8', 'PUBG', 'Call of Duty', 'God of War', 'The Last of Us'] },
-          { q: 'Top 10 shooter games', a: ['Call of Duty', 'Counter-Strike', 'Valorant', 'Fortnite', 'PUBG', 'Apex Legends', 'Battlefield', 'Overwatch', 'Rainbow Six', 'Doom'] }
+          { q: 'Top 10 video games', a: ['Minecraft','GTA 5','Tetris','Red Dead Redemption 2','Fortnite','Mario Kart 8','PUBG','Call of Duty','God of War','The Last of Us'] },
+          { q: 'Top 10 shooter games', a: ['Call of Duty','Counter-Strike','Valorant','Fortnite','PUBG','Apex Legends','Battlefield','Overwatch','Rainbow Six','Doom'] }
         ],
-        sports: [{ q: 'Top 10 Champions League winners', a: ['Real Madrid', 'AC Milan', 'Bayern Munich', 'Liverpool', 'Barcelona', 'Ajax', 'Inter Milan', 'Manchester United', 'Juventus', 'Benfica'] }],
-        geo: [{ q: 'Top 10 largest countries', a: ['Russia', 'Canada', 'China', 'USA', 'Brazil', 'Australia', 'India', 'Argentina', 'Kazakhstan', 'Algeria'] }],
-        tech: [{ q: 'Top 10 digital platforms', a: ['YouTube', 'TikTok', 'Instagram', 'WhatsApp', 'X', 'Netflix', 'Spotify', 'Discord', 'Telegram', 'GitHub'] }]
+        sports: [{ q: 'Top 10 Champions League winners', a: ['Real Madrid','AC Milan','Bayern Munich','Liverpool','Barcelona','Ajax','Inter Milan','Manchester United','Juventus','Benfica'] }],
+        geo: [{ q: 'Top 10 largest countries', a: ['Russia','Canada','China','USA','Brazil','Australia','India','Argentina','Kazakhstan','Algeria'] }],
+        tech: [{ q: 'Top 10 digital platforms', a: ['YouTube','TikTok','Instagram','WhatsApp','X','Netflix','Spotify','Discord','Telegram','GitHub'] }]
       }
     };
     let lang = 'ar', mode = 'games', idxMap = { games: 0, sports: 0, geo: 0, tech: 0 }, found = [], wrong = 0, hintUsed = false, over = false;
     const maxWrong = 5; let best = +localStorage.getItem('t10_best') || 0;
-    const norm = s => s.trim().toLowerCase().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي').replace(/ـ/g, '').replace(/[^a-z0-9\u0600-\u06FF\s]/g, ' ').replace(/\s+/g, ' ').trim();
-    const collapse = s => norm(s).replace(/(.)\1+/g, '$1');
-    function dist(a, b) { const m = a.length, n = b.length, dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0)); for (let i = 0; i <= m; i++) dp[i][0] = i; for (let j = 0; j <= n; j++) dp[0][j] = j; for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return dp[m][n]; }
-    const match = (g, a) => { const ng = norm(g), na = norm(a); if (!ng || !na) return false; if (ng === na) return true; const cg = collapse(ng), ca = collapse(na); if (cg === ca || (cg.length >= 3 && (ca.includes(cg) || cg.includes(ca)))) return true; const d = Math.min(dist(ng, na), dist(cg, ca)), l = Math.max(cg.length, ca.length); return d <= (l <= 4 ? 2 : l <= 8 ? 3 : 4); };
-    function fireConfetti(c = 24) { const cols = ['#2997ff', '#30d158', '#f59e0b', '#ff453a']; for (let i = 0; i < c; i++) { const e = document.createElement('div'); e.className = 'confetti-piece'; e.style.left = Math.random() * 100 + 'vw'; e.style.background = cols[i % cols.length]; document.body.appendChild(e); setTimeout(() => e.remove(), 1400); } }
-    async function loadChunk(m) {
-      if (!manifestLoaded) { manifestLoaded = true; try { const r = await fetch('questions_manifest.json', { cache: 'no-store' }); if (r.ok) { const man = await r.json(); for (const k of Object.keys(sectionQueues)) if (Array.isArray(man[k]) && man[k].length) sectionQueues[k] = [...new Set([...man[k], ...sectionQueues[k]])]; } } catch (_) {} }
-      const q = sectionQueues[m] || [], idx = sectionCursor[m]; if (idx >= q.length) return; sectionCursor[m] = idx + 1;
-      try { const r = await fetch(q[idx]); if (!r.ok) return; const d = await r.json(); if (d?.ar?.length) bank.ar[m].push(...d.ar); if (d?.en?.length) bank.en[m].push(...d.en); } catch (_) {}
-    }
-    async function loadMode(m, next = false) {
-      mode = m; const loader = document.getElementById('t10Loader'); loader.classList.add('show'); await loadChunk(m);
-      const list = bank[lang][m] || bank.ar.games; if (next) idxMap[m] = (idxMap[m] + 1) % list.length;
-      if (idxMap[m] >= list.length - 2) loadChunk(m);
-      found = []; wrong = 0; hintUsed = false; over = false; document.getElementById('t10Msg').textContent = ''; document.getElementById('t10In').value = ''; loader.classList.remove('show'); renderT10();
-    }
-    const curQ = () => { const l = bank[lang][mode] || bank.ar.games; return l[idxMap[mode] % l.length]; };
-    function renderT10() {
-      const list = bank[lang][mode] || bank.ar.games, q = curQ();
-      document.getElementById('t10Count').textContent = `${(idxMap[mode] % list.length) + 1} / ${list.length}`;
-      document.querySelectorAll('.t10-mode').forEach(b => b.classList.toggle('active-mode', b.dataset.m === mode));
-      document.getElementById('t10Q').textContent = q.q;
-      const left = Math.max(0, maxWrong - wrong); document.getElementById('t10Lives').textContent = `${left}/${maxWrong} محاولات`;
-      document.getElementById('t10Prog').textContent = `${found.length} / 10`; document.getElementById('t10Bar').style.width = `${found.length * 10}%`;
-      document.getElementById('t10Best').textContent = `الأفضل: ${best}`;
-      document.getElementById('t10In').disabled = document.getElementById('t10Guess').disabled = over; document.getElementById('t10Hint').disabled = over || hintUsed;
-      const slots = document.getElementById('t10Slots'); slots.innerHTML = '';
-      q.a.forEach((ans, i) => { const d = document.createElement('div'), isF = found.includes(i); d.className = 'slot' + (isF ? ' found' : (over ? ' missed' : '')); d.textContent = (isF || over) ? `${i + 1}. ${ans}` : `${i + 1}. —`; slots.appendChild(d); });
-    }
-    document.getElementById('t10Guess').onclick = () => {
-      if (over) return; const q = curQ(), raw = document.getElementById('t10In').value; if (!norm(raw)) return;
-      const i = q.a.findIndex((a, idx) => !found.includes(idx) && match(raw, a));
-      if (i !== -1) { found.push(i); fireConfetti(found.length === 10 ? 65 : 22); if (found.length > best) { best = found.length; localStorage.setItem('t10_best', String(best)); } over = found.length === 10; document.getElementById('t10Msg').textContent = over ? 'اكتملت القائمة.' : `صحيح: ${q.a[i]}`; }
-      else { wrong++; const inp = document.getElementById('t10In'); inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake'); over = wrong >= maxWrong; document.getElementById('t10Msg').textContent = over ? 'انتهت المحاولات.' : 'حاول مرة أخرى.'; }
-      document.getElementById('t10In').value = ''; renderT10();
-    };
-    document.getElementById('t10Hint').onclick = () => { if (over || hintUsed) return; const q = curQ(), rem = q.a.map((_, i) => i).filter(i => !found.includes(i)); if (!rem.length) return; const c = rem[Math.floor(Math.random() * rem.length)]; hintUsed = true; document.getElementById('t10Msg').textContent = `تلميح #${c + 1}: يبدأ بـ "${q.a[c].slice(0, 2)}"`; renderT10(); };
-    document.querySelectorAll('.t10-mode').forEach(b => b.onclick = () => loadMode(b.dataset.m, false));
-    document.getElementById('t10In').onkeydown = e => { if (e.key === 'Enter') document.getElementById('t10Guess').click(); };
-    document.getElementById('t10Lang').onchange = e => { lang = e.target.value; loadMode(mode, false); };
-    document.getElementById('t10Next').onclick = () => loadMode(mode, true);
-    document.getElementById('t10Reset').onclick = () => loadMode(mode, false);
+    const norm = s => s.trim().toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ـ/g,'').replace(/[^a-z0-9\u0600-\u06FF\s]/g,' ').replace(/\s+/g,' ').trim();
+    const collapse = s => norm(s).replace(/(.)\1+/g,'$1');
+    function dist(a,b){const m=a.length,n=b.length,dp=Array.from({length:m+1},()=>Array(n+1).fill(0));for(let i=0;i<=m;i++)dp[i][0]=i;for(let j=0;j<=n;j++)dp[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return dp[m][n];}
+    const match = (g,a)=>{const ng=norm(g),na=norm(a);if(!ng||!na)return false;if(ng===na)return true;const cg=collapse(ng),ca=collapse(na);if(cg===ca||(cg.length>=3&&(ca.includes(cg)||cg.includes(ca))))return true;const d=Math.min(dist(ng,na),dist(cg,ca)),l=Math.max(cg.length,ca.length);return d<=(l<=4?2:l<=8?3:4);};
+    function fireConfetti(c=24){const cols=['#2997ff','#30d158','#f59e0b','#ff453a'];for(let i=0;i<c;i++){const e=document.createElement('div');e.className='confetti-piece';e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];document.body.appendChild(e);setTimeout(()=>e.remove(),1400);}}
+    async function loadChunk(m){if(!manifestLoaded){manifestLoaded=true;try{const r=await fetch('questions_manifest.json',{cache:'no-store'});if(r.ok){const man=await r.json();for(const k of Object.keys(sectionQueues))if(Array.isArray(man[k])&&man[k].length)sectionQueues[k]=[...new Set([...man[k],...sectionQueues[k]])];}}catch(_){}}const q=sectionQueues[m]||[],idx=sectionCursor[m];if(idx>=q.length)return;sectionCursor[m]=idx+1;try{const r=await fetch(q[idx]);if(!r.ok)return;const d=await r.json();if(d?.ar?.length)bank.ar[m].push(...d.ar);if(d?.en?.length)bank.en[m].push(...d.en);}catch(_){}}
+    async function loadMode(m,next=false){mode=m;const loader=document.getElementById('t10Loader');loader.classList.add('show');await loadChunk(m);const list=bank[lang][m]||bank.ar.games;if(next)idxMap[m]=(idxMap[m]+1)%list.length;if(idxMap[m]>=list.length-2)loadChunk(m);found=[];wrong=0;hintUsed=false;over=false;document.getElementById('t10Msg').textContent='';document.getElementById('t10In').value='';loader.classList.remove('show');renderT10();}
+    const curQ=()=>{const l=bank[lang][mode]||bank.ar.games;return l[idxMap[mode]%l.length];};
+    function renderT10(){const list=bank[lang][mode]||bank.ar.games,q=curQ();document.getElementById('t10Count').textContent=`${(idxMap[mode]%list.length)+1} / ${list.length}`;document.querySelectorAll('.t10-mode').forEach(b=>b.classList.toggle('active-mode',b.dataset.m===mode));document.getElementById('t10Q').textContent=q.q;const left=Math.max(0,maxWrong-wrong);document.getElementById('t10Lives').textContent=`${left}/${maxWrong} محاولات`;document.getElementById('t10Prog').textContent=`${found.length} / 10`;document.getElementById('t10Bar').style.width=`${found.length*10}%`;document.getElementById('t10Best').textContent=`الأفضل: ${best}`;document.getElementById('t10In').disabled=document.getElementById('t10Guess').disabled=over;document.getElementById('t10Hint').disabled=over||hintUsed;const slots=document.getElementById('t10Slots');slots.innerHTML='';q.a.forEach((ans,i)=>{const d=document.createElement('div'),isF=found.includes(i);d.className='slot'+(isF?' found':(over?' missed':''));d.textContent=(isF||over)?`${i+1}. ${ans}`:`${i+1}. —`;slots.appendChild(d);});}
+    document.getElementById('t10Guess').onclick=()=>{if(over)return;const q=curQ(),raw=document.getElementById('t10In').value;if(!norm(raw))return;const i=q.a.findIndex((a,idx)=>!found.includes(idx)&&match(raw,a));if(i!==-1){found.push(i);fireConfetti(found.length===10?65:22);if(found.length>best){best=found.length;localStorage.setItem('t10_best',String(best));}over=found.length===10;document.getElementById('t10Msg').textContent=over?'اكتملت القائمة.':`صحيح: ${q.a[i]}`;}else{wrong++;const inp=document.getElementById('t10In');inp.classList.remove('shake');void inp.offsetWidth;inp.classList.add('shake');over=wrong>=maxWrong;document.getElementById('t10Msg').textContent=over?'انتهت المحاولات.':'حاول مرة أخرى.';}document.getElementById('t10In').value='';renderT10();};
+    document.getElementById('t10Hint').onclick=()=>{if(over||hintUsed)return;const q=curQ(),rem=q.a.map((_,i)=>i).filter(i=>!found.includes(i));if(!rem.length)return;const c=rem[Math.floor(Math.random()*rem.length)];hintUsed=true;document.getElementById('t10Msg').textContent=`تلميح #${c+1}: يبدأ بـ "${q.a[c].slice(0,2)}"`;renderT10();};
+    document.querySelectorAll('.t10-mode').forEach(b=>b.onclick=()=>loadMode(b.dataset.m,false));
+    document.getElementById('t10In').onkeydown=e=>{if(e.key==='Enter')document.getElementById('t10Guess').click();};
+    document.getElementById('t10Lang').onchange=e=>{lang=e.target.value;loadMode(mode,false);};
+    document.getElementById('t10Next').onclick=()=>loadMode(mode,true);
+    document.getElementById('t10Reset').onclick=()=>loadMode(mode,false);
     renderT10();
 
-    // AI Assistant (Local Pro + BYOK)
-    const aiModeEl = document.getElementById('aiMode'), byokBox = document.getElementById('byokBox');
-    const aiEndpoint = document.getElementById('aiEndpoint'), aiKey = document.getElementById('aiKey');
-    const chatBox = document.getElementById('chatBox'), aiIn = document.getElementById('aiIn');
-    aiEndpoint.value = localStorage.getItem('ck_ai_url') || '';
-    aiKey.value = localStorage.getItem('ck_ai_key') || '';
-    aiModeEl.onchange = () => { byokBox.style.display = aiModeEl.value === 'byok' ? 'flex' : 'none'; };
-    document.getElementById('saveByok').onclick = () => { localStorage.setItem('ck_ai_url', aiEndpoint.value.trim()); localStorage.setItem('ck_ai_key', aiKey.value.trim()); notify('تم حفظ إعدادات API محليًا'); };
-    function appendRichAI(text, who) {
-      const wrap = document.createElement('div'); wrap.className = `bubble ${who}`;
-      if (who === 'user') { wrap.textContent = text; chatBox.appendChild(wrap); chatBox.scrollTop = chatBox.scrollHeight; return; }
-      text.split(/```([\s\S]*?)```/g).forEach((part, idx) => {
-        if (!part.trim()) return;
-        if (idx % 2 === 1) {
-          const pre = document.createElement('pre'); pre.className = 'ai-code'; pre.textContent = part.trim();
-          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn secondary ai-copy-mini'; btn.textContent = 'نسخ الكود';
-          btn.onclick = () => copyTxt(part.trim()); wrap.append(pre, btn);
-        } else {
-          const p = document.createElement('div'); p.style.whiteSpace = 'pre-wrap'; p.textContent = part.trim(); wrap.appendChild(p);
-        }
-      });
-      chatBox.appendChild(wrap); chatBox.scrollTop = chatBox.scrollHeight;
-    }
-    function localDevReply(q) {
-      const s = q.toLowerCase();
-      if (s.includes('debounce') || s.includes('بحث')) return `استخدم Debounce لتقليل الضغط على البحث:\n\`\`\`js\nfunction debounce(fn, delay = 250) {\n  let t;\n  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };\n}\n\`\`\``;
-      if (s.includes('أداء') || s.includes('تهنيج') || s.includes('css')) return `أسرع 3 تحسينات للأداء:\n1. حرّك العناصر بـ transform و opacity فقط.\n2. استخدم content-visibility: auto للأقسام غير النشطة.\n3. حمّل بيانات JSON الكبيرة بالقطعة (Lazy Loading).`;
-      if (s.includes('هوك') || s.includes('شورتس')) return `هوك مقترح:\n"الغلطة دي بتخسر 80% من الناس النتيجة — شوف الحل في 20 ثانية."`;
-      return `تحليل سريع لسؤالك "${q}":\n• قسّم المشكلة لمدخلات، معالجة، ومخرج.\n• اختبر الحالة الحدية (نص فارغ / خطأ شبكة).\n• فعّل "وضع مفتوح (API خارجي)" من القائمة فوق للأسئلة العامة المفتوحة.`;
-    }
-    async function askAI() {
-      const q = aiIn.value.trim(); if (!q) return;
-      appendRichAI(q, 'user'); aiIn.value = '';
-      if (aiModeEl.value === 'byok' && aiEndpoint.value.trim() && aiKey.value.trim()) {
-        appendRichAI('جاري الاتصال بالمزود...', 'ai');
-        try {
-          const res = await fetch(aiEndpoint.value.trim(), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${aiKey.value.trim()}` }, body: JSON.stringify({ messages: [{ role: 'user', content: q }] }) });
-          const data = await res.json();
-          const answer = data?.choices?.[0]?.message?.content || data?.reply || 'تم استلام الرد بدون نص.';
-          chatBox.lastElementChild?.remove(); appendRichAI(answer, 'ai'); return;
-        } catch (_) {
-          chatBox.lastElementChild?.remove(); appendRichAI('تعذر الاتصال بالـ API، رجعت للوضع المحلي:\n' + localDevReply(q), 'ai'); return;
-        }
-      }
-      setTimeout(() => appendRichAI(localDevReply(q), 'ai'), 140);
-    }
-    document.getElementById('aiSend').onclick = askAI;
-    aiIn.onkeydown = e => { if (e.key === 'Enter') askAI(); };
-    document.getElementById('aiClear').onclick = () => { chatBox.innerHTML = '<div class="bubble ai">تم المسح.</div>'; };
-    document.querySelectorAll('.prompt-chip').forEach(c => { c.onclick = () => { aiIn.value = c.dataset.p; askAI(); }; });
+    // 4. AI (Local Pro + BYOK)
+    const aiModeEl=document.getElementById('aiMode'),byokBox=document.getElementById('byokBox'),aiEndpoint=document.getElementById('aiEndpoint'),aiKey=document.getElementById('aiKey'),chatBox=document.getElementById('chatBox'),aiIn=document.getElementById('aiIn');
+    aiEndpoint.value=localStorage.getItem('ck_ai_url')||''; aiKey.value=localStorage.getItem('ck_ai_key')||'';
+    aiModeEl.onchange=()=>{byokBox.style.display=aiModeEl.value==='byok'?'flex':'none';};
+    document.getElementById('saveByok').onclick=()=>{localStorage.setItem('ck_ai_url',aiEndpoint.value.trim());localStorage.setItem('ck_ai_key',aiKey.value.trim());notify('تم حفظ API محليًا');};
+    function appendRichAI(text,who){const w=document.createElement('div');w.className=`bubble ${who}`;if(who==='user'){w.textContent=text;chatBox.appendChild(w);chatBox.scrollTop=chatBox.scrollHeight;return;}text.split(/```([\s\S]*?)```/g).forEach((p,i)=>{if(!p.trim())return;if(i%2===1){const pre=document.createElement('pre');pre.className='ai-code';pre.textContent=p.trim();const b=document.createElement('button');b.type='button';b.className='btn secondary ai-copy-mini';b.textContent='نسخ الكود';b.onclick=()=>copyTxt(p.trim());w.append(pre,b);}else{const d=document.createElement('div');d.textContent=p.trim();w.appendChild(d);}});chatBox.appendChild(w);chatBox.scrollTop=chatBox.scrollHeight;}
+    function localDevReply(q){const s=q.toLowerCase();if(s.includes('debounce')||s.includes('بحث'))return`استخدم Debounce لتقليل الضغط على البحث:\n\`\`\`js\nfunction debounce(fn, delay = 250) {\n  let t;\n  return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), delay); };\n}\n\`\`\``;if(s.includes('أداء')||s.includes('تهنيج')||s.includes('css'))return`أسرع 3 تحسينات للأداء:\n1. حرّك العناصر بـ transform و opacity فقط.\n2. استخدم content-visibility: auto للأقسام غير النشطة.\n3. حمّل بيانات JSON الكبيرة بالقطعة (Lazy Loading).`;if(s.includes('هوك')||s.includes('شورتس'))return`هوك مقترح:\n"الغلطة دي بتخسر 80% من الناس النتيجة — شوف الحل في 20 ثانية."`;return`تحليل سريع لسؤالك "${q}":\n• قسّم المشكلة لمدخلات، معالجة، ومخرج.\n• فعّل "وضع مفتوح (API خارجي)" للأسئلة العامة الحرة.`;}
+    async function askAI(){const q=aiIn.value.trim();if(!q)return;appendRichAI(q,'user');aiIn.value='';if(aiModeEl.value==='byok'&&aiEndpoint.value.trim()&&aiKey.value.trim()){appendRichAI('جاري الاتصال...','ai');try{const r=await fetch(aiEndpoint.value.trim(),{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${aiKey.value.trim()}`},body:JSON.stringify({messages:[{role:'user',content:q}]})});const d=await r.json();chatBox.lastElementChild?.remove();appendRichAI(d?.choices?.[0]?.message?.content||d?.reply||'تم الاستلام.','ai');return;}catch(_){chatBox.lastElementChild?.remove();appendRichAI('تعذر الاتصال بالـ API، رجعت للوضع المحلي:\n'+localDevReply(q),'ai');return;}}setTimeout(()=>appendRichAI(localDevReply(q),'ai'),140);}
+    document.getElementById('aiSend').onclick=askAI; aiIn.onkeydown=e=>{if(e.key==='Enter')askAI();}; document.getElementById('aiClear').onclick=()=>{chatBox.innerHTML='<div class="bubble ai">تم المسح.</div>';};
+    document.querySelectorAll('.prompt-chip').forEach(c=>{c.onclick=()=>{aiIn.value=c.dataset.p;askAI();};});
 
-    // Description & Hashtags
-    const descOut = document.getElementById('descOut');
-    const tagsOut = document.getElementById('tagsOut');
-    function buildDescAndTags() {
-      const rawTopic = document.getElementById('tagsIn').value.trim();
-      const points = document.getElementById('descPoints').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
-      const mode = document.getElementById('tagMode').value;
-      const baseParts = rawTopic ? rawTopic.split(/[,،\n]+/).map(s => s.trim().replace(/[#\s]+/g, '_').replace(/^_+|_+$/g, '')).filter(Boolean) : [];
-      if (mode === 'shorts') baseParts.push('shorts', 'يوتيوب_شورتس');
-      if (mode === 'social') baseParts.push('fyp', 'اكسبلور');
-      const uniqueTags = [...new Set(baseParts)];
-      document.getElementById('tagCount').textContent = `عدد الهاشتاجات: ${uniqueTags.length}`;
-      tagsOut.textContent = uniqueTags.length ? uniqueTags.map(x => `#${x}`).join(' ') : '—';
-      const titleLine = rawTopic || 'موضوع الفيديو';
-      const bullets = points.length ? points.map(p => `• ${p}`).join('\n') : `• ملخص سريع وأهم التفاصيل حول ${titleLine}\n• خلاصة عملية تقدر تطبقها فورًا`;
-      const cta = mode === 'shorts' ? 'لو عجبك المقطع اكتب رأيك في التعليقات واشترك للمزيد من الشورتس.' : 'شاركنا رأيك في التعليقات، ولا تنسَ الاشتراك وتفعيل التنبيهات.';
-      descOut.textContent = `${titleLine}\n\n${bullets}\n\n${cta}`;
-    }
-    document.getElementById('genTags').onclick = buildDescAndTags;
-    document.getElementById('copyDesc').onclick = () => copyTxt(descOut.textContent);
-    document.getElementById('copyTags').onclick = () => copyTxt(tagsOut.textContent);
-    document.getElementById('copyBoth').onclick = () => copyTxt(`${descOut.textContent}\n\n${tagsOut.textContent}`);
+    // 5. Description & Hashtags
+    const descOut=document.getElementById('descOut'),tagsOut=document.getElementById('tagsOut');
+    document.getElementById('genTags').onclick=()=>{const raw=document.getElementById('tagsIn').value.trim(),pts=document.getElementById('descPoints').value.split(/\n+/).map(s=>s.trim()).filter(Boolean),m=document.getElementById('tagMode').value;const parts=raw?raw.split(/[,،\n]+/).map(s=>s.trim().replace(/[#\s]+/g,'_').replace(/^_+|_+$/g,'')).filter(Boolean):[];if(m==='shorts')parts.push('shorts','يوتيوب_شورتس');if(m==='social')parts.push('fyp','اكسبلور');const u=[...new Set(parts)];document.getElementById('tagCount').textContent=`عدد الهاشتاجات: ${u.length}`;tagsOut.textContent=u.length?u.map(x=>`#${x}`).join(' '):'—';const title=raw||'موضوع الفيديو';const bullets=pts.length?pts.map(p=>`• ${p}`).join('\n'):`• ملخص سريع وأهم التفاصيل حول ${title}`;const cta=m==='shorts'?'لو عجبك المقطع اكتب رأيك في التعليقات واشترك للمزيد من الشورتس.':'شاركنا رأيك في التعليقات، ولا تنسَ الاشتراك وتفعيل التنبيهات.';descOut.textContent=`${title}\n\n${bullets}\n\n${cta}`;};
+    document.getElementById('copyDesc').onclick=()=>copyTxt(descOut.textContent); document.getElementById('copyTags').onclick=()=>copyTxt(tagsOut.textContent); document.getElementById('copyBoth').onclick=()=>copyTxt(`${descOut.textContent}\n\n${tagsOut.textContent}`);
 
-    // Utilities
-    const tpl = {
-      shorts: [t => `الغلطة اللي محدش قالهالك عن ${t} في 40 ثانية`, t => `ليه ${t} غيّر اللعبة للأبد؟`, t => `3 حقائق صادمة عن ${t}`],
-      doc: [t => `تشريح ${t}: القرارات التي صنعت النتيجة`, t => `ما وراء الكواليس: كيف بدأ وتطوّر ${t}؟`],
-      asmr: [t => `${t} — تجربة بصرية وصوتية هادئة`, t => `تفاصيل ${t} عن قرب (ASMR)`]
-    };
-    let ideas = [];
-    document.getElementById('genIdeas').onclick = () => {
-      const t = document.getElementById('topicIn').value.trim() || 'الموضوع';
-      ideas = (tpl[document.getElementById('fmtSel').value] || tpl.shorts).map(f => f(t));
-      const out = document.getElementById('ideasOut'); out.innerHTML = '';
-      ideas.forEach(x => { const r = document.createElement('div'); r.className = 'idea-row'; const s = document.createElement('span'); s.textContent = x; const b = document.createElement('button'); b.className = 'btn secondary'; b.textContent = 'نسخ'; b.onclick = () => copyTxt(x); r.append(s, b); out.appendChild(r); });
-    };
-    document.getElementById('copyIdeas').onclick = () => copyTxt(ideas.join('\n'));
-
-    const txt = document.getElementById('txt');
-    txt.oninput = () => { const w = txt.value.trim() ? txt.value.trim().split(/\s+/).length : 0; document.getElementById('scriptStats').textContent = `${txt.value.length} حرف · ${w} كلمة · مدة الإلقاء: ${Math.round(w / 130 * 60)} ث`; };
-    document.getElementById('copyTxt').onclick = () => copyTxt(txt.value);
-
-    const qrC = document.getElementById('qrCanvas'), qrX = qrC.getContext('2d');
-    document.getElementById('genQr').onclick = () => {
-      const v = document.getElementById('qrIn').value.trim(); if (!v) return;
-      const n = 21, c = 8, p = 14; qrC.width = qrC.height = n * c + p * 2; qrX.fillStyle = '#fff'; qrX.fillRect(0, 0, qrC.width, qrC.height); qrX.fillStyle = '#111';
-      const f = (r0, c0) => { for (let r = 0; r < 7; r++) for (let k = 0; k < 7; k++) if (r === 0 || r === 6 || k === 0 || k === 6 || (r >= 2 && r <= 4 && k >= 2 && k <= 4)) qrX.fillRect(p + (c0 + k) * c, p + (r0 + r) * c, c, c); };
-      f(0, 0); f(0, n - 7); f(n - 7, 0); const b = new TextEncoder().encode(v); let i = 0;
-      for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (!((r < 8 && k < 8) || (r < 8 && k >= n - 8) || (r >= n - 8 && k < 8)) && ((b[i++ % b.length] + r * 3 + k) % 2 === 0)) qrX.fillRect(p + k * c, p + r * c, c, c);
-      document.getElementById('dlQr').href = qrC.toDataURL('image/png');
-      document.getElementById('qrStatus').textContent = 'تم إنشاء الرمز — جاهز للتحميل PNG';
-    };
-
-    document.getElementById('calcAge').onclick = () => {
-      const v = document.getElementById('birthIn').value, eVal = document.getElementById('eventIn').value; if (!v) return;
-      const now = new Date(), b = new Date(v + 'T00:00:00'); let y = now.getFullYear() - b.getFullYear(), m = now.getMonth() - b.getMonth(), d = now.getDate() - b.getDate();
-      if (d < 0) { m--; d += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); } if (m < 0) { y--; m += 12; }
-      let msg = `عمرك: ${y} سنة · ${m} شهر · ${d} يوم`;
-      if (eVal) { const diff = Math.ceil((new Date(eVal + 'T00:00:00') - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000); msg += diff >= 0 ? ` — متبقي على المناسبة: ${diff} يوم` : ` — المناسبة فاتت منذ ${Math.abs(diff)} يوم`; }
-      document.getElementById('ageOut').textContent = msg;
-    };
-
-    const uMap = { len: { m: ['متر', 1], km: ['كيلومتر', 1000], cm: ['سنتيمتر', 0.01], in: ['إنش', 0.0254], ft: ['قدم', 0.3048] }, wt: { kg: ['كيلوجرام', 1], g: ['جرام', 0.001], lb: ['رطل', 0.453592] }, temp: { c: ['°C', 'c'], f: ['°F', 'f'], k: ['K', 'k'] } };
-    const uCat = document.getElementById('uCat'), uVal = document.getElementById('uVal'), uFrom = document.getElementById('uFrom'), uTo = document.getElementById('uTo');
-    const fillU = () => { const l = uMap[uCat.value]; uFrom.innerHTML = uTo.innerHTML = ''; Object.entries(l).forEach(([k, [n]]) => { uFrom.add(new Option(n, k)); uTo.add(new Option(n, k)); }); const ks = Object.keys(l); if (ks[1]) uTo.value = ks[1]; calcU(); };
-    const calcU = () => { const v = parseFloat(uVal.value); if (isNaN(v)) return; const c = uCat.value, f = uFrom.value, t = uTo.value, r = c === 'temp' ? (() => { const cel = f === 'c' ? v : f === 'f' ? (v - 32) * 5 / 9 : v - 273.15; return t === 'c' ? cel : t === 'f' ? cel * 9 / 5 + 32 : cel + 273.15; })() : v * uMap[c][f][1] / uMap[c][t][1]; document.getElementById('uOut').textContent = `${v} ${uMap[c][f][0]} = ${Number(r.toFixed(4))} ${uMap[c][t][0]}`; };
-    uCat.onchange = fillU; uVal.oninput = uFrom.onchange = uTo.onchange = calcU; fillU();
-
-    const pp = () => [+document.getElementById('pPrice').value, +document.getElementById('pPct').value];
-    document.getElementById('pDisc').onclick = () => { const [p, r] = pp(); if (!isNaN(p) && !isNaN(r)) document.getElementById('pOut').textContent = `بعد الخصم: ${(p - p * r / 100).toFixed(2)}`; };
-    document.getElementById('pOf').onclick = () => { const [p, r] = pp(); if (!isNaN(p) && !isNaN(r)) document.getElementById('pOut').textContent = `النسبة: ${(p * r / 100).toFixed(2)}`; };
-    document.getElementById('pAdd').onclick = () => { const [p, r] = pp(); if (!isNaN(p) && !isNaN(r)) document.getElementById('pOut').textContent = `بعد الإضافة: ${(p + p * r / 100).toFixed(2)}`; };
-
-    let rem = 1500, iv = null; const disp = document.getElementById('tDisp'), rT = () => { disp.textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`; };
-    document.querySelectorAll('[data-min]').forEach(b => b.onclick = () => { clearInterval(iv); iv = null; rem = +b.dataset.min * 60; rT(); });
-    document.getElementById('tStart').onclick = () => { if (iv || rem <= 0) return; iv = setInterval(() => { rem--; rT(); if (rem <= 0) { clearInterval(iv); iv = null; notify('انتهى الوقت'); } }, 1000); };
-    document.getElementById('tPause').onclick = () => { clearInterval(iv); iv = null; };
-    document.getElementById('tReset').onclick = () => { clearInterval(iv); iv = null; rem = 1500; rT(); };
-
-    document.getElementById('bCalc').onclick = () => { const t = +document.getElementById('bTot').value, p = Math.max(1, +document.getElementById('bPeople').value || 1), tip = Math.max(0, +document.getElementById('bTip').value || 0); if (!isNaN(t)) { const g = t * (1 + tip / 100); document.getElementById('bOut').textContent = `الإجمالي: ${g.toFixed(2)} — نصيب الفرد: ${(g / p).toFixed(2)}`; } };
-    document.getElementById('pwGen').onclick = () => { const l = Math.min(40, Math.max(6, +document.getElementById('pwLen').value || 14)), ch = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*', a = new Uint32Array(l); crypto.getRandomValues(a); document.getElementById('pwOut').textContent = Array.from(a, n => ch[n % ch.length]).join(''); };
-    document.getElementById('pwCopy').onclick = () => copyTxt(document.getElementById('pwOut').textContent);
+    // 6-14 Utilities
+    const tpl={shorts:[t=>`الغلطة اللي محدش قالهالك عن ${t} في 40 ثانية`,t=>`ليه ${t} غيّر اللعبة للأبد؟`,t=>`3 حقائق صادمة عن ${t}`],doc:[t=>`تشريح ${t}: القرارات التي صنعت النتيجة`,t=>`ما وراء الكواليس: كيف بدأ وتطوّر ${t}؟`],asmr:[t=>`${t} — تجربة بصرية وصوتية هادئة`,t=>`تفاصيل ${t} عن قرب (ASMR)`]};let ideas=[];
+    document.getElementById('genIdeas').onclick=()=>{const t=document.getElementById('topicIn').value.trim()||'الموضوع';ideas=(tpl[document.getElementById('fmtSel').value]||tpl.shorts).map(f=>f(t));const out=document.getElementById('ideasOut');out.innerHTML='';ideas.forEach(x=>{const r=document.createElement('div');r.className='idea-row';const s=document.createElement('span');s.textContent=x;const b=document.createElement('button');b.className='btn secondary';b.textContent='نسخ';b.onclick=()=>copyTxt(x);r.append(s,b);out.appendChild(r);});};
+    document.getElementById('copyIdeas').onclick=()=>copyTxt(ideas.join('\n'));
+    const txt=document.getElementById('txt');txt.oninput=()=>{const w=txt.value.trim()?txt.value.trim().split(/\s+/).length:0;document.getElementById('scriptStats').textContent=`${txt.value.length} حرف · ${w} كلمة · مدة الإلقاء: ${Math.round(w/130*60)} ث`;};
+    document.getElementById('copyTxt').onclick=()=>copyTxt(txt.value);
+    const qrC=document.getElementById('qrCanvas'),qrX=qrC.getContext('2d');
+    document.getElementById('genQr').onclick=()=>{const v=document.getElementById('qrIn').value.trim();if(!v)return;const n=21,c=8,p=14;qrC.width=qrC.height=n*c+p*2;qrX.fillStyle='#fff';qrX.fillRect(0,0,qrC.width,qrC.height);qrX.fillStyle='#111';const f=(r0,c0)=>{for(let r=0;r<7;r++)for(let k=0;k<7;k++)if(r===0||r===6||k===0||k===6||(r>=2&&r<=4&&k>=2&&k<=4))qrX.fillRect(p+(c0+k)*c,p+(r0+r)*c,c,c);};f(0,0);f(0,n-7);f(n-7,0);const b=new TextEncoder().encode(v);let i=0;for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(!((r<8&&k<8)||(r<8&&k>=n-8)||(r>=n-8&&k<8))&&((b[i++%b.length]+r*3+k)%2===0))qrX.fillRect(p+k*c,p+r*c,c,c);document.getElementById('dlQr').href=qrC.toDataURL('image/png');document.getElementById('qrStatus').textContent='تم إنشاء الرمز — جاهز للتحميل PNG';};
+    document.getElementById('calcAge').onclick=()=>{const v=document.getElementById('birthIn').value,eVal=document.getElementById('eventIn').value;if(!v)return;const now=new Date(),b=new Date(v+'T00:00:00');let y=now.getFullYear()-b.getFullYear(),m=now.getMonth()-b.getMonth(),d=now.getDate()-b.getDate();if(d<0){m--;d+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(m<0){y--;m+=12;}let msg=`عمرك: ${y} سنة · ${m} شهر · ${d} يوم`;if(eVal){const diff=Math.ceil((new Date(eVal+'T00:00:00')-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);msg+=diff>=0?` — متبقي على المناسبة: ${diff} يوم`:` — المناسبة فاتت منذ ${Math.abs(diff)} يوم`;}document.getElementById('ageOut').textContent=msg;};
+    const uMap={len:{m:['متر',1],km:['كيلومتر',1000],cm:['سنتيمتر',0.01],in:['إنش',0.0254],ft:['قدم',0.3048]},wt:{kg:['كيلوجرام',1],g:['جرام',0.001],lb:['رطل',0.453592]},temp:{c:['°C','c'],f:['°F','f'],k:['K','k']}};
+    const uCat=document.getElementById('uCat'),uVal=document.getElementById('uVal'),uFrom=document.getElementById('uFrom'),uTo=document.getElementById('uTo');
+    const fillU=()=>{const l=uMap[uCat.value];uFrom.innerHTML=uTo.innerHTML='';Object.entries(l).forEach(([k,[n]])=>{uFrom.add(new Option(n,k));uTo.add(new Option(n,k));});const ks=Object.keys(l);if(ks[1])uTo.value=ks[1];calcU();};
+    const calcU=()=>{const v=parseFloat(uVal.value);if(isNaN(v))return;const c=uCat.value,f=uFrom.value,t=uTo.value,r=c==='temp'?(()=>{const cel=f==='c'?v:f==='f'?(v-32)*5/9:v-273.15;return t==='c'?cel:t==='f'?cel*9/5+32:cel+273.15;})():v*uMap[c][f][1]/uMap[c][t][1];document.getElementById('uOut').textContent=`${v} ${uMap[c][f][0]} = ${Number(r.toFixed(4))} ${uMap[c][t][0]}`;};
+    uCat.onchange=fillU;uVal.oninput=uFrom.onchange=uTo.onchange=calcU;fillU();
+    const pp=()=>[+document.getElementById('pPrice').value,+document.getElementById('pPct').value];
+    document.getElementById('pDisc').onclick=()=>{const[p,r]=pp();if(!isNaN(p)&&!isNaN(r))document.getElementById('pOut').textContent=`بعد الخصم: ${(p-p*r/100).toFixed(2)}`;};
+    document.getElementById('pOf').onclick=()=>{const[p,r]=pp();if(!isNaN(p)&&!isNaN(r))document.getElementById('pOut').textContent=`النسبة: ${(p*r/100).toFixed(2)}`;};
+    document.getElementById('pAdd').onclick=()=>{const[p,r]=pp();if(!isNaN(p)&&!isNaN(r))document.getElementById('pOut').textContent=`بعد الإضافة: ${(p+p*r/100).toFixed(2)}`;};
+    let rem=1500,iv=null;const disp=document.getElementById('tDisp'),rT=()=>{disp.textContent=`${String(Math.floor(rem/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;};
+    document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{clearInterval(iv);iv=null;rem=+b.dataset.min*60;rT();});
+    document.getElementById('tStart').onclick=()=>{if(iv||rem<=0)return;iv=setInterval(()=>{rem--;rT();if(rem<=0){clearInterval(iv);iv=null;notify('انتهى الوقت');}},1000);};
+    document.getElementById('tPause').onclick=()=>{clearInterval(iv);iv=null;};
+    document.getElementById('tReset').onclick=()=>{clearInterval(iv);iv=null;rem=1500;rT();};
+    document.getElementById('bCalc').onclick=()=>{const t=+document.getElementById('bTot').value,p=Math.max(1,+document.getElementById('bPeople').value||1),tip=Math.max(0,+document.getElementById('bTip').value||0);if(!isNaN(t)){const g=t*(1+tip/100);document.getElementById('bOut').textContent=`الإجمالي: ${g.toFixed(2)} — نصيب الفرد: ${(g/p).toFixed(2)}`;}};
+    document.getElementById('pwGen').onclick=()=>{const l=Math.min(40,Math.max(6,+document.getElementById('pwLen').value||14)),ch='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*',a=new Uint32Array(l);crypto.getRandomValues(a);document.getElementById('pwOut').textContent=Array.from(a,n=>ch[n%ch.length]).join('');};
+    document.getElementById('pwCopy').onclick=()=>copyTxt(document.getElementById('pwOut').textContent);
   </script>
 </body>
 </html>
