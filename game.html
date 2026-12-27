@@ -1,1 +1,441 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Shoot the Box — Creator Kit</title>
+  <style>
+    :root {
+      --bg: #050811;
+      --panel: #111827;
+      --txt: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #2997ff;
+      --ok: #30d158;
+      --err: #ef4444;
+      --line: rgba(255, 255, 255, 0.14);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 18px;
+      background: rgba(10, 15, 29, 0.9);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .brand { font-weight: 700; font-size: 16px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      background: var(--panel);
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; padding: 11px 18px; font-size: 15px; }
+    .wrap {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 1100px;
+      margin: 14px auto;
+      height: calc(100vh - 96px);
+      min-height: 460px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      touch-action: none;
+      background: #060a14;
+    }
+    canvas { width: 100%; height: 100%; display: block; }
+    .hud {
+      position: absolute;
+      inset: 14px;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hud-row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: rgba(10, 15, 29, 0.8);
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .crosshair {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .crosshair::before, .crosshair::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 10px rgba(41, 151, 255, 0.9);
+    }
+    .crosshair::before { width: 2px; height: 100%; left: 50%; transform: translateX(-50%); }
+    .crosshair::after { height: 2px; width: 100%; top: 50%; transform: translateY(-50%); }
+    .crosshair.hit::before, .crosshair.hit::after { background: var(--ok); }
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.84);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .overlay.hidden { display: none; }
+    .box {
+      max-width: 430px;
+      width: 100%;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+    }
+    .box p { color: var(--muted); font-size: 14px; margin: 10px 0 18px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="row">
+      <a class="btn" href="index.html">الرئيسية</a>
+      <span class="brand">Shoot the Box</span>
+    </div>
+    <div class="row">
+      <button class="btn active" data-w="pistol" type="button">مسدس (1)</button>
+      <button class="btn" data-w="shotgun" type="button">شوتجان (2)</button>
+      <button class="btn" data-w="laser" type="button">ليزر (3)</button>
+      <button class="btn" data-w="popcat" type="button">Pop Cat (4)</button>
+      <button class="btn" id="reloadBtn" type="button">تلقيم (R)</button>
+      <button class="btn" id="soundBtn" type="button">الصوت: مفعل</button>
+    </div>
+  </header>
+
+  <main class="wrap" id="wrap">
+    <canvas id="gameCanvas"></canvas>
+    <div class="crosshair" id="cross"></div>
+    <div class="hud">
+      <div class="hud-row">
+        <span class="pill" id="scoreHud">النقاط: 0</span>
+        <span class="pill" id="livesHud">الأرواح: 3/3</span>
+        <span class="pill" id="comboHud">Combo: x1</span>
+        <span class="pill" id="ammoHud">الذخيرة: 12/12</span>
+      </div>
+      <div class="hud-row">
+        <span class="pill" id="goldHud">الذهب: 0</span>
+        <span class="pill" id="bestHud">الأفضل: 0</span>
+      </div>
+    </div>
+    <div class="overlay" id="overlay">
+      <div class="box">
+        <h2 id="ovTitle" style="margin:0;">Shoot the Box</h2>
+        <p id="ovDesc">اضرب الصناديق قبل ما تفوت • الصندوق الأسود خطر (-1 روح) • الذهبي نقاط وذهب • التفجير يضرب القريب</p>
+        <button class="btn primary" id="startBtn" style="width:100%;" type="button">ابدأ اللعب</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+      const wrap = document.getElementById('wrap');
+      const cross = document.getElementById('cross');
+      const overlay = document.getElementById('overlay');
+      const soundBtn = document.getElementById('soundBtn');
+
+      let w = 0, h = 0, fov = 520;
+      function resize() {
+        const r = wrap.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = canvas.width = Math.max(320, Math.floor(r.width * dpr));
+        h = canvas.height = Math.max(260, Math.floor(r.height * dpr));
+        fov = Math.min(w, h) * 0.88;
+      }
+      addEventListener('resize', resize);
+      resize();
+
+      let soundOn = true;
+      let actx = null;
+      const audioFiles = {
+        cat: new Audio('assets/audio/cat.mp3'),
+        pistol: new Audio('assets/audio/pistol.mp3'),
+        shotgun: new Audio('assets/audio/shotgun.mp3'),
+        laser: new Audio('assets/audio/laser.mp3'),
+        boom: new Audio('assets/audio/boom.mp3')
+      };
+      Object.values(audioFiles).forEach(a => { a.preload = 'none'; a.volume = 0.85; });
+
+      soundBtn.onclick = () => {
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? 'الصوت: مفعل' : 'الصوت: مكتوم';
+      };
+
+      function synthCat(weapon) {
+        try {
+          if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === 'suspended') actx.resume();
+          const t = actx.currentTime;
+          const osc = actx.createOscillator();
+          const g = actx.createGain();
+          osc.type = weapon === 'laser' ? 'sawtooth' : 'triangle';
+          const base = weapon === 'popcat' ? 620 : weapon === 'laser' ? 900 : weapon === 'shotgun' ? 240 : 440;
+          osc.frequency.setValueAtTime(base, t);
+          osc.frequency.exponentialRampToValueAtTime(base * 1.85, t + 0.1);
+          osc.frequency.exponentialRampToValueAtTime(base * 0.82, t + 0.24);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.22, t + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(g); g.connect(actx.destination);
+          osc.start(t); osc.stop(t + 0.29);
+        } catch (_) {}
+      }
+
+      function playSound(key, weapon) {
+        if (!soundOn) return;
+        const el = audioFiles[key];
+        if (el) {
+          const probe = el.cloneNode();
+          probe.volume = 0.85;
+          probe.play().catch(() => synthCat(weapon));
+          return;
+        }
+        synthCat(weapon);
+      }
+
+      const weapons = {
+        pistol:  { mag: 12, dmg: 1, spread: 0.02, pellets: 1 },
+        shotgun: { mag: 6,  dmg: 1, spread: 0.16, pellets: 5 },
+        laser:   { mag: 20, dmg: 2, spread: 0.005, pellets: 1 },
+        popcat:  { mag: 16, dmg: 2, spread: 0.05, pellets: 2 }
+      };
+
+      let curW = 'pistol', running = false, score = 0, gold = 0, lives = 3, combo = 1;
+      let ammo = 12, reloading = false, reloadT = 0, recoil = 0, flash = 0;
+      let best = +localStorage.getItem('stb_best') || 0;
+      let boxes = [], sparks = [], spawnTimer = 0, lastTs = 0, aimX = 0.5, aimY = 0.5;
+
+      const kinds = [
+        { type: 'wood',  pts: 100, gold: 5,  color: '#b45309' },
+        { type: 'gold',  pts: 250, gold: 25, color: '#eab308' },
+        { type: 'ammo',  pts: 120, gold: 10, color: '#22c55e' },
+        { type: 'boom',  pts: 180, gold: 15, color: '#ef4444' },
+        { type: 'black', pts: 0,   gold: 0,  color: '#111827' }
+      ];
+
+      function setWeapon(k) {
+        curW = k;
+        ammo = weapons[k].mag;
+        reloading = false;
+        document.querySelectorAll('[data-w]').forEach(b => b.classList.toggle('active', b.dataset.w === k));
+        hud();
+      }
+      document.querySelectorAll('[data-w]').forEach(b => b.onclick = () => setWeapon(b.dataset.w));
+
+      function hud() {
+        document.getElementById('scoreHud').textContent = `النقاط: ${score}`;
+        document.getElementById('livesHud').textContent = `الأرواح: ${lives}/3`;
+        document.getElementById('comboHud').textContent = `Combo: x${combo}`;
+        document.getElementById('ammoHud').textContent = reloading ? 'تلقيم...' : `الذخيرة: ${ammo}/${weapons[curW].mag}`;
+        document.getElementById('goldHud').textContent = `الذهب: ${gold}`;
+        if (score > best) { best = score; localStorage.setItem('stb_best', String(best)); }
+        document.getElementById('bestHud').textContent = `الأفضل: ${best}`;
+      }
+
+      function loseLife(reason) {
+        lives--; combo = 1; hud();
+        if (lives <= 0) {
+          running = false;
+          document.getElementById('ovTitle').textContent = 'Game Over';
+          document.getElementById('ovDesc').textContent = `${reason} • النقاط: ${score} • الذهب: ${gold}`;
+          document.getElementById('startBtn').textContent = 'إعادة اللعب';
+          overlay.classList.remove('hidden');
+        }
+      }
+
+      function reload() {
+        if (reloading || ammo === weapons[curW].mag) return;
+        reloading = true; reloadT = 0.9; hud();
+      }
+      document.getElementById('reloadBtn').onclick = reload;
+
+      function spawnBox() {
+        const r = Math.random();
+        const kind = r < 0.14 ? kinds[4] : r < 0.26 ? kinds[3] : r < 0.36 ? kinds[2] : r < 0.52 ? kinds[1] : kinds[0];
+        boxes.push({
+          x: (Math.random() - 0.5) * 9,
+          y: (Math.random() - 0.5) * 4.5,
+          z: 22,
+          vx: (Math.random() - 0.5) * 2.2,
+          size: 1.6,
+          hp: 1,
+          ...kind
+        });
+      }
+
+      function shootAt(nx, ny) {
+        if (!running || reloading) return;
+        if (ammo <= 0) { reload(); return; }
+        ammo--;
+        recoil = 1;
+        flash = 0.16;
+        playSound(curW === 'popcat' ? 'cat' : curW, curW);
+
+        const wp = weapons[curW];
+        let hitAny = false;
+        for (let p = 0; p < wp.pellets; p++) {
+          const px = (nx + (Math.random() - 0.5) * wp.spread) * w;
+          const py = (ny + (Math.random() - 0.5) * wp.spread) * h;
+          for (let i = boxes.length - 1; i >= 0; i--) {
+            const b = boxes[i], sc = fov / b.z;
+            const sx = w * 0.5 + b.x * sc, sy = h * 0.5 + b.y * sc;
+            const half = b.size * sc * 0.65;
+            if (Math.abs(px - sx) <= half && Math.abs(py - sy) <= half) {
+              hitAny = true;
+              b.hp -= wp.dmg;
+              if (b.type === 'black') { boxes.splice(i, 1); loseLife('أصبت صندوقًا أسود'); break; }
+              if (b.hp <= 0) {
+                if (b.type === 'ammo') ammo = wp.mag;
+                if (b.type === 'boom') {
+                  playSound('boom', curW);
+                  boxes.forEach(o => { if (o !== b && Math.hypot(o.x - b.x, o.y - b.y) < 5.5) o.hp = 0; });
+                }
+                score += b.pts * combo; gold += b.gold; combo = Math.min(8, combo + 1);
+                for (let k = 0; k < 14; k++) sparks.push({ sx, sy, vx: (Math.random() - 0.5) * 380, vy: (Math.random() - 0.5) * 380, life: 0.45, c: b.color });
+                boxes.splice(i, 1);
+              }
+              break;
+            }
+          }
+        }
+        boxes = boxes.filter(b => b.hp > 0);
+        if (hitAny) { cross.classList.add('hit'); setTimeout(() => cross.classList.remove('hit'), 110); }
+        if (ammo === 0) reload();
+        hud();
+      }
+
+      canvas.addEventListener('pointermove', e => {
+        const r = canvas.getBoundingClientRect();
+        aimX = (e.clientX - r.left) / r.width;
+        aimY = (e.clientY - r.top) / r.height;
+        cross.style.left = (aimX * 100) + '%';
+        cross.style.top = (aimY * 100) + '%';
+      });
+      canvas.addEventListener('pointerdown', e => {
+        const r = canvas.getBoundingClientRect();
+        aimX = (e.clientX - r.left) / r.width;
+        aimY = (e.clientY - r.top) / r.height;
+        shootAt(aimX, aimY);
+      });
+      addEventListener('keydown', e => {
+        if (e.key.toLowerCase() === 'r') reload();
+        if (['1','2','3','4'].includes(e.key)) setWeapon(['pistol','shotgun','laser','popcat'][+e.key - 1]);
+      });
+      document.getElementById('startBtn').onclick = () => {
+        score = 0; gold = 0; lives = 3; combo = 1; boxes = []; sparks = []; spawnTimer = 0;
+        setWeapon(curW); running = true; overlay.classList.add('hidden'); hud();
+      };
+
+      function drawBox3D(sx, sy, s, color, isBlack) {
+        const d = s * 0.24;
+        ctx.fillStyle = 'rgba(0,0,0,0.5)';
+        ctx.fillRect(sx - s * 0.5 + d, sy - s * 0.5 + d, s, s);
+        ctx.fillStyle = color;
+        ctx.fillRect(sx - s * 0.5, sy - s * 0.5, s, s);
+        const g = ctx.createLinearGradient(sx - s * 0.5, sy - s * 0.5, sx + s * 0.5, sy + s * 0.5);
+        g.addColorStop(0, 'rgba(255,255,255,0.32)');
+        g.addColorStop(1, 'rgba(0,0,0,0.42)');
+        ctx.fillStyle = g;
+        ctx.fillRect(sx - s * 0.5, sy - s * 0.5, s, s);
+        ctx.strokeStyle = isBlack ? '#ef4444' : 'rgba(255,255,255,0.8)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(sx - s * 0.5, sy - s * 0.5, s, s);
+      }
+
+      function loop(ts) {
+        const dt = Math.min(0.05, (ts - lastTs) / 1000 || 0.016);
+        lastTs = ts;
+        recoil = Math.max(0, recoil - dt * 5);
+        flash = Math.max(0, flash - dt);
+
+        const bg = ctx.createLinearGradient(0, 0, 0, h);
+        bg.addColorStop(0, '#050811'); bg.addColorStop(1, '#111827');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+        if (running) {
+          spawnTimer -= dt;
+          if (spawnTimer <= 0) { spawnBox(); spawnTimer = Math.max(0.45, 1.15 - score / 5000); }
+          if (reloading) { reloadT -= dt; if (reloadT <= 0) { reloading = false; ammo = weapons[curW].mag; hud(); } }
+          for (let i = boxes.length - 1; i >= 0; i--) {
+            const b = boxes[i];
+            b.z -= (5.8 + score / 2800) * dt;
+            b.x += b.vx * dt;
+            if (Math.abs(b.x) > 5.5) b.vx *= -1;
+            if (b.z <= 2.2) {
+              const d = b.type === 'black';
+              boxes.splice(i, 1);
+              if (!d) loseLife('فاتك صندوق');
+            }
+          }
+        }
+
+        const shakeX = (Math.random() - 0.5) * recoil * 14;
+        const shakeY = (Math.random() - 0.5) * recoil * 14;
+        ctx.save();
+        ctx.translate(shakeX, shakeY);
+        boxes.sort((a, b) => b.z - a.z).forEach(b => {
+          const sc = fov / b.z;
+          drawBox3D(w * 0.5 + b.x * sc, h * 0.5 + b.y * sc, b.size * sc, b.color, b.type === 'black');
+        });
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const sp = sparks[i];
+          sp.sx += sp.vx * dt; sp.sy += sp.vy * dt; sp.life -= dt;
+          if (sp.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.fillStyle = sp.c; ctx.fillRect(sp.sx, sp.sy, 7, 7);
+        }
+        ctx.restore();
+
+        if (flash > 0) {
+          ctx.fillStyle = `rgba(255,255,255,${flash * 0.6})`;
+          ctx.fillRect(0, 0, w, h);
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+      hud();
+    })();
+  </script>
+</body>
+</html>
