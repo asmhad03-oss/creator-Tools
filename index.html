@@ -2,175 +2,850 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Creator Kit — الرئيسية</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator-Tools — الاستوديو الشامل</title>
   <style>
     :root {
-      --bg: #f5f5f7; --surface: rgba(255,255,255,0.9); --elev: #ffffff; --field: #f0f0f3;
-      --txt: #1d1d1f; --muted: #6e6e73; --line: rgba(0,0,0,0.09); --accent: #0071e3;
-      --shadow: 0 14px 36px rgba(0,0,0,0.07);
+      --bg: #0b0e14;
+      --panel: #131822;
+      --card: #1a2130;
+      --border: #2a3447;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --red: #ef4444;
+      --gold: #f59e0b;
+      --green: #22c55e;
+      --blue: #3b82f6;
     }
-    body.dark {
-      --bg: #000000; --surface: rgba(28,28,30,0.9); --elev: #1c1c1e; --field: #2c2c2e;
-      --txt: #f5f5f7; --muted: #98989d; --line: rgba(255,255,255,0.13); --accent: #2997ff;
-      --shadow: 0 20px 44px rgba(0,0,0,0.6);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--txt); line-height: 1.6; }
-    .topbar { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px); background: var(--surface); border-bottom: 1px solid var(--line); }
-    .topbar-inner { max-width: 1020px; margin: 0 auto; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .pill { border: 1px solid var(--line); background: var(--elev); color: var(--txt); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer; text-decoration: none; }
-    .container { max-width: 1020px; margin: 0 auto; padding: 24px 18px 72px; }
-    .hero { text-align: center; margin-bottom: 22px; }
-    .hero h1 { margin: 0; font-size: clamp(28px, 5vw, 40px); }
-    .hero p { margin: 8px auto 0; max-width: 680px; color: var(--muted); }
-    .hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .hub-card { background: var(--elev); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .hub-card h2 { margin: 0; font-size: 19px; }
-    .hub-card p { margin: 0; color: var(--muted); font-size: 14px; }
-    .btn { background: var(--accent); color: #fff; border: 0; border-radius: 999px; padding: 10px 18px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-    .btn.sec { background: var(--field); color: var(--txt); border: 1px solid var(--line); }
-    .card { background: var(--elev); border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: var(--shadow); }
-    .tabs { display: flex; gap: 6px; overflow-x: auto; padding: 5px; margin-bottom: 16px; background: var(--field); border-radius: 14px; border: 1px solid var(--line); }
-    .tab { border: 0; background: transparent; color: var(--muted); padding: 8px 14px; border-radius: 10px; font-size: 13.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .tab.active { background: var(--elev); color: var(--txt); }
-    .panel { display: none; }
-    .panel.active { display: block; }
-    input, select, textarea { width: 100%; background: var(--field); color: var(--txt); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-size: 15px; font-family: inherit; outline: none; }
-    textarea { min-height: 110px; resize: vertical; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
-    .out { margin-top: 12px; padding: 14px; border-radius: 14px; background: var(--field); white-space: pre-wrap; }
-    .chat-box { display: flex; flex-direction: column; gap: 10px; max-height: 320px; overflow-y: auto; padding: 12px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); }
-    .bubble { padding: 11px 14px; border-radius: 16px; max-width: 90%; font-size: 14px; white-space: pre-wrap; }
-    .bubble.user { align-self: flex-start; background: var(--accent); color: #fff; }
-    .bubble.ai { align-self: flex-end; background: var(--elev); border: 1px solid var(--line); }
-    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: var(--txt); color: var(--bg); padding: 9px 18px; border-radius: 999px; font-size: 13.5px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 50; }
-    .toast.show { opacity: 1; }
+    header {
+      background: #0d121b;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand h1 { font-size: 18px; margin: 0; color: #fff; }
+    .brand span {
+      font-size: 11px;
+      color: var(--gold);
+      background: #261b05;
+      padding: 3px 8px;
+      border-radius: 99px;
+      border: 1px solid #78350f;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-bottom: 4px;
+    }
+    nav button {
+      flex: 0 0 auto;
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    nav button.active {
+      background: var(--red);
+      color: #fff;
+      border-color: #f87171;
+    }
+    main {
+      max-width: 1100px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+    .tab { display: none; }
+    .tab.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    h2 { font-size: 16px; margin: 0 0 8px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, select, textarea {
+      width: 100%;
+      background: #0b0f17;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 13px;
+    }
+    textarea { min-height: 115px; resize: vertical; line-height: 1.5; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .btn {
+      flex: 1;
+      min-width: 105px;
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      color: #fff;
+      background: var(--red);
+    }
+    .btn.sec { background: var(--card); border: 1px solid var(--border); }
+    .btn.green { background: var(--green); color: #052e16; }
+    .btn.blue { background: var(--blue); }
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    canvas#videoCanvas {
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 16px;
+      border: 2px solid #3f3f46;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.65);
+    }
+    .status {
+      width: 100%;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    #gameArea {
+      position: relative;
+      height: 360px;
+      background: radial-gradient(circle at center, #1e293b 0%, #090d16 100%);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: crosshair;
+      touch-action: manipulation;
+    }
+    .box-target {
+      position: absolute;
+      width: 62px;
+      height: 62px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f59e0b, #b45309);
+      border: 2px solid #fef3c7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      user-select: none;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    }
+    .top10-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .top10-ans { color: var(--gold); font-weight: 700; white-space: nowrap; }
+    .calc-display {
+      width: 100%;
+      background: #0b0f17;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 24px;
+      text-align: left;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .calc-grid button {
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: #fff;
+      cursor: pointer;
+    }
+    .calc-grid button.op { background: #334155; color: var(--gold); }
+    .calc-grid button.eq { background: var(--red); }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <strong>Creator Kit</strong>
-      <button class="pill" id="themeBtn" type="button">الوضع الداكن</button>
+  <header>
+    <div class="brand">
+      <h1>Creator-Tools • الاستوديو الشامل</h1>
+      <span>DIKTATOR ROULETTE + الألعاب</span>
     </div>
+    <nav>
+      <button class="active" data-tab="studio">مصمم الفيديوهات 9:16</button>
+      <button data-tab="shooter">لعبة المسدس</button>
+      <button data-tab="top10">لعبة Top 10</button>
+      <button data-tab="height">أداة الطول</button>
+      <button data-tab="calc">الآلة الحاسبة</button>
+    </nav>
   </header>
 
-  <main class="container">
-    <section class="hero">
-      <h1>لوحة أدوات Creator Kit</h1>
-      <p>كل وحدة في صفحة مستقلة للأداء والسرعة، مع أدوات الكتابة والمساعد في الصفحة الرئيسية.</p>
+  <main>
+    <!-- 1. VIDEO STUDIO -->
+    <section id="studio" class="tab active">
+      <div class="grid-2">
+        <div class="panel">
+          <h2>إعدادات مصمم الفيديوهات الشورتس</h2>
+          <label>عنوان الفيديو (فوق)</label>
+          <input id="vTitle1" value="DIKTATOR" />
+          <label>العنوان الثاني (الأحمر)</label>
+          <input id="vTitle2" value="ROULETTE" />
+
+          <label>اختيار قالب قصة جاهز</label>
+          <select id="presetSelect">
+            <option value="stalin">جوزيف ستالين — موسكو 1937</option>
+            <option value="saddam">صدام حسين — بغداد</option>
+            <option value="random_mix">مواجهة الروليت (الزنزانة 31 vs 32)</option>
+          </select>
+
+          <label>الشخصية المسلّط عليها الضوء</label>
+          <select id="focusSelect">
+            <option value="both">الاثنان معًا (ستالين & صدام)</option>
+            <option value="stalin">ستالين (ZELLE 31)</option>
+            <option value="saddam">صدام (ZELLE 32)</option>
+          </select>
+
+          <label>المشاهد (كل سطر: نص المشهد | الصوت: boom/pistol/shotgun/laser/cat/clap)</label>
+          <textarea id="scenesInput">كلهم حكموا.. واليوم يحكم واحد منهم | boom
+جوزيف ستالين - موسكو سنة 37 | laser
+شغلك غريب.. تمسح ناس من الصور | pistol
+قاعة كاملة تصفق لستالين 11 دقيقة | clap
+مدير مصنع جلس.. وفي نفس الليلة أخذوه | shotgun
+الحراس خافوا يدخلون.. وهذه المرة محد صفق | boom
+ومن الجاي؟ اكتبوا اسمه! | cat</textarea>
+
+          <div class="btn-row">
+            <button class="btn" id="playVideoBtn" type="button">تشغيل / إيقاف</button>
+            <button class="btn sec" id="randomVideoBtn" type="button">فيديو جديد عشوائي</button>
+          </div>
+          <div class="btn-row">
+            <button class="btn green" id="recordBtn" type="button">تسجيل وتنزيل WebM</button>
+            <button class="btn blue" id="testSfxBtn" type="button">اختبار الأصوات</button>
+          </div>
+
+          <div class="status" id="audioStatus">
+            محرك الصوت: <b>مدمج (Web Audio)</b> بدون ملفات خارجية.
+          </div>
+        </div>
+
+        <div class="panel stage-wrap">
+          <canvas id="videoCanvas" width="540" height="960"></canvas>
+          <div class="status" id="videoLiveStatus">اضغط "تشغيل" أو المس الشاشة لبدء العرض.</div>
+        </div>
+      </div>
     </section>
 
-    <section class="hub-grid">
-      <div class="hub-card">
-        <div>
-          <h2>استوديو الشورتس 1080p</h2>
-          <p>تصدير 1080×1920 مع دمج صوت ونسخ هاشتاجات خارجي.</p>
+    <!-- 2. SHOOTER GAME -->
+    <section id="shooter" class="tab">
+      <div class="panel">
+        <h2>لعبة المسدس والصناديق</h2>
+        <div class="btn-row" style="margin-bottom:10px;">
+          <select id="weaponSelect" style="max-width:220px;">
+            <option value="pistol">مسدس</option>
+            <option value="shotgun">شوتجن</option>
+            <option value="laser">ليزر</option>
+            <option value="boom">انفجار</option>
+            <option value="cat">قطة</option>
+          </select>
+          <button class="btn" id="startGameBtn" type="button" style="max-width:160px;">ابدأ / أعد اللعبة</button>
+          <div class="status" style="width:auto;flex:1;">النقاط: <b id="gameScore">0</b> | الوقت: <b id="gameTime">30</b>ث</div>
         </div>
-        <a class="btn" href="studio.html">فتح الاستوديو</a>
-      </div>
-      <div class="hub-card">
-        <div>
-          <h2>Shoot the Box</h2>
-          <p>لعبة صناديق 3D بأسلحة 1-4، تلقيم R، ودعم ملفات صوت.</p>
-        </div>
-        <a class="btn" href="game.html">ابدأ اللعبة</a>
-      </div>
-      <div class="hub-card">
-        <div>
-          <h2>تحدي Top 10</h2>
-          <p>تخمين قوائم عربي/إنجليزي مع تسامح إملائي.</p>
-        </div>
-        <a class="btn sec" href="top10.html">فتح التحدي</a>
+        <div id="gameArea"></div>
       </div>
     </section>
 
-    <section class="card">
-      <div class="tabs">
-        <button class="tab active" data-p="aiP" type="button">مساعد AI</button>
-        <button class="tab" data-p="tagsP" type="button">الوصف والهاشتاجات</button>
-        <button class="tab" data-p="scriptP" type="button">عدّاد السكريبت</button>
-        <button class="tab" data-p="passP" type="button">كلمات المرور</button>
+    <!-- 3. TOP 10 -->
+    <section id="top10" class="tab">
+      <div class="panel">
+        <h2>لعبة Top 10 (تحدي الأسئلة مع الإجابة المباشرة)</h2>
+        <div id="top10List"></div>
       </div>
+    </section>
 
-      <div id="aiP" class="panel active">
-        <div class="row" style="margin-top:0;margin-bottom:10px;">
-          <select id="aiMode" style="width:auto;"><option value="local">محلي</option><option value="byok">API خارجي</option></select>
-          <input id="aiUrl" type="url" placeholder="رابط Endpoint" style="flex:1;min-width:180px;" />
-          <input id="aiKey" type="password" placeholder="مفتاح API" style="flex:1;min-width:180px;" />
-          <button class="btn sec" id="saveAi" type="button">حفظ</button>
+    <!-- 4. HEIGHT TOOL -->
+    <section id="height" class="tab">
+      <div class="panel" style="max-width:520px;margin:0 auto;">
+        <h2>أداة الطول وتحويل الوحدات</h2>
+        <label>أدخل الطول بالسنتيمتر (سم)</label>
+        <input id="heightCm" type="number" value="175" />
+        <div class="btn-row">
+          <button class="btn" id="calcHeightBtn" type="button">احسب</button>
         </div>
-        <div class="chat-box" id="chatBox"><div class="bubble ai">جاهز.</div></div>
-        <div class="row"><input id="aiIn" type="text" placeholder="اكتب سؤالك..." style="flex:1;" /><button class="btn" id="aiSend" type="button">إرسال</button></div>
+        <div class="status" id="heightResult" style="margin-top:12px;">أدخل رقمًا واضغط احسب.</div>
       </div>
+    </section>
 
-      <div id="tagsP" class="panel">
-        <input id="tagsIn" type="text" placeholder="الموضوع" />
-        <div class="row">
-          <button class="btn" id="genTags" type="button">توليد</button>
-          <button class="btn sec" id="copyTags" type="button">نسخ الهاشتاجات</button>
+    <!-- 5. CALCULATOR -->
+    <section id="calc" class="tab">
+      <div class="panel" style="max-width:380px;margin:0 auto;">
+        <h2>الآلة الحاسبة</h2>
+        <input id="calcDisplay" class="calc-display" readonly value="0" />
+        <div class="calc-grid" id="calcGrid">
+          <button class="op" data-v="C">C</button>
+          <button class="op" data-v="(">(</button>
+          <button class="op" data-v=")">)</button>
+          <button class="op" data-v="/">÷</button>
+          <button data-v="7">7</button><button data-v="8">8</button><button data-v="9">9</button><button class="op" data-v="*">×</button>
+          <button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button class="op" data-v="-">−</button>
+          <button data-v="1">1</button><button data-v="2">2</button><button data-v="3">3</button><button class="op" data-v="+">+</button>
+          <button data-v="0">0</button><button data-v=".">.</button><button class="op" data-v="DEL">⌫</button><button class="eq" data-v="=">=</button>
         </div>
-        <div class="out" id="tagsOut">#shorts</div>
-      </div>
-
-      <div id="scriptP" class="panel">
-        <textarea id="txt" placeholder="اكتب السكريبت..."></textarea>
-        <div class="out" id="scriptStats">0 حرف · 0 كلمة</div>
-      </div>
-
-      <div id="passP" class="panel">
-        <div class="row">
-          <input id="pwLen" type="number" min="6" max="40" value="14" style="max-width:120px;" />
-          <button class="btn" id="pwGen" type="button">توليد</button>
-          <button class="btn sec" id="pwCopy" type="button">نسخ</button>
-        </div>
-        <div class="out" id="pwOut">اضغط توليد</div>
       </div>
     </section>
   </main>
 
-  <div class="toast" id="toast">تم النسخ</div>
-
   <script>
-    const toast = document.getElementById('toast');
-    const notify = (m) => { toast.textContent = m; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1400); };
-    const copyTxt = (t) => { navigator.clipboard?.writeText(t); notify('تم النسخ'); };
+    // Navigation
+    document.querySelectorAll("nav button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
-    const themeBtn = document.getElementById('themeBtn');
-    if (localStorage.getItem('ck_dark') === '1') { document.body.classList.add('dark'); themeBtn.textContent = 'الوضع الفاتح'; }
-    themeBtn.onclick = () => { const d = document.body.classList.toggle('dark'); localStorage.setItem('ck_dark', d ? '1' : '0'); themeBtn.textContent = d ? 'الوضع الفاتح' : 'الوضع الداكن'; };
+    // Built-in Web Audio Engine
+    let audioCtx = null;
 
-    const tabs = [...document.querySelectorAll('.tab')], panels = [...document.querySelectorAll('.panel')];
-    tabs.forEach(t => t.onclick = () => { tabs.forEach(x => x.classList.toggle('active', x === t)); panels.forEach(p => p.classList.toggle('active', p.id === t.dataset.p)); });
-
-    const aiMode = document.getElementById('aiMode'), aiUrl = document.getElementById('aiUrl'), aiKey = document.getElementById('aiKey'), chatBox = document.getElementById('chatBox'), aiIn = document.getElementById('aiIn');
-    aiUrl.value = localStorage.getItem('ck_ai_url') || ''; aiKey.value = localStorage.getItem('ck_ai_key') || '';
-    document.getElementById('saveAi').onclick = () => { localStorage.setItem('ck_ai_url', aiUrl.value.trim()); localStorage.setItem('ck_ai_key', aiKey.value.trim()); notify('تم الحفظ'); };
-    const addBubble = (t, who) => { const d = document.createElement('div'); d.className = `bubble ${who}`; d.textContent = t; chatBox.appendChild(d); chatBox.scrollTop = chatBox.scrollHeight; };
-    async function askAI() {
-      const q = aiIn.value.trim(); if (!q) return; addBubble(q, 'user'); aiIn.value = '';
-      if (aiMode.value === 'byok' && aiUrl.value.trim() && aiKey.value.trim()) {
-        addBubble('جاري الاتصال...', 'ai');
-        try {
-          const r = await fetch(aiUrl.value.trim(), { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${aiKey.value.trim()}` }, body: JSON.stringify({ messages: [{ role: 'user', content: q }] }) });
-          const d = await r.json(); chatBox.lastElementChild?.remove();
-          addBubble(d?.choices?.[0]?.message?.content || d?.reply || 'تم.', 'ai'); return;
-        } catch (_) { chatBox.lastElementChild?.remove(); addBubble('تعذر الاتصال.', 'ai'); return; }
+    function unlockAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
       }
-      addBubble('فعّل API خارجي للأسئلة الحرة.', 'ai');
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
     }
-    document.getElementById('aiSend').onclick = askAI; aiIn.onkeydown = e => { if (e.key === 'Enter') askAI(); };
 
-    const tagsOut = document.getElementById('tagsOut');
-    document.getElementById('genTags').onclick = () => { const raw = document.getElementById('tagsIn').value.trim(); const clean = raw ? raw.split(/[,،\s]+/).map(s => s.replace(/^#+/, '')).filter(Boolean) : []; tagsOut.textContent = [...new Set([...clean, 'shorts', 'يوتيوب_شورتس'])].map(x => `#${x}`).join(' '); };
-    document.getElementById('copyTags').onclick = () => copyTxt(tagsOut.textContent);
+    function createNoiseBuffer(duration) {
+      const len = Math.floor(audioCtx.sampleRate * duration);
+      const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      return buf;
+    }
 
-    const txt = document.getElementById('txt');
-    txt.oninput = () => { const w = txt.value.trim() ? txt.value.trim().split(/\s+/).length : 0; document.getElementById('scriptStats').textContent = `${txt.value.length} حرف · ${w} كلمة`; };
+    function playSFX(type) {
+      unlockAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
 
-    document.getElementById('pwGen').onclick = () => { const l = Math.min(40, Math.max(6, +document.getElementById('pwLen').value || 14)), ch = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%*', a = new Uint32Array(l); crypto.getRandomValues(a); document.getElementById('pwOut').textContent = Array.from(a, n => ch[n % ch.length]).join(''); };
-    document.getElementById('pwCopy').onclick = () => copyTxt(document.getElementById('pwOut').textContent);
+      if (type === "clap") {
+        for (let i = 0; i < 10; i++) {
+          const offset = i * 0.065;
+          const src = audioCtx.createBufferSource();
+          src.buffer = createNoiseBuffer(0.08);
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.setValueAtTime(1400 + Math.random() * 600, now + offset);
+          const gain = audioCtx.createGain();
+          gain.gain.setValueAtTime(0.18, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.075);
+          src.connect(filter).connect(gain).connect(audioCtx.destination);
+          src.start(now + offset);
+        }
+        return;
+      }
+
+      if (type === "boom") {
+        const src = audioCtx.createBufferSource();
+        src.buffer = createNoiseBuffer(0.7);
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(220, now);
+        filter.frequency.exponentialRampToValueAtTime(42, now + 0.65);
+        const gain = audioCtx.createGain();
+        gain.gain.setValueAtTime(0.35, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
+        src.connect(filter).connect(gain).connect(audioCtx.destination);
+        src.start(now);
+
+        const sub = audioCtx.createOscillator();
+        const subGain = audioCtx.createGain();
+        sub.type = "sine";
+        sub.frequency.setValueAtTime(95, now);
+        sub.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+        subGain.gain.setValueAtTime(0.28, now);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + 0.58);
+        sub.connect(subGain).connect(audioCtx.destination);
+        sub.start(now);
+        sub.stop(now + 0.6);
+        return;
+      }
+
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const cfg = {
+        cat:     [680, 980, 0.24, "triangle"],
+        pistol:  [280, 62,  0.14, "square"],
+        shotgun: [155, 36,  0.32, "sawtooth"],
+        laser:   [1200, 180, 0.24, "sawtooth"]
+      }[type] || [140, 55, 0.35, "sawtooth"];
+
+      osc.type = cfg[3];
+      osc.frequency.setValueAtTime(cfg[0], now);
+      osc.frequency.exponentialRampToValueAtTime(cfg[1], now + cfg[2]);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + cfg[2]);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + cfg[2]);
+    }
+
+    // Video Studio
+    const PRESETS = {
+      stalin: {
+        t1: "DIKTATOR", t2: "ROULETTE", focus: "stalin",
+        scenes: [
+          "كلهم حكموا.. واليوم يحكم واحد منهم | boom",
+          "جوزيف ستالين - موسكو سنة 37 | laser",
+          "شغلك غريب.. تمسح ناس من الصور | pistol",
+          "قاعة كاملة تصفق لستالين 11 دقيقة | clap",
+          "مدير مصنع جلس.. وفي نفس الليلة أخذوه | shotgun",
+          "الحراس خافوا يدخلون.. وهذه المرة محد صفق | boom",
+          "ومن الجاي؟ اكتبوا اسمه! | cat"
+        ]
+      },
+      saddam: {
+        t1: "DIKTATOR", t2: "ROULETTE", focus: "saddam",
+        scenes: [
+          "الزنزانة 32 تفتح أبوابها الآن | boom",
+          "صدام حسين - بغداد 1979 | laser",
+          "قرارات حاسمة وأحداث سريعة | shotgun",
+          "صوت التصفيق يملأ القاعة | clap",
+          "أزمة كبرى تهز المنطقة بالكامل | boom",
+          "لحظة الصمت الأخيرة | pistol",
+          "مين الشخصية الجاية في الروليت؟ | cat"
+        ]
+      },
+      random_mix: {
+        t1: "HISTORY", t2: "SHOWDOWN", focus: "both",
+        scenes: [
+          "مواجهة الزنزانة 31 ضد 32 | boom",
+          "مين الأقوى في التأثير؟ | laser",
+          "الإنذار الأحمر يعمل الآن | shotgun",
+          "تاريخ مليء بالأسرار والقرارات | clap",
+          "النتيجة في يد الجمهور | pistol"
+        ]
+      }
+    };
+
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    let vPlaying = false;
+    let vStart = 0;
+    let lastIdx = -1;
+    let mediaRecorder = null;
+    let chunks = [];
+
+    function parseScenes() {
+      return document.getElementById("scenesInput").value
+        .split("\n").map(s => s.trim()).filter(Boolean)
+        .map(line => {
+          const [text, sound] = line.split("|").map(x => (x || "").trim());
+          return { text: text || "مشهد", sound: sound || "boom" };
+        });
+    }
+
+    function drawCharacter(x, y, scale, kind, t, highlight) {
+      ctx.save();
+      ctx.translate(x, y + Math.sin(t * 3.8 + (kind === "stalin" ? 0 : 1.5)) * 6);
+      ctx.scale(scale, scale);
+
+      ctx.strokeStyle = highlight ? "#ef4444" : "rgba(239,68,68,0.45)";
+      ctx.lineWidth = highlight ? 7 : 4;
+      ctx.beginPath();
+      ctx.ellipse(0, 175, 78, 22, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = "#111";
+      ctx.fillRect(-45, 130, 32, 46);
+      ctx.fillRect(13, 130, 32, 46);
+
+      ctx.fillStyle = kind === "stalin" ? "#3b3a36" : "#3f4d36";
+      ctx.fillRect(-44, 70, 34, 65);
+      ctx.fillRect(10, 70, 34, 65);
+
+      ctx.fillStyle = kind === "stalin" ? "#c8c2b0" : "#556b45";
+      ctx.beginPath();
+      ctx.roundRect(-62, -40, 124, 120, 16);
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#111";
+      ctx.stroke();
+
+      if (kind === "saddam") {
+        ctx.fillStyle = "#3b2f2f";
+        ctx.fillRect(-60, 48, 120, 14);
+        ctx.fillStyle = "#f59e0b";
+        ctx.fillRect(-10, 45, 20, 20);
+      } else {
+        ctx.fillStyle = "#222";
+        for (let i = 0; i < 4; i++) {
+          ctx.beginPath();
+          ctx.arc(0, -10 + i * 22, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = "#5c3a21";
+        ctx.fillRect(-48, 14, 34, 8);
+        ctx.beginPath();
+        ctx.arc(-12, 18, 9, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = kind === "stalin" ? "#e8c4a0" : "#d9a773";
+      ctx.beginPath();
+      ctx.ellipse(0, -96, 48, 54, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#111";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      if (kind === "stalin") {
+        ctx.fillStyle = "#6b7280";
+        ctx.beginPath();
+        ctx.ellipse(0, -138, 48, 20, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = "#1f2937";
+        ctx.beginPath();
+        ctx.ellipse(4, -138, 54, 22, -0.1, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = "#eab308";
+        ctx.beginPath();
+        ctx.arc(-20, -138, 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const eyeShift = Math.sin(t * 2.1) * 4;
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(-17, -102, 9, 0, Math.PI * 2);
+      ctx.arc(17, -102, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#000";
+      ctx.beginPath();
+      ctx.arc(-17 + eyeShift, -102, 5, 0, Math.PI * 2);
+      ctx.arc(17 + eyeShift, -102, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = kind === "stalin" ? "#4b5563" : "#111";
+      ctx.beginPath();
+      ctx.ellipse(0, -76, 26, 9, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function drawPrisonBars(x, w, top, h) {
+      ctx.fillStyle = "rgba(180,190,205,0.85)";
+      const count = 6;
+      for (let i = 0; i <= count; i++) {
+        const bx = x + (w / count) * i;
+        ctx.fillRect(bx - 4, top, 8, h);
+      }
+      ctx.fillStyle = "#3f4652";
+      ctx.fillRect(x, top + 110, w, 10);
+      ctx.fillRect(x, top + 300, w, 10);
+      ctx.fillRect(x, top + 460, w, 10);
+    }
+
+    function renderVideoFrame(now) {
+      const scenes = parseScenes();
+      if (!scenes.length) return;
+      const t = vPlaying ? (now - vStart) / 1000 : 0;
+      const sceneDur = 3.6;
+      const idx = Math.floor(t / sceneDur) % scenes.length;
+      const local = (t % sceneDur) / sceneDur;
+      const scene = scenes[idx];
+
+      if (vPlaying && idx !== lastIdx) {
+        lastIdx = idx;
+        playSFX(scene.sound);
+      }
+
+      ctx.fillStyle = "#11151d";
+      ctx.fillRect(0, 0, 540, 960);
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.lineWidth = 2;
+      for (let y = 0; y < 960; y += 44) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(540, y); ctx.stroke();
+      }
+
+      const alarm = 0.55 + Math.sin(t * 7) * 0.45;
+      ctx.fillStyle = `rgba(239,68,68,${alarm})`;
+      ctx.beginPath();
+      ctx.arc(270, 52, 16, Math.PI, 0);
+      ctx.fill();
+      ctx.fillStyle = `rgba(239,68,68,${alarm * 0.25})`;
+      ctx.beginPath();
+      ctx.arc(270, 52, 48, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.textAlign = "center";
+      ctx.font = "900 54px system-ui";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(document.getElementById("vTitle1").value || "DIKTATOR", 270, 128);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillText(document.getElementById("vTitle2").value || "ROULETTE", 270, 184);
+
+      const drawPlaque = (x, label, cell) => {
+        ctx.fillStyle = "#d4d4d8";
+        ctx.fillRect(x, 215, 224, 62);
+        ctx.strokeStyle = "#3f3f46";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, 215, 224, 62);
+        ctx.fillStyle = "#111";
+        ctx.font = "900 32px system-ui";
+        ctx.fillText(label, x + 112, 258);
+        ctx.fillStyle = "#e5e7eb";
+        ctx.font = "bold 14px monospace";
+        ctx.fillText(cell, x + 112, 298);
+      };
+      drawPlaque(28, "STALIN", "ZELLE 31");
+      drawPlaque(288, "SADDAM", "ZELLE 32");
+
+      ctx.fillStyle = "#0a0d12";
+      ctx.fillRect(28, 308, 224, 490);
+      ctx.fillRect(288, 308, 224, 490);
+
+      const focus = document.getElementById("focusSelect").value;
+      drawCharacter(140, 580, 0.92, "stalin", t, focus === "stalin" || focus === "both");
+      drawCharacter(400, 580, 0.92, "saddam", t, focus === "saddam" || focus === "both");
+
+      drawPrisonBars(28, 224, 308, 490);
+      drawPrisonBars(288, 224, 308, 490);
+
+      ctx.strokeStyle = "#ef4444";
+      ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(270, 210); ctx.lineTo(270, 825); ctx.stroke();
+
+      ctx.fillStyle = "rgba(0,0,0,0.82)";
+      ctx.fillRect(24, 825, 492, 108);
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(24, 825, 492, 108);
+      ctx.fillStyle = "#fff";
+      ctx.font = "bold 24px system-ui";
+      ctx.fillText(scene.text, 270, 888);
+
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(24, 926, 492 * local, 7);
+
+      document.getElementById("videoLiveStatus").textContent =
+        `المشهد ${idx + 1}/${scenes.length} • الصوت: ${scene.sound} • ${vPlaying ? "يعمل" : "متوقف"}`;
+
+      if (vPlaying) requestAnimationFrame(renderVideoFrame);
+    }
+
+    document.getElementById("presetSelect").addEventListener("change", e => {
+      const p = PRESETS[e.target.value];
+      if (!p) return;
+      document.getElementById("vTitle1").value = p.t1;
+      document.getElementById("vTitle2").value = p.t2;
+      document.getElementById("focusSelect").value = p.focus;
+      document.getElementById("scenesInput").value = p.scenes.join("\n");
+      lastIdx = -1;
+      vStart = performance.now();
+      renderVideoFrame(performance.now());
+    });
+
+    document.getElementById("randomVideoBtn").addEventListener("click", () => {
+      const keys = Object.keys(PRESETS);
+      const pick = keys[Math.floor(Math.random() * keys.length)];
+      document.getElementById("presetSelect").value = pick;
+      document.getElementById("presetSelect").dispatchEvent(new Event("change"));
+      playSFX("laser");
+    });
+
+    document.getElementById("playVideoBtn").addEventListener("click", () => {
+      unlockAudio();
+      vPlaying = !vPlaying;
+      if (vPlaying) {
+        vStart = performance.now();
+        lastIdx = -1;
+        requestAnimationFrame(renderVideoFrame);
+      }
+    });
+
+    document.getElementById("testSfxBtn").addEventListener("click", () => {
+      ["boom", "laser", "pistol", "clap", "shotgun", "cat"].forEach((n, i) => {
+        setTimeout(() => playSFX(n), i * 480);
+      });
+    });
+
+    document.getElementById("recordBtn").addEventListener("click", () => {
+      unlockAudio();
+      if (mediaRecorder && mediaRecorder.state === "recording") {
+        mediaRecorder.stop();
+        return;
+      }
+      const stream = canvas.captureStream(30);
+      chunks = [];
+      mediaRecorder = new MediaRecorder(stream, { mimeType: "video/webm" });
+      mediaRecorder.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        const blob = new Blob(chunks, { type: "video/webm" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `diktator-roulette-${Date.now()}.webm`;
+        a.click();
+        document.getElementById("recordBtn").textContent = "تسجيل وتنزيل WebM";
+      };
+      mediaRecorder.start();
+      vPlaying = true;
+      vStart = performance.now();
+      lastIdx = -1;
+      requestAnimationFrame(renderVideoFrame);
+      document.getElementById("recordBtn").textContent = "إيقاف وحفظ الفيديو";
+    });
+
+    canvas.addEventListener("click", () => { unlockAudio(); playSFX("pistol"); });
+
+    // Shooter Game
+    let score = 0, timeLeft = 30, gameTimer = null, spawnTimer = null;
+    const gameArea = document.getElementById("gameArea");
+
+    function spawnBox() {
+      const box = document.createElement("div");
+      box.className = "box-target";
+      box.textContent = "📦";
+      const maxX = Math.max(20, gameArea.clientWidth - 70);
+      const maxY = Math.max(20, gameArea.clientHeight - 70);
+      box.style.left = Math.random() * maxX + "px";
+      box.style.top = Math.random() * maxY + "px";
+      box.addEventListener("click", e => {
+        e.stopPropagation();
+        playSFX(document.getElementById("weaponSelect").value);
+        score++;
+        document.getElementById("gameScore").textContent = score;
+        box.remove();
+        spawnBox();
+      });
+      gameArea.appendChild(box);
+      setTimeout(() => box.remove(), 2200);
+    }
+
+    gameArea.addEventListener("click", () => playSFX(document.getElementById("weaponSelect").value));
+
+    document.getElementById("startGameBtn").addEventListener("click", () => {
+      unlockAudio();
+      clearInterval(gameTimer);
+      clearInterval(spawnTimer);
+      gameArea.innerHTML = "";
+      score = 0; timeLeft = 30;
+      document.getElementById("gameScore").textContent = score;
+      document.getElementById("gameTime").textContent = timeLeft;
+      spawnBox();
+      spawnTimer = setInterval(spawnBox, 1100);
+      gameTimer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("gameTime").textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(gameTimer);
+          clearInterval(spawnTimer);
+          playSFX("boom");
+        }
+      }, 1000);
+    });
+
+    // Top 10
+    const TOP10 = [
+      ["1. أكثر دولة فازت بكأس العالم؟", "البرازيل (5 ألقاب)"],
+      ["2. الهداف التاريخي لكأس العالم؟", "ميروسلاف كلوزه (16 هدفًا)"],
+      ["3. أكبر قارة في العالم من حيث المساحة؟", "آسيا"],
+      ["4. أطول نهر في العالم؟", "النيل"],
+      ["5. أعلى قمة جبلية على الأرض؟", "إيفرست"],
+      ["6. أكبر محيط في العالم؟", "المحيط الهادئ"],
+      ["7. أول دولة تستضيف كأس العالم 1930؟", "أوروغواي"],
+      ["8. أكثر نادي فاز بدوري أبطال أوروبا؟", "ريال مدريد"],
+      ["9. عاصمة اليابان؟", "طوكيو"],
+      ["10. أصغر دولة في العالم مساحة؟", "الفاتيكان"]
+    ];
+    document.getElementById("top10List").innerHTML = TOP10.map(
+      ([q, a]) => `<div class="top10-item"><span>${q}</span><span class="top10-ans">${a}</span></div>`
+    ).join("");
+
+    // Height Tool
+    document.getElementById("calcHeightBtn").addEventListener("click", () => {
+      const cm = parseFloat(document.getElementById("heightCm").value) || 0;
+      const meters = (cm / 100).toFixed(2);
+      const inches = (cm / 2.54).toFixed(1);
+      const feet = Math.floor(cm / 30.48);
+      const remInches = Math.round((cm / 2.54) % 12);
+      document.getElementById("heightResult").innerHTML =
+        `الطول: <b>${cm} سم</b><br>بالمتر: <b>${meters} م</b><br>بالإنش: <b>${inches} بوصة</b><br>بالقدم: <b>${feet} قدم و ${remInches} بوصة</b>`;
+    });
+
+    // Calculator
+    let calcExpr = "";
+    const disp = document.getElementById("calcDisplay");
+    document.getElementById("calcGrid").addEventListener("click", e => {
+      const v = e.target.dataset.v;
+      if (!v) return;
+      if (v === "C") calcExpr = "";
+      else if (v === "DEL") calcExpr = calcExpr.slice(0, -1);
+      else if (v === "=") {
+        try { calcExpr = String(Function('"use strict";return (' + (calcExpr || "0") + ')')()); }
+        catch { calcExpr = "خطأ"; }
+      } else {
+        calcExpr += v;
+      }
+      disp.value = calcExpr || "0";
+    });
+
+    renderVideoFrame(performance.now());
   </script>
 </body>
 </html>
